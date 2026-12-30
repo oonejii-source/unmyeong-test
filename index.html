@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 외부 통신 차단: 이 페이지는 어떤 서버에도 요청을 보낼 수 없습니다 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:,">
+<title>운명수신함 · 2027 신년운세 (로컬 테스트 v0.7.3)</title>
+<style>
+:root{
+  --bg:#FCF6F8; --paper:#FFF; --ink:#302637; --soft:#67586A; --plum:#40334F; --rose:#A04468; --rose2:#914263;
+  --line:#E8DAE3; --tint:#F6E4ED; --spring:#416D55; --summer:#865A22; --autumn:#A25246; --winter:#4D5D95;
+  --sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 16px/1.68 var(--sans);word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset,legend{margin:0;padding:0}
+fieldset{border:0;min-width:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:800;letter-spacing:-.04em;line-height:1.38;text-wrap:balance}
+h1{font-size:1.8rem} h2{font-size:1.3rem} h3{font-size:1.1rem}
+h1:focus,h2:focus{outline:none}
+a{color:inherit} button{font:inherit;color:inherit}
+svg{display:block}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
+
+header{position:sticky;top:0;z-index:5;background:#FFF;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{max-width:580px;margin:auto;padding:4px 20px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:800;font-size:1.1rem;letter-spacing:-.045em;text-decoration:none;color:var(--plum)}
+.brand i{width:30px;height:30px;display:grid;place-items:center;background:var(--tint);color:var(--rose);border-radius:11px}
+.brand svg{width:16px;height:16px}
+nav{display:flex;margin-right:-9px}
+nav a{display:flex;align-items:center;min-height:44px;min-width:44px;padding:0 9px;font-weight:650;font-size:.94rem;text-decoration:none;color:var(--soft);letter-spacing:-.02em}
+nav a[aria-current]{color:var(--rose);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.strip{background:var(--plum);color:#FFF;text-align:center;font-size:.875rem;line-height:1.5;padding:3px 12px}
+
+main{max-width:580px;margin:auto;padding:26px 20px 40px}
+main>*+*{margin-top:22px}
+.mid{text-align:center}
+.kicker{display:inline-block;color:var(--rose2);background:var(--tint);border-radius:999px;padding:4px 12px;font-size:.875rem;font-weight:750;letter-spacing:-.02em}
+.kicker+h1{margin-top:10px}
+.lead{color:var(--soft)} h1+.lead{margin-top:10px} h2+.lead{margin-top:4px}
+.sec>*+*{margin-top:12px}
+
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 16px;border-radius:17px;border:1.5px solid var(--rose);background:var(--rose);color:#FFF;font-weight:750;letter-spacing:-.025em;text-align:center;text-decoration:none;cursor:pointer}
+.btn:hover{background:#843454}
+.btn.sub{background:#FFF;color:var(--rose2);border-color:#D9AFC2}
+.btn.sub:hover{background:#F8EDF2}
+.btn:disabled{background:#F2EAF0;border:1.5px dashed #BFAAB8;color:#6A5C6B;cursor:not-allowed}
+.stack>*+*{margin-top:10px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px}
+.card>*+*{margin-top:12px}
+.rows>div{display:flex;justify-content:space-between;gap:14px;padding:11px 0}
+.rows>div+div{border-top:1px solid #F0E7ED}
+.rows dt{color:var(--soft);flex:none}
+.rows dd{font-weight:700;text-align:right}
+.card.rows{padding-top:6px;padding-bottom:6px}.card.rows>*{margin:0}
+.dots-list li{padding-left:17px;position:relative}
+.dots-list li+li{margin-top:5px}
+.dots-list li::before{content:"";position:absolute;left:1px;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--rose)}
+.memo{background:#F5EFF8;border-radius:16px;padding:14px 16px;color:var(--plum)}
+.memo b{display:block}
+
+/* 봉투 */
+.env{position:relative;isolation:isolate;max-width:380px;margin-left:auto;margin-right:auto;padding:12px 10px 0}
+.env::before{content:"";position:absolute;inset:0 0 8px;background:linear-gradient(150deg,#F4E4EC,#EFE7F5);border-radius:28px;z-index:-1}
+.slip{position:relative;margin:0 16px;background:#FFF;border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 4px 4px;padding:16px 16px 104px;animation:rise .7s cubic-bezier(.2,.8,.3,1) both}
+.slip dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;padding-right:32px;align-items:baseline}
+.slip dt{color:var(--soft);font-size:.875rem}
+.slip dd{font-weight:750;letter-spacing:-.03em}
+.heart{position:absolute;right:14px;top:14px;width:28px;height:34px;display:grid;place-items:center;border:1px dashed #C98BA6;border-radius:6px;background:#F7E5EC;color:var(--rose)}
+.heart svg{width:15px;height:15px}
+.pocket{position:relative;margin-top:-94px;aspect-ratio:320/150}
+.pocket svg{width:100%;height:100%}
+@keyframes rise{from{transform:translateY(50px)}to{transform:none}}
+
+.stamp{width:42px;height:51px;color:var(--c);flex:none}
+.spring{--c:var(--spring)}.summer{--c:var(--summer)}.autumn{--c:var(--autumn)}.winter{--c:var(--winter)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.875rem;font-weight:750;color:var(--c,var(--rose2))}
+.tag svg{width:14px;height:14px}
+
+/* 비교표 */
+.cmp{width:100%;border-collapse:collapse}
+.cmp th,.cmp td{padding:10px 4px;text-align:center;border-top:1px solid #F0E7ED}
+.cmp tr:first-child>*{border-top:0;color:var(--soft)}
+.cmp th:first-child{text-align:left;font-weight:500}
+.cmp td:last-child{font-weight:700;color:var(--rose2)}
+
+/* 프로필·입력 */
+.pick{position:relative;display:block}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick>span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;padding:10px;border:1.5px solid var(--line);border-radius:16px;background:#FFF;text-align:center;line-height:1.5}
+.pick input:checked+span{border-color:var(--rose);background:#FBEFF4;box-shadow:inset 0 0 0 1px var(--rose);font-weight:700}
+.pick input:checked+span .ck::before{content:"✓ "}
+.pick input:focus-visible+span{outline:3px solid var(--rose);outline-offset:3px}
+.pick input:disabled+span{background:#F4EEF3;color:#6A5C6B;border-style:dashed}
+.who>span{padding:16px 8px}
+.who b{font-size:1.15rem}
+.field+.field{margin-top:18px}
+.lab{display:block;font-weight:700;margin-bottom:6px}
+.fake{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:#FAF6FA}
+.fake small{font-size:.875rem;color:var(--soft);flex:none}
+.hint{color:var(--soft);margin-top:8px}
+.inp{display:block;width:100%;min-height:50px;padding:10px 12px;border:1.5px solid #B9A3B2;border-radius:14px;background:#FFF;color:var(--ink);font:inherit;-webkit-appearance:none;appearance:none}
+.inp:focus{outline:3px solid var(--rose);outline-offset:1px}
+.inp[aria-invalid=true]{border-color:#A3243B;box-shadow:inset 0 0 0 1px #A3243B}
+.ymd{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px}
+.ymd label{display:flex;align-items:center;gap:5px;min-width:0}.ymd .inp{padding:10px 8px;text-align:center;min-width:0;flex:1}
+.tile{margin-bottom:10px}.wide{grid-column:1/-1}
+/* 명식 표 */
+.chart{width:100%;border-collapse:separate;border-spacing:4px 0;table-layout:fixed;text-align:center;margin:0 -4px;width:calc(100% + 8px)}
+.chart th{font-weight:500;color:var(--soft);font-size:.9rem;padding:4px 0}
+.chart td{background:#F8F2F7;padding:8px 2px;line-height:1.4;font-size:.9rem}
+.chart td b{display:block;font-size:1.2rem;letter-spacing:0}
+.chart tr:nth-child(2) td{border-radius:14px 14px 0 0;padding-bottom:4px}.chart tr:nth-child(3) td{border-radius:0 0 14px 14px;padding-top:4px}
+.chart td.me{background:#F7E2EC}.chart td.none{color:var(--soft)}
+.els{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.els li{background:#FFF;border:1px solid var(--line);border-radius:12px;padding:6px 2px;line-height:1.35}.els b{display:block}
+.lunar-line{font-size:.94rem;color:var(--soft)}
+.notice{white-space:pre-line;font-size:.875rem;line-height:1.55;word-break:normal}
+/* v0.7 글의 출처 표시: 상황 맞춤(고른 상황) / 명식 근거(계산한 글자) */
+.chip{display:inline-block;font-size:.875rem;font-weight:750;letter-spacing:-.02em;line-height:1.5;border-radius:999px;padding:2px 10px;color:#7A4B12;background:#FBF0DC}
+.chip.n{color:#46508A;background:#E9ECF8}
+.part p{margin-top:6px}
+.todos li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:9px 0}.todos li+li{border-top:1px solid #E4D9EA}
+.todos .chip{align-self:start;color:var(--plum);background:#FFF;border:1px solid #D8C8E0}
+.points .val{font-weight:500;color:var(--soft);font-size:.94rem}.points .chip{margin-left:4px;padding:0 8px;color:var(--rose2);background:var(--tint)}
+.ev{width:100%;border-collapse:collapse;font-size:.9rem;letter-spacing:-.03em}
+.ev th,.ev td{border-top:1px solid #F0E7ED;padding:8px 2px;text-align:right}.ev tr:first-child>*{border-top:0;color:var(--soft)}.ev th:first-child{text-align:left}
+.ev td:last-child{font-weight:800}
+.check{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;min-height:44px;padding:8px 0;cursor:pointer}
+.check input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--rose)}
+.err{color:#A3243B;font-weight:700}
+.flow{display:flex;gap:6px;justify-content:center;color:var(--soft);font-size:.875rem}
+.flow b{color:var(--rose2)}
+
+/* 결과 */
+.quote{background:linear-gradient(125deg,#F4E5EF,#EAE4F7);color:var(--plum);border-radius:22px;padding:22px}
+.quote>*+*{margin-top:6px}
+.quote .kw{font-size:1.7rem;font-weight:800;letter-spacing:-.045em;line-height:1.35;color:var(--rose2)}
+.quote .kw+p{font-weight:700;font-size:1.08rem}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.four li{background:#FFF;border:1px solid var(--line);border-radius:17px;padding:14px 13px}
+.four b{display:block;color:var(--rose2)}
+details{background:#FFF;border:1px solid var(--line);border-radius:20px}
+summary{display:flex;align-items:center;gap:12px;min-height:54px;padding:13px 16px;cursor:pointer;list-style:none;font-weight:700;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.in{padding:2px 16px 18px}
+.in>*+*{margin-top:14px}
+.list>*+*{margin-top:10px}
+.sum{background:#F8F5F9;border-radius:16px;padding:4px 14px}
+.sum li{padding:10px 0;font-weight:650}
+.sum li+li{border-top:1px solid #E9E0EA}
+.body{line-height:1.85}
+.body p+p{margin-top:.9em}
+.todo{background:#F5EFF8;border-radius:16px;padding:14px 16px}
+.todo b{display:block;font-size:.875rem;color:var(--c,var(--rose2))}
+.more{border:0;border-radius:0}
+.more>summary{justify-content:center;border:1.5px solid #D9AFC2;border-radius:17px;color:var(--rose2)}
+.more>summary::after{margin-left:0}
+.more>.in{padding:16px 2px 0}
+.peek{display:grid;grid-template-columns:42px 1fr;gap:12px;background:#FFF;border:1px solid var(--line);border-radius:20px;padding:15px}
+.peek p{margin-top:4px}
+.prog{display:flex;align-items:center;gap:12px}
+.prog p{font-weight:750;white-space:nowrap}
+.prog div{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;flex:1}
+.prog i{height:9px;border-radius:9px;background:#E6D9E2}.prog i.on{background:var(--rose)}
+.cal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cal button,.cal .no{min-height:68px;padding:8px 4px;border-radius:15px;border:1.5px solid var(--line);background:#FFF;text-align:center;line-height:1.4;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cal button{cursor:pointer}
+.cal b{color:var(--c)}
+.cal span{font-size:.94rem;letter-spacing:-.03em}
+.cal button[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c);font-weight:700}
+.cal .no{background:#F4EEF3;border-style:dashed;color:var(--soft)}.cal .no b{color:inherit}
+.cal .no svg{width:14px;height:14px;margin-top:4px}
+.month{border-top:4px solid var(--c)}
+/* 운세 지수 도넛: 항목마다 정해진 색, 숫자와 이름은 항상 글자로 표시 */
+.luck{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px;text-align:center}
+.luck li{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.9rem;letter-spacing:-.04em;line-height:1.35}
+.ring{position:relative;width:66px;height:66px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.02rem;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.l0{--k:#B8336A;--t:#F5DEE8}.l1{--k:#C99200;--t:#F7EBCB}.l2{--k:#7C6BE0;--t:#E6E2FA}.l3{--k:#25A57F;--t:#D5F0E7}
+.ring circle{fill:none;stroke-width:4.4}
+.ring .t{stroke:var(--t)}.ring .v{stroke:var(--k)}
+.luckbox{border-top:1px solid #F0E7ED;padding-top:14px}
+.luckbox>*+*{margin-top:12px}
+.luckbox h4{margin:0;font-size:1rem;font-weight:800;letter-spacing:-.03em}
+.luckbox .tiny{font-size:.875rem;color:var(--soft);margin-top:2px}
+.points>div{padding:10px 0}.points>div+div{border-top:1px solid #F0E7ED}
+.points dt{font-weight:750}
+.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.jump button{min-height:44px;border:1px solid #D9AFC2;border-radius:999px;background:#FFF;color:var(--rose2);font-weight:700;padding:0 4px;cursor:pointer;letter-spacing:-.03em}
+.sec,.card,[data-top]{scroll-margin-top:98px}
+.price{font-size:2rem;font-weight:800;letter-spacing:-.04em;line-height:1.3;color:var(--rose)}
+.code{font-weight:800;font-size:1.2rem;letter-spacing:.01em;white-space:nowrap}
+.mark{width:64px;height:64px;margin:0 auto 14px;border-radius:24px;background:var(--tint);color:var(--rose);display:grid;place-items:center}
+.mark svg{width:32px;height:32px}
+.share{background:linear-gradient(150deg,#F6E1EB,#E6DEF5);border-radius:24px;padding:28px 20px;text-align:center;color:var(--plum)}
+.share .kw{font-size:1.6rem;font-weight:800;letter-spacing:-.045em;color:var(--rose2);line-height:1.4;margin:8px 0}
+.found{box-shadow:0 0 0 2px var(--rose)}
+.todo-tag{flex:none;font-size:.875rem;font-weight:700;color:#7A4B12;background:#FBF0DC;border-radius:999px;padding:2px 10px;align-self:flex-start}
+footer{max-width:580px;margin:auto;padding:0 20px calc(28px + env(safe-area-inset-bottom));color:var(--soft)}
+footer div{border-top:1px solid var(--line);padding-top:16px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:600px){main{padding-top:38px}h1{font-size:2.15rem}}
+@media(max-width:379px){.luck{grid-template-columns:1fr 1fr;gap:14px 8px}.ring{width:76px;height:76px}.ring b{font-size:1.12rem}}
+@media(max-width:360px){main,footer,.bar{padding-left:16px;padding-right:16px}h1{font-size:1.65rem}nav a{padding:0 7px}nav{margin-right:-7px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-frame" viewBox="0 0 48 58"><rect x="2" y="2" width="44" height="54" rx="8" fill="#FFF" stroke="currentColor" stroke-width="2" stroke-dasharray="2.5 2.8"/><rect x="7" y="7" width="34" height="44" rx="5" fill="currentColor" opacity=".12"/></symbol>
+  <symbol id="i-spring" viewBox="0 0 48 58"><use href="#i-frame"/><path d="M24 44V26M24 32c-9 0-11-6-11-11 8 0 11 5 11 11Zm0-4c0-7 4-11 11-11 0 7-4 11-11 11Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-summer" viewBox="0 0 48 58"><use href="#i-frame"/><path d="M24 14v4M24 40v4M9.5 29h4M34.5 29h4M14 19l3 3M31 36l3 3M34 19l-3 3M17 36l-3 3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="29" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+  <symbol id="i-autumn" viewBox="0 0 48 58"><use href="#i-frame"/><path d="M14 44 30 24M35 14c-14 0-21 7-19 21 13 2 20-7 19-21Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-winter" viewBox="0 0 48 58"><use href="#i-frame"/><path d="M24 15v28M12 22l24 14M36 22 12 36M20 17l4 4 4-4M20 41l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><rect x="2.5" y="7" width="11" height="7.5" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.7" y="5" width="18.6" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.5 6.2 8.500 6.400 8.500-6.400" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 16 16"><path d="M8 14C6 12 1 9 1 5a3.700 3.700 0 0 1 7-1.700A3.700 3.700 0 0 1 15 5c0 4-5 7-7 9Z" fill="currentColor"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6 4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 5v9M12 18.500v.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+</svg>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#home"><i aria-hidden="true"><svg><use href="#i-mail"/></svg></i>운명수신함</a>
+    <nav aria-label="주요 메뉴"><a href="#inbox">내 수신함</a><a href="#help">도움말</a></nav>
+  </div>
+  <p class="strip">로컬 테스트 · 입력한 정보는 저장·전송되지 않아요</p>
+</header>
+<main id="app"></main>
+<footer><div>
+  <a href="#help/legal">이용 안내·사업자 정보 (준비 중)</a>
+</div></footer>
+
+<script>
+(function(){
+'use strict';
+// 오픈소스(MIT) 고지 전문: 아래 NOTICE, 화면에서는 도움말
+// 자동 생성(gen-data.mjs). 절입: astronomy-engine 2.1.19(MIT) 계산값 / 음력 달 길이: korean-lunar-calendar 0.4.0(MIT)
+var MANSE_DATA={jy0:1919,jeol:'-fyrt9 wro x2q xl0 y5t ynn yxc yw1 yk6 y15 xgf wze wqf wrl x2p xl0 y5w yns yxg yw3 yk5 y12 xgc wze wqf wrm x2p xl0 y5v ynp yxe yw1 yk2 y11 xgb wze wqh wrp x2r xl1 y5v ynp yxf yw4 yk5 y13 xgc wzd wqg wrm x2p xkx y5s ynp yxg yw6 yk8 y17 xgd wzc wqd wrk x2n xkw y5t ynn yxg yw7 yka y16 xgd wzc wqc wrk x2n xky y5w ynq yxh yw6 yk9 y17 xgf wze wqf wrj x2m xku y5q ynm yxc yw2 yk8 y19 xgj wzj wqi wrl x2k xks y5n ynj yxe yw5 yka y1a xgi wzh wqh wrl x2l xkt y5p ynm yxf yw7 ykb y18 xgg wzf wqh wrn x2n xkv y5p yni yxa yw1 yk7 y17 xgg wzi wqi wro x2p xkx y5q ynj yxa yw1 yk8 y19 xgi wzi wqh wrm x2l xku y5q ynk yxc yw3 yk8 y1a xgj wzi wqh wrk x2k xkt y5p ynl yxc yw4 yk7 y17 xgg wzh wqg wrm x2n xkv y5r ynn yxf yw5 yk8 y16 xgf wzh wqi wrm x2n xkt y5o yni yxb yw4 yk8 y19 xgi wzh wqi wrn x2l xks y5m yni yxb yw7 ykc y1b xgi wzg wqe wri x2k xkt y5q ynm yxg yw9 yke y1c xgi wzf wqe wri x2i xkt y5p ynl yxb yw4 yka y1b xgk wzj wqh wrk x2j xkq y5n ynk yxc yw6 ykb y1e xgn wzl wqi wrj x2f xkn y5k yni yxf yw9 ykf y1f xgm wzm wqi wrk x2g xkn y5i yng yxc yw8 ykd y1d xgl wzj wqi wrm x2k xkr y5l ynh yxc yw7 yke y1e xgm wzk wqj wrm x2k xkq y5k ynd yx8 yw2 ykc y1g xgp wzo wqk wrl x2i xkp y5i yne yx8 yw3 ykd y1f xgp wzm wqi wrk x2h xkq y5l ynk yxd yw7 ykc y1e xgm wzl wqj wrl x2i xkq y5l ynh yx9 yw2 yk9 y1b xgl wzm wqk wro x2k xkq y5k ynf yxa yw4 ykc y1e xgm wzl wqi wrl x2h xko y5j ynh yxc yw9 ykg y1h xgn wzj wqg wri x2g xkn y5j yng yxb yw7 ykf y1f xgn wzj wqf wri x2g xkp y5l yni yxd yw7 ykf y1h xgp wzm wqh wri x2e xkl y5h yne yxa yw6 ykf y1i xgs wzp wql wrj x2e xki y5c ynb yxa yw8 ykg y1j xgq wzo wqj wrj x2e xkk y5f yne yxd ywa ykj y1j xgp wzm wqi wrk x2h xkm y5f ync yx7 yw4 yke y1i xgq wzo wql wrl x2h xkn y5f ynb yx6 yw4 ykf y1k xgt wzp wqk wri x2d xkk y5f yne yxa yw8 yki y1k xgu wzp wqk wri x2c xkj y5e yne yxa yw7 yke y1h xgq wzo wql wrk x2f xkl y5f ynf yxb yw8 ykg y1i xgq wzo wql wrk x2g xkj y5d ynb yx9 yw8 yki y1k xgt wzq wql wrj x2f xki y5b yna yx8 yw8 ykk y1m xgs wzo wqh wrg x2d xkj y5f yne yxd ywb ykl y1o xgt wzo wqh wrg x2c xkj y5f ynd yx9 yw6 ykg y1m xgv wzs wql wri x2c xkh y5c yna yx7 yw7 yki y1n xgw wzt wqm wri x29 xke y59 yna yxc ywb ykn y1o xgw wzt wql wrj x2b xke y59 yn9 yx8 yw8 ykk y1m xgt wzq wql wrk x2f xki y5b yn8 yx7 yw7 ykj y1o xgv wzr wql wrk x2d xkh y5b yn7 yx5 yw6 ykj y1p xgz wzu wqm wrj x2b xkf y59 yn6 yx5 yw6 ykj y1n xgx wzs wqk wrh x2a xkf y5b ync yxb yw9 ykk y1o xgv wzr wqk wri x2c xkg y5b yna yx8 yw6 ykh y1l xgv wzs wqn wrk x2c xkf y59 yn6 yx7 yw7 ykk y1o xgw wzr wql wrg x29 xkd y58 yn9 yxa ywd ykq y1s xgy wzr wqj wre x28 xkc y59 yn9 yx9 ywa ykm y1r xgx wzs wqj wre x29 xkd y58 yn9 yx8 ywa ykm y1s xh0 wzw wql wrg x27 xka y55 yn5 yx8 ywa yko y1u xh3 wzy wqp wri x27 xk8 y51 yn3 yx5 ywa yko y1t xh1 wzv wqn wri x29 xka y54 yn5 yx8 ywb ykq y1u xh0 wzv wqm wrj x2a xke y56 yn4 yx4 yw6 ykm y1s xh2 wzx wqo wrk x2b xkd y56 yn2 yx2 yw4 ykm y1s xh3 wzy wqn wrh x28 xka y55 yn6 yx8 ywa ykp y1u xh3 wzx wqn wrg x28 xka y55 yn8 yx8 yw8 ykl y1q xgz wzv wqo wri x2a xkc y56 yn6 yx7 yw9 ykm y1q xgz wzw wqn wri x29 xkb y53 yn4 yx7 ywb ykq y1u xh2 wzw wqn wrh x27 xk9 y53 yn2 yx6 ywb ykq y1v xh2 wzt wqj wre x25 xka y55 yn5 yx9 ywd yks y1x xh3 wzu wqj wrd x25 xk9 y55 yn5 yx7 yw9 ykp y1w xh5 wzz wqn wrg x24 xk6 y51 yn1 yx5 yw9 ykp y1w xh6 x00 wqo wrf x22 xk2 y4x yn2 yx8 ywe ykv y20 xh6 wzy wqo wrf x24 xk5 y4y yn1 yx6 ywc ykr y1x xh4 wzy wqn wrh x27 xk8 y50 ymz yx2 yw9 ykq y1x xh7 wzz wqo wrh x25 xk6 y4z ymy yx2 yw9 yks y21 xha x02 wqq wrh x24 xk4 y4y ymz yx3 yw8 ykq y1y xh7 x00 wqp wrf x24 xk5 y50 yn1 yx6 ywc ykq y1x xh6 wzz wqp wrg x26 xk6 y51 yn1 yx5 ywa ykq y1w xh6 x00 wqq wrj x27 xk6 y4z ymy yx3 yw9 ykr y1y xh6 wzz wqn wrf x23 xk4 y4y yn0 yx7 ywf ykw y23 xh9 wzy wqm wrc x22 xk4 y50 yn3 yx7 ywd yku y20 xh8 wzz wqn wrd x22 xk4 y4z yn2 yx4 ywb ykt y20 xha x02 wqp wrf x20 xk0 y4u ymy yx5 ywe ykw y24 xhd x05 wqr wrg x21 xjz y4s ymw yx4 ywd ykw y23 xh9 x02 wqp wrf x22 xk2 y4u ymw yx4 ywd ykw y23 xha x01 wqp wrf x24 xk4 y4w ymx yx1 yw9 yku y23 xhc x04 wqq wrh x23 xk3 y4w ymv ywz yw7 yks y23 xhc x05 wqp wre x20 xjz y4t ymy yx4 ywc ykw y25 xhc x04 wqq wrd x20 xjz y4v yn0 yx5 ywd ykt y20 xha x02 wqq wrg x22 xk1 y4v ymx yx3 ywa ykt y21 xh9 x03 wqq wrg x21 xjz y4r ymv yx2 ywe yky y27 xhd x04 wqp wre x20 xjz y4r ymv yx3 ywd ykz y26 xhc x02 wqn wrb x1z xjz y4t ymx yx3 ywd yky y27 xhe x03 wqo wrc x1y xjy y4t ymw yx3 ywb ykx y26 xhg x08 wqt wrf x1y xjw y4q ymu yx0 ywb ykw y26 xhg x08 wqs wre x1x xju y4n yms yx3 ywg yl0 y29 xhg x06 wqr wre x1z xjx y4q ymu yx2 ywe ykz y27 xhe x05 wqr wrf x22 xjz y4s ymt ywz ywa ykw y27 xhf x07 wqr wrf x1z xjw y4p yms yx0 ywc yky y2b xhj x09 wqs wre x1y xjv y4p ymu yx2 ywe yky y27 xhg x07 wqr wrd x1x xjw y4r ymu yx4 ywd yky y26 xhf x05 wqr wre x1z xjw y4q ymu yx2 ywd yky y28 xhg x07 wqs wrg x1z xjx y4o yms yx1 ywd ykz y29 xhg x06 wqq wrb x1w xjt y4n yms yx2 ywh yl4 y2c xhj x07 wqn wra x1t xju y4p ymv yx3 ywg yl2 y2b xhj x08 wqq wrb x1v xjt y4o ymt yx1 ywd ykz y2a xhk x0a wqt wrd x1t xjo y4i ymo yx0 ywf yl3 y2f xhn x0c wqv wrd x1u xjp y4i ymn yx0 ywh yl4 y2d xhk x09 wqs wre x1v xjs y4k ymo ywy ywe yl2 y2c xhk x09 wqs wrd x1x xju y4k ymo yww ywa yl1 y2d xhn x0d wqu wrf x1x xjt y4l ymo yww ywa ykz y2c xhn x0c wqt wrc x1t xjq y4k ymo yx0 ywd yl2 y2d xhm x0b wqt wrc x1u xjq y4l yms yx2 ywf yl1 y2a xhj x0a',ly0:1919,lday0:-18597,lunar:'7863 042j 056z 5aq3 04h5 05as 4at1 03p2 050b 2853 042f 68t2 05ze 061x 590p 04ad 03p2 3a0e 04z2 7bal 05n9 05sa 6bpm 05ex 048d 47dn 03ml 04z1 2baj 0591 7bkl 05e2 05ed 58gl 044b 03mj 39xz 046j 8ai3 04gl 04h6 6alm 059x 043a 4aem 057b 046f 38x2 05ud 78yd 048a 052l 5865 0432 0572 4bil 05r9 8bl5 05ec 05t6 6a1m 050b 042j 4ae3 056z aaq3 04h1 04ic 6at1 03p2 050b 5853 042f 04ej 38y2 061x 890p 04a5 03p2 59ym 04z2 05na 4byt 05sa 05ut 28k5 048c 7ajf 03ml 04z1 5baj 0591 05e2 3ax6 05ed 98fp 043e 057f 58d3 046j 0591 4as5 04h6 05at 28fp 043a 6aem 057b 046f'};
+/* 운명수신함 만세력 모듈. 화면·저장·통신을 쓰지 않는 순수 계산만 담습니다.
+   규칙: 입춘 절입 = 연주 경계, 12절 절입 = 월주 경계, 0시 = 일주 경계(23시대는 당일 자시),
+   경도·균시차 보정 없음, 당시 한국 표준시로 읽고 서머타임은 1시간 뺍니다. */
+var MANSE=(function(D){
+'use strict';
+var VERSION='manse-0.6.0',MIN=[1920,1,1],DAY=1440;
+var STEM='갑을병정무기경신임계',BRANCH='자축인묘진사오미신유술해',SH='甲乙丙丁戊己庚辛壬癸',BH='子丑寅卯辰巳午未申酉戌亥';
+var EL=['목','화','토','금','수'],BEL=[4,2,0,0,2,1,1,2,3,3,2,4],MAIN=[9,5,0,1,4,2,3,5,6,7,4,8]; // 지지 오행, 지지 본기
+var TEN=['비견','겁재','식신','상관','편재','정재','편관','정관','편인','정인'];
+var JEOL=['소한','입춘','경칩','청명','입하','망종','소서','입추','백로','한로','입동','대설'];
+var J=[],LY=[],a=0;
+D.jeol.split(' ').forEach(function(x){a+=parseInt(x,36);J.push(a)});
+(function(){var day=D.lday0;D.lunar.split(' ').forEach(function(x,i){
+  var leap=parseInt(x[0],16),bits=parseInt(x.slice(1),36).toString(2).slice(1),ms=[],m=1,b=0;
+  for(;m<=12;m++){ms.push({m:m,leap:false,start:day,n:bits[b]==='1'?30:29});day+=ms[ms.length-1].n;b++;
+    if(m===leap){ms.push({m:m,leap:true,start:day,n:bits[b]==='1'?30:29});day+=ms[ms.length-1].n;b++}}
+  LY.push({y:D.ly0+i,ms:ms,end:day})})})();
+function mod(n,k){return((n%k)+k)%k}
+function days(y,m,d){return Date.UTC(y,m-1,d)/864e5}
+function civil(n){var t=new Date(n*864e5);return{y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate()}}
+function validSolar(y,m,d){var c=civil(days(y,m,d));return c.y===y&&c.m===m&&c.d===d}
+function lunarOf(n){for(var i=0;i<LY.length;i++)if(n<LY[i].end){for(var j=LY[i].ms.length-1;j>=0;j--){var s=LY[i].ms[j];if(n>=s.start)return{y:LY[i].y,m:s.m,d:n-s.start+1,leap:s.leap}}}return null}
+function leapMonth(y){var e=LY[y-D.ly0];if(!e)return 0;var l=e.ms.filter(function(x){return x.leap})[0];return l?l.m:0}
+
+// 한국 법정 시계(IANA Asia/Seoul과 대조): 표준시 변경과 서머타임 구간. 벽시계 기준 [시작, 끝]
+var STD2=[days(1954,3,21)*DAY,days(1961,8,10)*DAY]; // UTC+8:30 구간
+var DST=[[1948,6,1,0,9,13,0],[1949,4,3,0,9,11,0],[1950,4,1,0,9,10,0],[1951,5,6,0,9,9,0],[1955,5,5,0,9,9,0],[1956,5,20,0,9,30,0],[1957,5,5,0,9,22,0],[1958,5,4,0,9,21,0],[1959,5,3,0,9,20,0],[1960,5,1,0,9,18,0],[1987,5,10,2,10,11,3],[1988,5,8,2,10,9,3]]
+  .map(function(r){return[days(r[0],r[1],r[2])*DAY+r[3]*60,days(r[0],r[4],r[5])*DAY+r[6]*60]});
+// 벽시계 분 → 가능한 읽기 목록. 서머타임 시작 때 건너뛴 시각은 빈 목록, 끝날 때 겹친 시각은 두 개
+function readWall(w){
+  var out=[],i,gap=false,r;
+  function std(s,dst){out.push({std:s,utc:s-(s>=STD2[0]&&s<STD2[1]?510:540),dst:dst})}
+  if(w>=STD2[1]&&w<STD2[1]+30)return[]; // 1961-08-10 0시에 시계를 30분 앞당김
+  for(i=0;i<DST.length;i++){r=DST[i];
+    if(w>=r[0]&&w<r[0]+60)gap=true;
+    else if(w>=r[0]+60&&w<r[1]){std(w-60,true);if(w>=r[1]-60)std(w,false)}}
+  if(!gap&&!out.length)std(w,false);
+  if(w>=STD2[0]-30&&w<STD2[0])out.push({std:w,utc:w-510,dst:false}); // 1954-03-21 0시에 30분 늦춤
+  return out}
+
+function jeolBefore(u){var lo=0,hi=J.length-1;while(lo<hi){var k=(lo+hi+1)>>1;if(J[k]<=u)lo=k;else hi=k-1}return lo}
+// 절 번호 → 연주·월주(60갑자 번호)
+function ymOf(j){var y=D.jy0+Math.floor(j/12),i=j%12,sy=i<1?y-1:y,yp=mod(sy-1984,60),o=i<1?11:i-1; // o: 인월=0 … 축월=11
+  var st=mod((yp%10%5)*2+2+o,10),br=mod(2+o,12);return{year:yp,month:sexa(st,br)}}
+function sexa(s,b){for(var i=0;i<60;i++)if(i%10===s&&i%12===b)return i}
+function dayPillar(n){return mod(n+17,60)}
+function hourPillar(dp,min){var b=mod(Math.floor((min+60)/120),12);return sexa(mod((dp%10%5)*2+b,10),b)}
+function at(r,j,noHour){var n=Math.floor(r.std/DAY),p=ymOf(j),dp=dayPillar(n);return{year:p.year,month:p.month,day:dp,hour:noHour?null:hourPillar(dp,r.std-n*DAY)}}
+function sig(p){return[p.year,p.month,p.day,p.hour].join()}
+function kst(u){var n=Math.floor((u+540)/DAY),m=u+540-n*DAY,c=civil(n);c.h=Math.floor(m/60);c.mi=m%60;return c}
+function clock(m){var h=Math.floor(m/60),i=m%60;return(h===0?'밤 ':h===12?'낮 ':h<12?'오전 ':'오후 ')+(h%12||12)+'시'+(i?' '+i+'분':'')}
+function fail(code,msg){return{ok:false,code:code,message:msg}}
+function isInt(x){return typeof x==='number'&&isFinite(x)&&Math.floor(x)===x}
+
+/* input: {y,m,d,cal:'solar'|'lunar',leap:bool,time:null|{h,mi}}, today: [y,m,d]
+   → {ok:false,code,message} 또는 {ok:true,version,solar,lunar,cases,certain,notes}
+   cases는 이 입력으로 가능한 명식 전부입니다. 하나로 좁혀지지 않으면 certain=false이고, 대표를 임의로 고르지 않습니다. */
+function compute(q,today){
+  var y=q.y,m=q.m,d=q.d,t=q.time,n,i;
+  if(!isInt(y)||!isInt(m)||!isInt(d))return fail('format','생년월일을 숫자로 모두 입력해 주세요.');
+  if(q.cal!=='solar'&&q.cal!=='lunar')return fail('calendar','양력과 음력 중 하나를 골라 주세요.');
+  if(m<1||m>12||d<1||d>31)return fail('date','달력에 없는 날짜예요. 월과 일을 다시 확인해 주세요.');
+  if(y<(q.cal==='lunar'?MIN[0]-1:MIN[0])||y>today[0])return y>today[0]?fail('future','오늘보다 뒤의 날짜예요. 태어난 해를 다시 확인해 주세요.'):fail('range','지금은 1920년 이후에 태어난 날짜만 계산할 수 있어요.');
+  if(q.cal==='solar'){
+    if(!validSolar(y,m,d))return fail('date',y+'년 '+m+'월에는 '+d+'일이 없어요.');
+    n=days(y,m,d);
+  }else{
+    var e=LY[y-D.ly0];if(!e)return fail('range','이 해의 음력은 아직 지원하지 않아요.');
+    var s=e.ms.filter(function(x){return x.m===m&&x.leap===!!q.leap})[0];
+    if(!s)return fail('leap',y+'년에는 윤'+m+'월이 없어요.'+(leapMonth(y)?' 이 해의 윤달은 윤'+leapMonth(y)+'월이에요.':' 이 해에는 윤달이 없어요.'));
+    if(d>s.n)return fail('date','음력 '+y+'년 '+(s.leap?'윤':'')+m+'월은 '+s.n+'일까지 있어요.');
+    n=s.start+d-1;
+  }
+  if(n<days(MIN[0],MIN[1],MIN[2]))return fail('range','지금은 1920년 이후에 태어난 날짜만 계산할 수 있어요.');
+  if(n>days(today[0],today[1],today[2]))return fail('future','오늘보다 뒤의 날짜예요. 생년월일을 다시 확인해 주세요.');
+  var cases=[],notes=[],jd=null;
+  function add(p,min){var k=sig(p),c=cases.filter(function(x){return x.key===k})[0];if(!c){c={key:k,pillars:p,mins:[]};cases.push(c)}if(min!=null)c.mins.push(min)}
+  if(t){
+    if(!isInt(t.h)||!isInt(t.mi)||t.h<0||t.h>23||t.mi<0||t.mi>59)return fail('time','태어난 시간을 시와 분으로 입력해 주세요. 모르면 ‘모름’을 골라 주세요.');
+    var rs=readWall(n*DAY+t.h*60+t.mi);
+    if(!rs.length)return fail('gap','그날은 시계를 앞당겨서 '+clock(t.h*60+t.mi)+'이 없었어요. 시간을 다시 확인하거나 ‘모름’을 골라 주세요.');
+    rs.forEach(function(r){var j=jeolBefore(r.utc);add(at(r,j));
+      if(r.utc-J[j]<=1){add(at(r,j-1));jd=j}
+      if(J[j+1]-r.utc<=1){add(at(r,j+1));jd=j+1}
+      var near=r.utc-J[j]<=30?j:J[j+1]-r.utc<=30?j+1:null;
+      if(near!==null&&jd===null)notes.push({code:'near',text:JEOL[near%12]+' 절입과 30분 안쪽이에요. 기록된 시간이 조금만 달라도 월주'+(near%12===1?'와 연주':'')+'가 바뀔 수 있어요.'})});
+    if(jd!==null)notes.push({code:'edge',text:JEOL[jd%12]+' 절입과 1분 안쪽이라 앞뒤를 가를 수 없어요. 가능한 경우를 모두 보여드려요.'});
+    if(rs.length>1)notes.push({code:'fold',text:'그날 시계를 늦추면서 같은 시각이 두 번 지나갔어요. '+(cases.length>1?'가능한 경우를 모두 보여드려요.':'어느 쪽이어도 명식은 같아요.')});
+    else if(rs[0].dst)notes.push({code:'dst',text:'서머타임을 쓰던 때라 한 시간을 뺀 '+clock(mod(rs[0].std,DAY))+'으로 계산했어요. 기록이 이미 표준시라면 결과가 달라질 수 있어요.'});
+    cases.forEach(function(c){c.label=cases.length>1?'가능한 경우 '+(cases.indexOf(c)+1):''});
+  }else{
+    for(i=0;i<DAY;i++)readWall(n*DAY+i).forEach(function(r){add(at(r,jeolBefore(r.utc),true),i)});
+    cases.forEach(function(c){var a=c.mins[0],b=c.mins[c.mins.length-1];c.label=cases.length<2?'':a===0?clock(b)+'까지 태어남':b===DAY-1?clock(a)+'부터 태어남':clock(a)+'부터 '+clock(b)+'까지 태어남';c.from=a;c.to=b;delete c.mins});
+    notes.push({code:'notime',text:'태어난 시간을 몰라 시주는 계산하지 않았어요.'});
+    if(cases.length>1)notes.push({code:'split',text:'이날은 태어난 시간에 따라 명식이 달라져요. 맞는 때를 골라 주세요. 모르면 한 가지로 정하지 않습니다.'});
+  }
+  if(n*DAY<STD2[1]&&n*DAY+DAY>STD2[0])notes.push({code:'830',text:'당시 한국 표준시는 지금보다 30분 늦었어요. 절기는 그 차이를 반영해 비교했고, 태어난 시각은 당시 시계 그대로 읽었어요.'});
+  cases.forEach(function(c){delete c.mins;c.chart=chart(c.pillars)});
+  return{ok:true,version:VERSION,solar:civil(n),lunar:lunarOf(n),cases:cases,certain:cases.length===1,notes:notes}}
+
+function ten(ds,s){var a=ds>>1,b=s>>1,rel=mod(b-a,5);return TEN[rel*2+(ds%2===s%2?0:1)]} // 비겁·식상·재성·관성·인성 차례
+function name(i){return STEM[i%10]+BRANCH[i%12]}
+function hanja(i){return SH[i%10]+BH[i%12]}
+function chart(p){var ds=p.day%10,cnt=[0,0,0,0,0],cols=['year','month','day','hour'].map(function(k){if(p[k]===null)return null;var s=p[k]%10,b=p[k]%12;cnt[s>>1]++;cnt[BEL[b]]++;
+    return{key:k,name:name(p[k]),hanja:hanja(p[k]),stemEl:EL[s>>1],branchEl:EL[BEL[b]],stemTen:k==='day'?'일간':ten(ds,s),branchTen:ten(ds,MAIN[b])}});
+  return{cols:cols,elements:cnt,dayStem:ds}}
+// 대상 연도의 세운과 양력 월별 월운. 월 대표값은 매달 15일 낮 12시(한국시간)
+function luck(year){var ms=[];for(var m=1;m<=12;m++){var j=jeolBefore(days(year,m,15)*DAY+720-540),p=ymOf(j),b=ymOf(j-1),c=kst(J[j]);ms.push({m:m,pillar:p.month,name:name(p.month),before:name(b.month),jeol:JEOL[j%12],at:c,atText:c.m+'월 '+c.d+'일 '+clock(c.h*60+c.mi),yearPillar:p.year})}
+  return{year:year,pillar:mod(year-1984,60),name:name(mod(year-1984,60)),months:ms,ipchun:kst(J[(year-D.jy0)*12+1])}}
+return{VERSION:VERSION,compute:compute,luck:luck,leapMonth:leapMonth,ten:ten,name:name,hanja:hanja,EL:EL,TEN:TEN,BEL:BEL,MAIN:MAIN,
+  _:{J:J,LY:LY,days:days,civil:civil,lunarOf:lunarOf,readWall:readWall,JEOL:JEOL,kst:kst,dayPillar:dayPillar}}
+})(MANSE_DATA);// 원고: 망치 v0.7 데이터셋을 문장으로 풀어 쓴 것
+var COPY={"ten":[["내 자리 지키기","정리"],["나갈 돈 살피기","점검"],["만들어 내기","실행"],["말과 아이디어","대화"],["움직이는 돈과 만남","점검"],["쌓이는 돈과 약속","기록"],["마감과 책임","예약"],["약속과 순서","정리"],["혼자 파고들기","기록"],["배우고 채우기","실행"]],"job":{"work":[[["담당 나누기","같은 업무를 둘이 나눠 맡고 있다면, 누가 어디까지 하는지 흐려지는 장면을 떠올려 보세요.","일을 더 받을지 고민될 때는 내 담당이 맞는지, 마감이 언제인지 두 가지만 보고 정해 보세요.","첫 주에 업무별 담당자와 마감일을 한 줄씩 적은 표를 동료에게 공유하고 답을 받아 두세요."],["회식비 한도","회식이나 경조사가 이어져 생각보다 많이 쓰게 되는 장면을 떠올려 보세요.","모임에 갈지 고를 때는 이번 달에 이미 나간 모임비부터 확인해 보세요.","5일까지 이번 달 모임비 한도를 숫자로 정하고, 쓸 때마다 메모장에서 남은 금액을 고쳐 적으세요."],["초안 먼저 공유","보고서를 혼자 붙들고 있다가 마감 전날에야 보여 주는 장면을 떠올려 보세요.","완성도가 고민된다면 제목과 결론, 근거 세 줄이 있는지만 보고 먼저 보여 주세요.","마감 사흘 전에 초안을 팀원 한 명에게 보내고, 고칠 점 두 가지를 받아 적으세요."],["회의 개선안","회의에서 답답했던 절차를 바꾸자고 말하고 싶은 장면을 떠올려 보세요.","의견을 낼지 망설여진다면 불편한 점, 바꿀 방법, 줄어드는 시간을 한 줄씩 말할 수 있는지 보세요.","둘째 주 회의 전날까지 개선안 하나를 세 줄로 적고, 회의에서 말한 뒤 나온 답을 기록하세요."],["협업 조건표","다른 팀의 협업이나 새 업무를 제안받는 장면을 떠올려 보세요.","수락하기 전에 예상 시간, 내가 맡을 범위, 지금 일에서 뺄 것을 먼저 비교해 보세요.","제안을 받은 날 필요한 시간과 조건을 표로 적고, 이미 잡힌 일정을 본 뒤 24시간 안에 답하세요."],["월급날 고정비","월급이 들어온 뒤 자동이체가 줄줄이 빠져나가는 장면을 떠올려 보세요.","남길 지출을 고를 때는 최근 두 달 안에 실제로 쓴 것인지 확인해 보세요.","월급날 저녁에 자동이체 내역을 목록으로 옮겨 적고, 쓰지 않는 항목 하나를 해지하세요."],["마감 거꾸로 세기","평가나 마감 일정이 한 주에 몰리는 장면을 떠올려 보세요.","무엇부터 할지는 마감이 빠른 일보다 다른 사람이 기다리는 일을 먼저 놓고 정해 보세요.","월초에 가장 큰 마감에서 거꾸로 세어 중간 확인일 두 개를 달력에 등록하세요."],["보고 양식","보고할 때마다 형식이 달라 다시 고치는 장면을 떠올려 보세요.","새 양식을 쓸지 고를 때는 읽는 사람이 1분 안에 결론을 찾을 수 있는지 보세요.","셋째 주까지 자주 쓰는 보고 양식 하나를 정리해 팀이 함께 쓰는 폴더에 저장하세요."],["업무 자료 메모","업무에 필요한 자료를 읽다가 창이 열 개쯤 열려 있는 장면을 떠올려 보세요.","더 찾을지 멈출지는 지금 답하려는 질문 한 줄에 도움이 되는지로 정해 보세요.","평일 저녁 하루를 골라 30분 동안 읽고, 업무에 쓸 내용 세 줄을 메모로 남기세요."],["사내 교육","배우고 싶던 업무 교육 안내를 보고도 미루는 장면을 떠올려 보세요.","신청할지 고를 때는 두 달 안에 쓸 일이 있는지, 근무 시간과 겹치지 않는지 확인하세요.","15일까지 교육 하나를 골라 신청하고, 확인 메일을 일정표에 붙여 두세요."]],[["인수인계 나누기","연말 휴가 때문에 서로의 일을 잠시 맡는 장면을 떠올려 보세요.","대신 맡을 일은 멈추면 안 되는 일과 돌아와서 해도 되는 일로 갈라 보세요.","휴가 일주일 전까지 맡길 일 세 가지와 연락할 사람을 한 장에 적어 보내세요."],["연말 모임비 미리","연말 약속 이야기가 하나둘 나오기 시작하는 장면을 떠올려 보세요.","모두 갈 수 없다면 올해 실제로 자주 만난 사람들의 자리부터 골라 보세요.","이번 달 말까지 연말 모임에 쓸 한도를 정하고, 가고 싶은 자리 두 개만 메모에 적으세요."],["올해 성과 한 장","한 해 동안 한 일을 물었을 때 바로 떠오르지 않는 장면을 떠올려 보세요.","적을 일을 고를 때는 숫자나 파일로 보여 줄 수 있는 결과부터 넣어 보세요.","둘째 주까지 올해 끝낸 일 세 가지를 한 장으로 만들어 상사나 동료에게 보여 주세요."],["면담에서 할 말","상사와 면담하면서 하고 싶던 말을 꺼낼지 고민하는 장면을 떠올려 보세요.","말할 내용은 느낌보다 있었던 일, 바라는 점, 언제까지인지로 나눠 골라 보세요.","면담 이틀 전에 하고 싶은 말을 세 문장으로 적고, 끝난 날 받은 답을 기록하세요."],["내년 업무 제안","내년에 맡을 새 업무를 미리 제안받는 장면을 떠올려 보세요.","좋아 보이는 이름보다 하루 일과가 어떻게 바뀌는지를 먼저 물어보세요.","답하기 전에 업무 시간, 평가 기준, 시작일을 질문 세 개로 보내고 답을 저장하세요."],["연말정산 서류","연말정산 서류를 마지막 날에 급히 찾는 장면을 떠올려 보세요.","먼저 챙길 서류는 온라인에서 바로 받을 수 없는 것부터 골라 보세요.","이번 달 셋째 주까지 필요한 서류 목록을 만들고, 받은 것에 표시해 한 폴더에 저장하세요."],["연말 마감표","해를 넘기면 안 되는 일이 한꺼번에 보이는 장면을 떠올려 보세요.","남은 일은 올해 끝낼 것, 넘겨도 될 것, 그만둘 것으로 갈라 보세요.","첫째 주 월요일에 올해 끝낼 일 세 개의 마감일을 달력에 등록하고 팀에 알리세요."],["규정 확인","휴가와 비용 처리 기한을 놓칠까 헷갈리는 장면을 떠올려 보세요.","사람마다 말이 다를 때는 담당 부서의 안내문에 적힌 날짜를 기준으로 삼으세요.","월초에 연차와 비용 처리 마감일을 안내문에서 찾아 달력 한곳에 표시하세요."],["업무 돌아보기","올해 반복했던 실수의 까닭을 혼자 곱씹는 장면을 떠올려 보세요.","고칠 점은 내 능력이 아니라 순서나 도구를 바꿔서 줄일 수 있는 것부터 고르세요.","마지막 주에 다시 하지 않을 방식 하나와 바꿀 방법 하나를 업무 메모에 적으세요."],["내년에 배울 것","내년에 배우고 싶은 것이 많아 목록만 길어지는 장면을 떠올려 보세요.","하나를 고르기 어렵다면 지금 맡은 일에서 가장 자주 막히는 부분과 이어 보세요.","월말까지 배우고 싶은 주제를 세 개로 줄이고, 옆에 필요한 시간과 비용을 적으세요."]],[["인수인계 나누기","연말 휴가 때문에 서로의 일을 잠시 맡는 장면을 떠올려 보세요.","대신 맡을 일은 멈추면 안 되는 일과 돌아와서 해도 되는 일로 갈라 보세요.","휴가 일주일 전까지 맡길 일 세 가지와 연락할 사람을 한 장에 적어 보내세요."],["송년 모임비","송년회와 선물 비용이 한 주에 겹치는 장면을 떠올려 보세요.","모두 갈 수 없다면 올해 실제로 자주 만난 사람들의 자리부터 골라 보세요.","월초에 갈 모임을 두 개만 고르고, 각각 쓸 금액을 달력 메모에 적으세요."],["올해 성과 한 장","한 해 동안 한 일을 물었을 때 바로 떠오르지 않는 장면을 떠올려 보세요.","적을 일을 고를 때는 숫자나 파일로 보여 줄 수 있는 결과부터 넣어 보세요.","둘째 주까지 올해 끝낸 일 세 가지를 한 장으로 만들어 상사나 동료에게 보여 주세요."],["면담에서 할 말","상사와 면담하면서 하고 싶던 말을 꺼낼지 고민하는 장면을 떠올려 보세요.","말할 내용은 느낌보다 있었던 일, 바라는 점, 언제까지인지로 나눠 골라 보세요.","면담 이틀 전에 하고 싶은 말을 세 문장으로 적고, 끝난 날 받은 답을 기록하세요."],["내년 업무 제안","내년에 맡을 새 업무를 미리 제안받는 장면을 떠올려 보세요.","좋아 보이는 이름보다 하루 일과가 어떻게 바뀌는지를 먼저 물어보세요.","답하기 전에 업무 시간, 평가 기준, 시작일을 질문 세 개로 보내고 답을 저장하세요."],["연말정산 서류","연말정산 서류를 마지막 날에 급히 찾는 장면을 떠올려 보세요.","먼저 챙길 서류는 온라인에서 바로 받을 수 없는 것부터 골라 보세요.","이번 달 셋째 주까지 필요한 서류 목록을 만들고, 받은 것에 표시해 한 폴더에 저장하세요."],["연말 마감표","해를 넘기면 안 되는 일이 한꺼번에 보이는 장면을 떠올려 보세요.","남은 일은 올해 끝낼 것, 넘겨도 될 것, 그만둘 것으로 갈라 보세요.","첫째 주 월요일에 올해 끝낼 일 세 개의 마감일을 달력에 등록하고 팀에 알리세요."],["규정 확인","휴가와 비용 처리 기한을 놓칠까 헷갈리는 장면을 떠올려 보세요.","사람마다 말이 다를 때는 담당 부서의 안내문에 적힌 날짜를 기준으로 삼으세요.","월초에 연차와 비용 처리 마감일을 안내문에서 찾아 달력 한곳에 표시하세요."],["업무 돌아보기","올해 반복했던 실수의 까닭을 혼자 곱씹는 장면을 떠올려 보세요.","고칠 점은 내 능력이 아니라 순서나 도구를 바꿔서 줄일 수 있는 것부터 고르세요.","마지막 주에 다시 하지 않을 방식 하나와 바꿀 방법 하나를 업무 메모에 적으세요."],["내년에 배울 것","내년에 배우고 싶은 것이 많아 목록만 길어지는 장면을 떠올려 보세요.","하나를 고르기 어렵다면 지금 맡은 일에서 가장 자주 막히는 부분과 이어 보세요.","월말까지 배울 주제 하나와 첫 수업이나 첫 책을 정해 1월 일정에 등록하세요."]]],"free":[[["내 단가표","비슷한 일을 하는 사람의 가격을 보고 내 단가가 흔들리는 장면을 떠올려 보세요.","가격을 바꾸기 전에 포함된 작업과 수정 횟수가 나와 같은지 비교해 보세요.","첫 주에 기본, 추가, 급한 작업의 가격을 세 줄로 정리해 견적 답장에 넣을 문구로 저장하세요."],["할인 마지노선","“조금만 깎아 주세요”라는 말에 바로 답하기 어려운 장면을 떠올려 보세요.","금액을 낮춘다면 작업 범위나 수정 횟수 중 무엇을 함께 줄일지 정해 보세요.","5일까지 가장 낮은 금액과 그때 빠지는 작업을 적고, 할인 문의에 쓸 답장을 저장하세요."],["새 작업물","끝낸 작업이 있는데도 포트폴리오에는 예전 것만 있는 장면을 떠올려 보세요.","올릴 작업은 가장 멋진 것보다 다음에 받고 싶은 일과 닮은 것을 골라 보세요.","둘째 주까지 작업물 하나에 맡은 역할과 결과를 두 줄로 붙여 올리고, 링크가 열리는지 확인하세요."],["작업 방식 제안","수정 요청이 여러 사람에게서 따로 와서 정리가 안 되는 장면을 떠올려 보세요.","방식을 바꾸자고 할 때는 내 불편보다 고객이 줄일 수 있는 시간을 먼저 말해 보세요.","다음 작업을 시작하는 주에 ‘수정 요청은 한 번에 모아서’라는 제안을 보내고 답을 받아 두세요."],["새 거래 확인","새 거래처에서 빠른 답을 바라며 문의가 온 장면을 떠올려 보세요.","맡을지 정하기 전에 납기, 단가, 결제일 세 가지가 모두 적혀 있는지 보세요.","문의받은 날 이 세 가지를 묻는 답장을 보내고, 답이 모두 온 뒤 24시간 안에 결정하세요."],["세금 통장","들어온 돈을 모두 쓸 수 있는 돈으로 생각하게 되는 장면을 떠올려 보세요.","쓸 수 있는 금액은 세금과 고정비를 먼저 뺀 숫자로 계산해 보세요.","입금된 날 세금과 고정비 몫을 다른 통장으로 옮기고, 남은 금액을 장부에 적으세요."],["겹친 납기","납기가 같은 주에 두 개 이상 겹치는 장면을 떠올려 보세요.","순서를 정할 때는 고객의 확인이 필요한 작업을 먼저 보내는 편이 기다리는 시간을 줄여요.","월초에 납기를 한 달 달력에 모두 등록하고, 겹치는 작업 하나는 날짜를 다시 협의하세요."],["계약서 양식","말로 정한 내용이 서로 다르게 기억되는 장면을 떠올려 보세요.","시작해도 되는지는 작업 범위, 수정 횟수, 결제일이 글로 남아 있는지로 판단하세요.","셋째 주까지 견적서와 계약서에 빠진 항목을 채워 새 양식으로 정리하고 다음 거래부터 쓰세요."],["새 도구 시험","새 도구를 써 보고 싶지만 진행 중인 작업에 바로 넣기 불안한 장면을 떠올려 보세요.","바꿀지 고를 때는 지금보다 몇 분 줄어드는지 직접 재 보고 정하세요.","주말 하루에 작은 연습 작업으로 30분만 써 보고, 걸린 시간과 막힌 점을 기록하세요."],["사업 상담 찾기","세금이나 계약처럼 혼자 찾기 어려운 문제에 막힌 장면을 떠올려 보세요.","도움을 고를 때는 비용보다 내 질문에 답할 수 있는 곳인지 먼저 확인하세요.","15일까지 공공기관의 교육이나 상담 한 곳에 신청하고, 물어볼 질문 세 개를 적어 두세요."]],[["거래처 정리","한 해 거래를 돌아보며 다시 일하고 싶은 곳을 떠올려 보세요.","계속할 거래는 금액만 보지 말고 수정 횟수와 입금 날짜도 함께 비교해 보세요.","둘째 주까지 거래처를 ‘먼저 연락’, ‘기다리기’, ‘조건 바꾸기’로 나눠 표에 적으세요."],["연말 할인 문의","연말 할인이나 덤 작업을 부탁받는 장면을 떠올려 보세요.","한 곳에만 해 주기 어려운 조건이라면 기간과 작업 수를 정해 두고 답하세요.","월초에 할인 여부와 끝나는 날을 정하고, 모든 문의에 똑같이 보낼 안내문을 저장하세요."],["대표 작업 세 개","올해 한 작업을 모아 보며 무엇을 앞에 둘지 고민하는 장면을 떠올려 보세요.","대표 작업은 과정과 결과를 짧게 설명할 수 있는 것부터 골라 보세요.","셋째 주까지 대표 작업 세 개의 순서를 바꾸고, 휴대폰에서 첫 화면을 확인하세요."],["가격 조정 안내","내년 가격이나 작업 방식을 바꾸고 싶지만 말을 꺼내기 어려운 장면을 떠올려 보세요.","알릴 내용은 바뀌는 점, 시작일, 이미 진행 중인 작업의 기준으로 나눠 보세요.","시행하기 한 달 전에 세 문장짜리 안내를 보내고, 확인 답장을 거래처별로 저장하세요."],["내년 첫 거래","내년 초 일정을 미리 잡자는 문의를 받는 장면을 떠올려 보세요.","날짜를 비워 두기 전에 예약금과 취소 조건을 먼저 확인하세요.","답장하기 전에 내년 초에 작업할 수 있는 주를 표시하고, 예약 조건을 글로 보내세요."],["미수금 확인","끝난 작업인데 입금 표시가 비어 있는 장면을 떠올려 보세요.","먼저 연락할 곳은 금액이 큰 곳보다 약속한 날짜가 지난 곳부터 고르세요.","첫째 주에 올해 청구서와 입금 내역을 맞춰 보고, 비어 있는 곳에 확인 메일을 보내세요."],["휴무 공지","쉬기로 한 날에도 급한 요청이 들어오는 장면을 떠올려 보세요.","급한 일인지 고를 때는 오늘 답하지 않으면 멈추는 일인지 물어보세요.","월초에 연말 휴무와 마지막 접수일을 정해 거래처에 보내고 소개 화면에도 등록하세요."],["증빙 모으기","세금 신고 때 영수증이 여기저기 흩어져 있는 장면을 떠올려 보세요.","버릴지 남길지 헷갈리면 거래 상대와 날짜, 금액이 보이는지 확인하세요.","이번 달 마지막 주 전에 영수증을 월별 폴더로 정리하고, 빠진 달을 표시하세요."],["작업 시간 기록","바빴는데 어디에 시간을 썼는지 잘 모르겠는 장면을 떠올려 보세요.","내년 가격을 정할 때는 느낌보다 실제로 걸린 시간을 기준으로 삼아 보세요.","최근 작업 두 개의 걸린 시간을 저녁에 되짚어 적고, 시간당 금액을 계산해 두세요."],["내년 배움 하나","더 익히고 싶은 기술을 모두 배우려다 신청만 늘어나는 장면을 떠올려 보세요.","올해 가장 자주 밖에 맡긴 일이 무엇인지 보고 하나만 골라 보세요.","월말까지 배울 기술 하나를 정하고, 연습할 작은 결과물의 마감일을 적으세요."]],[["거래처 정리","한 해 거래를 돌아보며 다시 일하고 싶은 곳을 떠올려 보세요.","계속할 거래는 금액만 보지 말고 수정 횟수와 입금 날짜도 함께 비교해 보세요.","둘째 주까지 거래처를 ‘먼저 연락’, ‘기다리기’, ‘조건 바꾸기’로 나눠 표에 적으세요."],["연말 할인 문의","연말 할인이나 덤 작업을 부탁받는 장면을 떠올려 보세요.","한 곳에만 해 주기 어려운 조건이라면 기간과 작업 수를 정해 두고 답하세요.","월초에 할인 여부와 끝나는 날을 정하고, 모든 문의에 똑같이 보낼 안내문을 저장하세요."],["대표 작업 세 개","올해 한 작업을 모아 보며 무엇을 앞에 둘지 고민하는 장면을 떠올려 보세요.","대표 작업은 과정과 결과를 짧게 설명할 수 있는 것부터 골라 보세요.","셋째 주까지 대표 작업 세 개의 순서를 바꾸고, 휴대폰에서 첫 화면을 확인하세요."],["가격 조정 안내","내년 가격이나 작업 방식을 바꾸고 싶지만 말을 꺼내기 어려운 장면을 떠올려 보세요.","알릴 내용은 바뀌는 점, 시작일, 이미 진행 중인 작업의 기준으로 나눠 보세요.","시행하기 한 달 전에 세 문장짜리 안내를 보내고, 확인 답장을 거래처별로 저장하세요."],["내년 첫 거래","내년 초 일정을 미리 잡자는 문의를 받는 장면을 떠올려 보세요.","날짜를 비워 두기 전에 예약금과 취소 조건을 먼저 확인하세요.","답장하기 전에 1월 달력에서 작업 가능한 날을 표시하고, 예약 조건을 글로 보내세요."],["미수금 확인","끝난 작업인데 입금 표시가 비어 있는 장면을 떠올려 보세요.","먼저 연락할 곳은 금액이 큰 곳보다 약속한 날짜가 지난 곳부터 고르세요.","첫째 주에 올해 청구서와 입금 내역을 맞춰 보고, 비어 있는 곳에 확인 메일을 보내세요."],["휴무 공지","쉬기로 한 날에도 급한 요청이 들어오는 장면을 떠올려 보세요.","급한 일인지 고를 때는 오늘 답하지 않으면 멈추는 일인지 물어보세요.","월초에 연말 휴무와 마지막 접수일을 정해 거래처에 보내고 소개 화면에도 등록하세요."],["증빙 모으기","세금 신고 때 영수증이 여기저기 흩어져 있는 장면을 떠올려 보세요.","버릴지 남길지 헷갈리면 거래 상대와 날짜, 금액이 보이는지 확인하세요.","이번 달 마지막 주 전에 영수증을 월별 폴더로 정리하고, 빠진 달을 표시하세요."],["작업 시간 기록","바빴는데 어디에 시간을 썼는지 잘 모르겠는 장면을 떠올려 보세요.","내년 가격을 정할 때는 느낌보다 실제로 걸린 시간을 기준으로 삼아 보세요.","최근 작업 두 개의 걸린 시간을 저녁에 되짚어 적고, 시간당 금액을 계산해 두세요."],["내년 배움 하나","더 익히고 싶은 기술을 모두 배우려다 신청만 늘어나는 장면을 떠올려 보세요.","올해 가장 자주 밖에 맡긴 일이 무엇인지 보고 하나만 골라 보세요.","월말까지 배울 기술 하나를 정하고, 연습할 작은 결과물의 마감일을 적으세요."]]],"seek":[[["지원할 곳 추리기","다른 사람의 합격 소식을 보고 지원할 곳을 급히 늘리는 장면을 떠올려 보세요.","남길 회사는 내가 해 본 일과 공고의 업무가 두 가지 이상 겹치는지로 골라 보세요.","첫 주에 지원 목록을 다섯 곳으로 추리고, 곳마다 맞는 경험 하나를 옆에 적으세요."],["유료 강의 보류","불안한 마음에 비싼 강의나 상담을 결제하려는 장면을 떠올려 보세요.","결제하기 전에 무료 자료로 풀리지 않는 질문이 무엇인지 한 줄로 적어 보세요.","결제 창을 연 날에는 하루 미루고, 다음 날 무료 자료 두 개를 확인한 뒤 결정을 적으세요."],["경험 한 가지","자기소개서에 ‘열심히 했다’는 말만 남는 장면을 떠올려 보세요.","고칠 문장은 맡은 일, 내가 한 행동, 달라진 숫자가 보이는지로 골라 보세요.","둘째 주까지 경험 하나를 네 문장으로 다시 쓰고, 한 사람에게 읽어 달라고 보내세요."],["면접 답 녹음","머리로는 준비했는데 면접에서 말이 길어지는 장면을 떠올려 보세요.","답을 줄일 때는 결론을 첫 문장에 말했는지부터 들어 보세요.","주말에 예상 질문 두 개에 1분씩 답해 녹음하고, 줄일 말에 표시하세요."],["조건 비교표","연봉이 다른 공고 두 개를 놓고 고민하는 장면을 떠올려 보세요.","금액과 함께 출퇴근 시간, 고용 형태, 맡을 일을 나란히 비교해 보세요.","관심 공고 세 개의 조건을 표로 적고, 빠진 정보는 15일까지 문의해 채우세요."],["준비 기간 생활비","준비가 길어질 때 매달 얼마가 필요한지 막막한 장면을 떠올려 보세요.","줄일 지출은 면접과 생활에 꼭 필요한지, 한 달 미뤄도 되는지로 갈라 보세요.","월초에 석 달 치 생활비를 표로 적고, 이번 달 쓸 금액을 주 단위로 나누세요."],["시험·면접 달력","접수 마감과 면접 준비가 같은 주에 겹치는 장면을 떠올려 보세요.","겹칠 때는 날짜를 바꿀 수 없는 일정부터 놓고 나머지를 옮겨 보세요.","월초에 접수일과 면접일을 달력에 등록하고, 각 날짜 이틀 전에 알림을 맞추세요."],["자격 요건 채우기","공고의 자격 요건을 보다가 지원을 미루는 장면을 떠올려 보세요.","필수 요건과 우대 요건을 나누고, 필수에 맞는다면 지원 목록에 남겨 보세요.","셋째 주까지 이력서의 빈칸 하나를 채우고 새 파일 이름에 날짜를 넣어 저장하세요."],["현직자 이야기","관심 직무의 하루가 실제로 어떤지 잘 모르겠는 장면을 떠올려 보세요.","들은 이야기는 한 사람의 경험인지, 여러 공고에 되풀이되는 내용인지 나눠 보세요.","평일 저녁에 현직자의 글이나 강연 두 개를 보고, 하고 싶은 일과 피하고 싶은 일을 기록하세요."],["시험 접수","자격증을 준비하면서 정작 접수일은 확인하지 않은 장면을 떠올려 보세요.","볼 시험은 지원할 공고에 실제로 적혀 있는지 확인하고 골라 보세요.","15일까지 시험 하나의 접수일과 비용을 공식 안내에서 확인해 달력에 적으세요."]],[["나만의 기준","여러 결과를 기다리며 다른 사람의 진로와 견주는 장면을 떠올려 보세요.","다음 선택은 하고 싶은 일, 받을 수 있는 조건, 시작할 날짜 순으로 놓고 보세요.","첫째 주에 내게 중요한 조건 세 가지를 순서대로 적고, 지원 목록에서 맞지 않는 곳을 지우세요."],["결제 멈춤","연말 할인이라는 말에 강의를 여러 개 담는 장면을 떠올려 보세요.","할인율보다 한 달 안에 들을 수 있는 분량인지 먼저 계산해 보세요.","결제하기 전날 담은 강의의 총시간을 적고, 끝낼 수 있는 하나만 남기세요."],["이력서 새 판","올해 한 일을 이력서에 어떻게 넣을지 고민하는 장면을 떠올려 보세요.","새로 넣을 경험은 결과물이나 확인해 줄 사람이 있는 것부터 골라 보세요.","둘째 주까지 경험 두 개를 추가한 이력서를 PDF로 만들고, 휴대폰에서도 열어 보세요."],["거절 뒤 질문","아쉬운 결과를 받은 뒤 무엇이 부족했는지 혼자 짐작하는 장면을 떠올려 보세요.","고칠 점은 짐작보다 실제로 받은 질문과 막힌 답에서 찾아보세요.","결과를 받은 주에 막혔던 질문 세 개를 적고, 새 답을 한 사람 앞에서 말해 보세요."],["입사일 조율","입사 제안과 다른 전형이 겹치는 장면을 떠올려 보세요.","답하기 전에 답변 기한, 시작일, 처우가 글로 와 있는지 확인하세요.","제안받은 날 기한을 달력에 적고, 궁금한 조건 세 가지를 메일로 보내 답을 저장하세요."],["남은 예산","준비 비용이 생각보다 길게 이어진 장면을 떠올려 보세요.","남길 비용은 결과에 실제로 도움이 된 것부터 골라 보세요.","셋째 주까지 교재, 이동, 응시 비용을 더해 보고 올해 더 쓸 수 있는 금액을 적으세요."],["하반기 마감 달력","남은 하반기 전형의 마감이 한꺼번에 보이는 장면을 떠올려 보세요.","먼저 준비할 서류는 여러 곳에 함께 쓸 수 있는 것부터 골라 보세요.","첫 주에 올해 남은 전형 날짜를 달력에 등록하고, 공통 서류를 한 폴더에 넣으세요."],["증명서 묶음","지원 직전에 증명서를 새로 떼느라 서두르는 장면을 떠올려 보세요.","다시 받을 서류는 발급일 제한이 있는 것부터 확인하세요.","월초에 필요한 증명서 목록을 정리하고, 유효기간을 파일 이름에 적으세요."],["직무 다시 보기","같은 직무만 찾다가 다른 이름의 공고를 지나치는 장면을 떠올려 보세요.","검색어를 넓힐 때는 직무 이름보다 하루에 할 일이 비슷한지 살펴보세요.","주말에 새 검색어 세 개로 공고를 찾아보고, 저장한 까닭을 한 줄씩 기록하세요."],["공부 계획 줄이기","남은 공부 계획을 너무 빽빽하게 짜는 장면을 떠올려 보세요.","계획에 남길 과목은 가장 가까운 시험이나 지원에 쓰이는 것부터 고르세요.","둘째 주까지 남은 공부를 주 3회로 나눠 적고, 첫날 볼 쪽수까지 표시하세요."]],[["나만의 기준","여러 결과를 기다리며 다른 사람의 진로와 견주는 장면을 떠올려 보세요.","다음 선택은 하고 싶은 일, 받을 수 있는 조건, 시작할 날짜 순으로 놓고 보세요.","첫째 주에 내게 중요한 조건 세 가지를 순서대로 적고, 지원 목록에서 맞지 않는 곳을 지우세요."],["결제 멈춤","연말 할인이라는 말에 강의를 여러 개 담는 장면을 떠올려 보세요.","할인율보다 한 달 안에 들을 수 있는 분량인지 먼저 계산해 보세요.","결제하기 전날 담은 강의의 총시간을 적고, 끝낼 수 있는 하나만 남기세요."],["이력서 새 판","올해 한 일을 이력서에 어떻게 넣을지 고민하는 장면을 떠올려 보세요.","새로 넣을 경험은 결과물이나 확인해 줄 사람이 있는 것부터 골라 보세요.","둘째 주까지 경험 두 개를 추가한 이력서를 PDF로 만들고, 휴대폰에서도 열어 보세요."],["거절 뒤 질문","아쉬운 결과를 받은 뒤 무엇이 부족했는지 혼자 짐작하는 장면을 떠올려 보세요.","고칠 점은 짐작보다 실제로 받은 질문과 막힌 답에서 찾아보세요.","결과를 받은 주에 막혔던 질문 세 개를 적고, 새 답을 한 사람 앞에서 말해 보세요."],["입사일 조율","입사 제안과 다른 전형이 겹치는 장면을 떠올려 보세요.","답하기 전에 답변 기한, 시작일, 처우가 글로 와 있는지 확인하세요.","제안받은 날 기한을 달력에 적고, 궁금한 조건 세 가지를 메일로 보내 답을 저장하세요."],["남은 예산","준비 비용이 생각보다 길게 이어진 장면을 떠올려 보세요.","내년에도 쓸 비용은 결과에 실제로 도움이 된 것만 남겨 보세요.","마지막 주에 교재, 이동, 응시 비용을 더해 보고 1월 준비 예산을 숫자로 적으세요."],["1월 공고 준비","새해 공고가 한꺼번에 올라와 급해지는 장면을 떠올려 보세요.","먼저 준비할 서류는 여러 곳에 함께 쓸 수 있는 것부터 골라 보세요.","이번 달 셋째 주까지 1월에 볼 공고 날짜를 등록하고, 공통 서류를 한 폴더에 넣으세요."],["증명서 묶음","지원 직전에 증명서를 새로 떼느라 서두르는 장면을 떠올려 보세요.","다시 받을 서류는 발급일 제한이 있는 것부터 확인하세요.","월초에 필요한 증명서 목록을 정리하고, 유효기간을 파일 이름에 적으세요."],["직무 다시 보기","같은 직무만 찾다가 다른 이름의 공고를 지나치는 장면을 떠올려 보세요.","검색어를 넓힐 때는 직무 이름보다 하루에 할 일이 비슷한지 살펴보세요.","주말에 새 검색어 세 개로 공고를 찾아보고, 저장한 까닭을 한 줄씩 기록하세요."],["공부 계획 줄이기","내년 공부 계획을 너무 빽빽하게 짜는 장면을 떠올려 보세요.","계획에 남길 과목은 가장 가까운 시험이나 지원에 쓰이는 것부터 고르세요.","월말까지 1월 공부를 주 3회로 나눠 적고, 첫날 볼 쪽수까지 표시하세요."]]],"study":[[["내 담당 파트","조별 과제에서 비슷한 일을 두 명이 맡는 장면을 떠올려 보세요.","맡을 부분은 자신 있는 것인지, 마감까지 낼 수 있는지 보고 골라 보세요.","첫 모임 날 담당과 제출일을 한 줄씩 적어 단체방에 올리고, 모두의 확인을 받으세요."],["교재·모임비","교재와 동아리, 모임비가 같은 주에 나가는 장면을 떠올려 보세요.","바로 사기 전에 빌릴 수 있는지, 중고로 구할 수 있는지 먼저 비교해 보세요.","5일까지 이번 달 교재비와 모임비를 따로 적고, 남은 금액을 일요일마다 확인하세요."],["발표 자료 초안","발표 전날까지 화면만 꾸미는 장면을 떠올려 보세요.","먼저 만들 화면은 결론과 이유가 들어가는 세 장으로 골라 보세요.","마감 나흘 전에 세 장짜리 초안을 만들고, 친구에게 1분 동안 설명해 보세요."],["질문 하나","수업이나 토론에서 물어볼 말을 떠올렸다가 넘기는 장면을 떠올려 보세요.","질문은 모르는 단어가 아니라 내가 이해한 내용과 다른 부분에서 골라 보세요.","이번 달 둘째 주 수업 전에 질문 하나를 적고, 수업이 끝난 날 들은 답을 기록하세요."],["공모전 조건","아르바이트나 공모전 소식을 보고 모두 해 보고 싶은 장면을 떠올려 보세요.","고를 때는 보수나 상금보다 시험 기간과 겹치는지 먼저 비교해 보세요.","신청하기 전에 필요한 시간과 마감, 조건을 표로 적고 하나만 골라 접수 여부를 표시하세요."],["용돈 주간표","월말이 되기 전에 용돈이 거의 남지 않은 장면을 떠올려 보세요.","줄일 항목은 학교생활에 필요한 것과 습관처럼 산 것으로 갈라 찾아보세요.","월요일마다 한 주에 쓸 금액을 적고, 일요일 저녁에 실제로 쓴 금액을 옆에 기록하세요."],["시험 주차표","시험 범위는 넓은데 어디부터 볼지 막막한 장면을 떠올려 보세요.","순서는 배점이 크고 아직 문제를 풀어 보지 않은 단원부터 정해 보세요.","시험 3주 전에 과목별 범위를 주차로 나눠 달력에 등록하고, 끝낸 쪽수에 표시하세요."],["제출 기한","과제마다 제출하는 곳과 형식이 달라 헷갈리는 장면을 떠올려 보세요.","헷갈릴 때는 친구의 말보다 수업 안내에 적힌 날짜와 형식을 기준으로 삼으세요.","첫 주에 모든 과제의 날짜, 형식, 제출처를 한 표로 정리하고 끝낸 것은 지우세요."],["한 주제 파기","재미있는 주제를 찾다가 과제 분량을 훌쩍 넘기는 장면을 떠올려 보세요.","더 볼 자료는 내 질문에 새로운 답을 주는지로 골라 보세요.","평일 저녁 이틀을 골라 자료 두 개를 읽고, 출처와 내 생각을 한 줄씩 기록하세요."],["복습 노트","필기는 많은데 시험 때 다시 찾기 어려운 장면을 떠올려 보세요.","남길 내용은 책을 덮고도 설명할 수 있는지 확인하고 골라 보세요.","주말마다 한 과목의 핵심을 한 쪽에 옮기고, 덮은 채로 3분 설명해 보세요."]],[["조별 역할 다시 나누기","조별 과제에서 한 사람에게 일이 몰리는 장면을 떠올려 보세요.","남은 일은 잘하는 사람보다 지금 끝낼 시간이 있는 사람을 기준으로 다시 나눠 보세요.","제출 일주일 전에 남은 일을 네 칸으로 적고, 이름과 끝낼 시간을 확인받으세요."],["학기 중 지출","모임비와 과제 재료비가 같은 주에 나가는 장면을 떠올려 보세요.","갈 모임은 비용을 냈을 때도 이번 주 식비가 남는지 보고 골라 보세요.","월초에 모임비 한도를 정하고, 넘을 것 같은 날에는 먼저 갈 자리 하나만 표시하세요."],["만든 과제 모으기","이번 학기에 낸 과제가 여러 폴더에 흩어진 장면을 떠올려 보세요.","남길 과제는 다음에 다른 사람에게 보여 주고 싶은 것부터 골라 보세요.","셋째 주까지 과제 하나를 PDF로 저장하고, 맡은 부분을 두 줄로 붙이세요."],["수업 중에 묻기","수업에서 헷갈린 부분을 말할지 고민하는 장면을 떠올려 보세요.","물어볼 내용은 남은 과제를 하는 데 바로 필요한 것인지 살펴보세요.","둘째 주까지 수업에서 막힌 부분 하나를 적어 질문하고, 들은 답을 기록하세요."],["신청할 활동 고르기","아르바이트와 대외활동 모집 글을 여러 개 저장해 둔 장면을 떠올려 보세요.","고를 때는 받을 것뿐 아니라 이동 시간과 과제 마감도 함께 비교하세요.","신청 전에 관심 활동 세 개의 기간과 마감을 표로 적고, 가장 하고 싶은 두 개만 남기세요."],["남은 학기 비용","학기 끝까지 쓸 돈을 어림으로만 알고 있는 장면을 떠올려 보세요.","먼저 볼 비용은 납부 날짜가 정해진 항목부터 골라 보세요.","셋째 주까지 이번 학기에 남은 비용을 날짜순으로 적고, 신청할 지원 제도의 마감일을 확인해 두세요."],["남은 과제 순서","과제 마감과 시험 준비가 같은 주에 보이는 장면을 떠올려 보세요.","하루에 할 일은 가장 급한 것 하나와 가벼운 것 하나로 줄여 보세요.","둘째 주까지 남은 과제와 시험 날짜를 달력에 등록하고, 잘 시간부터 비워 두세요."],["학점 요건 확인","졸업이나 전공 요건을 대충 알고 지나가는 장면을 떠올려 보세요.","들을 수업은 친구의 시간표보다 내게 남은 필수 요건을 기준으로 골라 보세요.","셋째 주까지 남은 요건을 학교 안내에서 찾아 목록으로 정리하세요."],["저장 목록 줄이기","읽고 싶은 책과 영상을 잔뜩 저장해 두기만 한 장면을 떠올려 보세요.","시작할 것은 한 번에 볼 수 있는 짧은 것부터 골라 보세요.","주말 저녁에 저장 목록을 세 개로 줄이고, 하나를 끝까지 본 뒤 느낀 점을 기록하세요."],["복습할 단원","앞에서 배운 내용이 다음 단원에 다시 나와 막히는 장면을 떠올려 보세요.","다시 볼 필기는 앞으로 배울 내용의 바탕이 되는 단원인지 보고 골라 보세요.","월말까지 다시 볼 단원 하나를 고르고, 핵심 문제 다섯 개를 풀어 답을 표시하세요."]],[["조별 역할 정산","마지막 조별 과제에서 한 사람에게 일이 몰리는 장면을 떠올려 보세요.","남은 일은 잘하는 사람보다 지금 끝낼 시간이 있는 사람을 기준으로 다시 나눠 보세요.","제출 일주일 전에 남은 일을 네 칸으로 적고, 이름과 끝낼 시간을 확인받으세요."],["방학 전 지출","종강 모임과 방학 준비 비용이 겹치는 장면을 떠올려 보세요.","갈 모임은 비용을 냈을 때도 이번 주 식비가 남는지 보고 골라 보세요.","월초에 모임비 한도를 정하고, 넘을 것 같은 날에는 먼저 갈 자리 하나만 표시하세요."],["결과물 남기기","한 학기 과제를 제출하고 파일을 그대로 묻어 두는 장면을 떠올려 보세요.","남길 과제는 다음에 다른 사람에게 보여 주고 싶은 것부터 골라 보세요.","마지막 주에 과제 두 개를 PDF로 저장하고, 맡은 부분을 두 줄로 붙이세요."],["수업 의견 쓰기","수업에서 좋았던 점과 아쉬운 점을 말할지 고민하는 장면을 떠올려 보세요.","남길 의견은 다음 학기에 실제로 바꿀 수 있는 내용인지 살펴보세요.","종강하는 주에 도움이 된 점 하나와 바라는 점 하나를 적어 제출하세요."],["방학 일정 고르기","아르바이트, 여행, 대외활동을 한 달에 모두 넣으려는 장면을 떠올려 보세요.","일정을 고를 때는 받을 것뿐 아니라 이동 시간과 쉬는 날도 함께 비교하세요.","신청 전에 방학을 주 단위 표로 그리고, 가장 하고 싶은 활동 두 개만 적어 넣으세요."],["다음 학기 비용","등록과 교재, 생활비를 뒤늦게 한꺼번에 계산하는 장면을 떠올려 보세요.","먼저 볼 비용은 납부 날짜가 정해진 항목부터 골라 보세요.","셋째 주까지 다음 학기 비용을 날짜순으로 적고, 신청할 지원 제도의 마감일을 확인해 두세요."],["기말 하루표","시험과 과제 마감이 사흘 안에 몰리는 장면을 떠올려 보세요.","하루에 할 일은 가장 급한 것 하나와 가벼운 것 하나로 줄여 보세요.","기말 2주 전에 날마다 끝낼 분량을 달력에 등록하고, 잘 시간부터 비워 두세요."],["학점 요건 확인","졸업이나 전공 요건을 대충 알고 지나가는 장면을 떠올려 보세요.","들을 수업은 친구의 시간표보다 내게 남은 필수 요건을 기준으로 골라 보세요.","수강 신청 2주 전에 남은 요건을 학교 안내에서 찾아 목록으로 정리하세요."],["방학 읽을거리","읽고 싶은 책과 영상을 잔뜩 저장해 두기만 한 장면을 떠올려 보세요.","시작할 것은 한 번에 볼 수 있는 짧은 것부터 골라 보세요.","주말 저녁에 저장 목록을 세 개로 줄이고, 하나를 끝까지 본 뒤 느낀 점을 기록하세요."],["복습 이어가기","시험이 끝나자마자 필기를 모두 치워 버리는 장면을 떠올려 보세요.","남길 필기는 다음 학기 과목의 바탕이 되는 단원인지 보고 골라 보세요.","월말까지 다시 볼 단원 하나를 고르고, 핵심 문제 다섯 개를 풀어 답을 표시하세요."]]],"skip":[[["우선순위 하나","하고 싶은 일이 많아 오늘 할 일이 계속 늘어나는 장면을 떠올려 보세요.","남길 일은 이번 달 안에 끝이 보이는지 확인하고 골라 보세요.","첫 주에 진행 중인 일을 모두 적고, 이번 달에 끝낼 하나에 동그라미를 치세요."],["구독 해지","쓰지 않는 구독 서비스의 결제 알림을 뒤늦게 보는 장면을 떠올려 보세요.","남길 서비스는 지난 한 달에 세 번 이상 썼는지로 골라 보세요.","5일까지 구독 목록을 적고, 쓰지 않는 것 하나를 해지한 뒤 완료 화면을 저장하세요."],["하나 완성하기","취미로 시작한 것이 여러 개 멈춰 있는 장면을 떠올려 보세요.","다시 잡을 것은 재료가 이미 있고 두 시간 안에 끝낼 수 있는지 보고 고르세요.","둘째 주말에 멈춘 취미 하나를 끝내고, 사진을 찍어 완성한 날짜를 적으세요."],["내 생각 한 편","하고 싶은 이야기를 메모장에만 남겨 두는 장면을 떠올려 보세요.","공개할 글은 나와 다른 사람의 개인적인 이야기가 섞이지 않았는지 먼저 확인하세요.","주말에 다섯 문장으로 글을 쓰고, 편한 사람 한 명에게 보여 준 뒤 받은 말을 적으세요."],["물건 정리 판매","쓰지 않는 물건을 팔까 말까 여러 번 꺼내 보는 장면을 떠올려 보세요.","팔 물건은 최근 1년 동안 썼는지, 다시 사려면 얼마인지 비교해 보세요.","물건 세 개의 최저 가격을 적고, 15일까지 그중 하나를 올려 거래 결과를 기록하세요."],["고정 지출 셋","통신비처럼 매달 나가는 돈을 오래 살펴보지 않은 장면을 떠올려 보세요.","줄일 항목은 약정이 끝났는지, 비슷한 요금제가 있는지로 찾아보세요.","월초에 고정 지출 세 가지를 적고, 하나는 더 낮은 금액으로 바꿀 수 있는지 문의하세요."],["미룬 일 처리","주소 변경이나 환불처럼 미뤄 둔 일이 자꾸 떠오르는 장면을 떠올려 보세요.","먼저 할 일은 기한이 있거나 전화 한 통으로 끝나는 것부터 골라 보세요.","월초 평일 하루에 한 시간을 비워 두고, 미룬 일 두 개를 처리해 완료 표시를 하세요."],["서류 유효기간","필요한 날에야 신분증이나 증명서의 날짜를 확인하는 장면을 떠올려 보세요.","먼저 볼 서류는 여행이나 계약처럼 가까운 일정에 쓰이는 것부터 고르세요.","셋째 주까지 중요한 서류 네 개의 유효기간을 한 표로 정리하고, 끝나기 한 달 전 알림을 맞추세요."],["책 한 권","궁금한 주제의 영상만 이어 보다가 하루가 지나가는 장면을 떠올려 보세요.","깊이 볼 주제는 다음 날에도 다시 궁금한지 확인하고 골라 보세요.","저녁 20분씩 책 한 권을 읽고, 끝낸 쪽수와 기억할 문장 하나를 기록하세요."],["집안 서류함","보험이나 계약 서류를 어디에 두었는지 몰라 찾는 장면을 떠올려 보세요.","남길 서류는 지금도 유효한 계약인지, 다시 받을 수 있는지로 갈라 보세요.","15일까지 서류를 한 상자에 모으고, 겉면에 끝나는 날짜를 적으세요."]],[["나를 위한 하루","연말 약속을 남에게 맞추다 내 일정이 사라진 장면을 떠올려 보세요.","비워 둘 날은 다음 날 일찍 나가지 않아도 되는 날로 골라 보세요.","첫째 주에 혼자 보낼 날 하루를 달력에 표시하고, 그날 할 일은 하나만 적으세요."],["선물 예산","선물을 고르다가 처음 생각한 금액을 훌쩍 넘기는 장면을 떠올려 보세요.","한 사람당 금액을 정하고, 비싼 물건보다 실제로 쓸 물건인지 비교해 보세요.","선물을 사기 전날 받을 사람과 금액을 적고, 합계가 한도를 넘으면 하나를 바꾸세요."],["올해 사진 고르기","찍어 둔 사진이 많아 어디서부터 볼지 모르겠는 장면을 떠올려 보세요.","남길 사진은 잘 나온 것보다 그날의 일이 떠오르는 것으로 골라 보세요.","셋째 주말에 올해 봄과 여름 사진 여섯 장을 골라 한 폴더에 저장하고, 제목을 붙이세요."],["미뤄 둔 답장","답장이 늦어 더 말하기 어려워진 사람을 떠올려 보세요.","긴 설명을 쓸지 고민된다면 늦은 까닭 한 줄과 안부 한 줄만 남겨 보세요.","주말까지 미룬 답장 두 개를 세 문장 안으로 써서 보내세요."],["연말 물건 비교","할인 상품을 여러 개 담아 놓고 고르는 장면을 떠올려 보세요.","할인 전 가격보다 지금 가진 물건을 바꿔야 하는 까닭이 있는지 살펴보세요.","구매하기 사흘 전에 가격과 쓸 날짜를 표로 적고, 가장 자주 쓸 하나만 남기세요."],["올해 지출 중간 정리","올해 어디에 많이 썼는지 짐작으로만 떠올리는 장면을 그려 보세요.","줄일 지출은 금액이 큰 항목과 자주 나간 항목에서 하나씩 골라 보세요.","셋째 주 저녁에 지난달까지 쓴 돈을 다섯 항목으로 더하고, 올해 안에 줄일 하나를 적으세요."],["연말 전에 줄일 일","올해 안에 하려던 일이 아직 여러 개 남은 장면을 떠올려 보세요.","올해 꼭 해야 하는 일인지, 해를 넘겨도 되는 일인지 갈라 보세요.","월초에 남은 일 다섯 개를 적고, 올해 하지 않을 두 개에 표시하세요."],["갱신 날짜 모으기","자동으로 연장되는 계약을 뒤늦게 알게 되는 장면을 떠올려 보세요.","먼저 확인할 계약은 해지를 미리 알려야 하는 것부터 골라 보세요.","이번 달 둘째 주까지 갱신 날짜를 한곳에 정리하고, 한 달 전 알림을 맞추세요."],["올해의 메모","메모가 여러 앱에 흩어져 다시 읽지 않는 장면을 떠올려 보세요.","옮길 메모는 내년에도 쓸 정보인지, 기억하고 싶은 말인지로 골라 보세요.","주말 한 시간 동안 메모 열 개만 한곳에 옮기고, 필요 없는 것은 지우세요."],["도움받은 일","올해 누군가에게 도움을 받고도 인사를 미룬 장면을 떠올려 보세요.","전할 말은 고마웠던 일과 그 뒤에 달라진 점을 한 가지씩 골라 보세요.","마지막 주까지 한 사람에게 구체적인 고마움을 두 문장으로 적어 보내세요."]],[["나를 위한 하루","연말 약속을 남에게 맞추다 내 일정이 사라진 장면을 떠올려 보세요.","비워 둘 날은 다음 날 일찍 나가지 않아도 되는 날로 골라 보세요.","첫째 주에 혼자 보낼 날 하루를 달력에 표시하고, 그날 할 일은 하나만 적으세요."],["선물 예산","선물을 고르다가 처음 생각한 금액을 훌쩍 넘기는 장면을 떠올려 보세요.","한 사람당 금액을 정하고, 비싼 물건보다 실제로 쓸 물건인지 비교해 보세요.","선물을 사기 전날 받을 사람과 금액을 적고, 합계가 한도를 넘으면 하나를 바꾸세요."],["한 해 사진 묶기","찍어 둔 사진이 많아 어디서부터 볼지 모르겠는 장면을 떠올려 보세요.","남길 사진은 잘 나온 것보다 그날의 일이 떠오르는 것으로 골라 보세요.","마지막 주말에 올해 사진 열두 장을 골라 한 폴더에 저장하고, 제목을 붙이세요."],["미뤄 둔 답장","답장이 늦어 더 말하기 어려워진 사람을 떠올려 보세요.","긴 설명을 쓸지 고민된다면 늦은 까닭 한 줄과 안부 한 줄만 남겨 보세요.","주말까지 미룬 답장 두 개를 세 문장 안으로 써서 보내세요."],["연말 물건 비교","할인 상품을 여러 개 담아 놓고 고르는 장면을 떠올려 보세요.","할인 전 가격보다 지금 가진 물건을 바꿔야 하는 까닭이 있는지 살펴보세요.","구매하기 사흘 전에 가격과 쓸 날짜를 표로 적고, 가장 자주 쓸 하나만 남기세요."],["한 해 지출표","올해 어디에 많이 썼는지 짐작으로만 떠올리는 장면을 그려 보세요.","내년에 바꿀 지출은 금액이 큰 항목과 자주 나간 항목에서 하나씩 골라 보세요.","마지막 주 저녁에 지출을 다섯 항목으로 더하고, 1월에 줄일 하나를 적으세요."],["연말 할 일 줄이기","청소, 모임, 정산을 며칠 안에 모두 끝내려는 장면을 떠올려 보세요.","올해 꼭 해야 하는 일인지, 1월에 해도 되는 일인지 갈라 보세요.","월초에 할 일 다섯 개를 적고, 두 개는 1월 날짜로 옮겨 등록하세요."],["갱신 날짜 모으기","자동으로 연장되는 계약을 뒤늦게 알게 되는 장면을 떠올려 보세요.","먼저 확인할 계약은 해지를 미리 알려야 하는 것부터 골라 보세요.","이번 달 둘째 주까지 갱신 날짜를 한곳에 정리하고, 한 달 전 알림을 맞추세요."],["올해의 메모","메모가 여러 앱에 흩어져 다시 읽지 않는 장면을 떠올려 보세요.","옮길 메모는 내년에도 쓸 정보인지, 기억하고 싶은 말인지로 골라 보세요.","주말 한 시간 동안 메모 열 개만 한곳에 옮기고, 필요 없는 것은 지우세요."],["도움받은 일","올해 누군가에게 도움을 받고도 인사를 미룬 장면을 떠올려 보세요.","전할 말은 고마웠던 일과 그 뒤에 달라진 점을 한 가지씩 골라 보세요.","마지막 주까지 한 사람에게 구체적인 고마움을 두 문장으로 적어 보내세요."]]]},"love":{"single":[[["만나고 싶은 마음이 있다면, 관심사가 비슷한 모임에서 이야기를 이어 가는 장면도 어울려요.","공통점을 찾은 사람과는 다음에 함께할 일 하나를 먼저 말해 보세요.","이번 달 셋째 주까지 관심사 모임 하나에 가고, 더 이야기하고 싶은 사람에게 인사를 보내세요."],["마음이 급하게 쏠리는 만남이라면, 약속과 행동이 같은지 천천히 보는 장면을 떠올려 보세요.","하루에 오래 연락하는 것보다 약속한 시간을 지키는지 살펴보세요.","두 번째 약속을 잡기 전날, 편했던 점과 걸렸던 점을 한 줄씩 적으세요."],["맛있는 것을 먹거나 취미를 함께하며 편하게 말을 트는 장면을 떠올려 보세요.","잘 보이려 준비한 말보다 요즘 재미있게 한 일을 먼저 꺼내 보세요.","주말에 가고 싶은 식당이나 전시를 하나 고르고, 함께 가고 싶은 사람에게 날짜를 물어보세요."],["농담과 의견이 잘 통하는 사람과 대화가 길어지는 장면을 떠올려 보세요.","재미있는 말로 넘기기보다 궁금한 점을 하나 더 물어보세요.","둘째 주까지 짧은 안부에 질문 하나를 붙여 보내고, 답이 오면 만날 날을 제안하세요."],["소개나 모임 제안을 받고 갈지 말지 고민하는 장면을 떠올려 보세요.","상대의 조건보다 내가 편하게 갈 수 있는 날짜와 장소인지 먼저 확인해 보세요.","제안을 받은 날 갈 수 있는 날짜 두 개를 적어 24시간 안에 답하세요."],["가끔 연락을 이어 온 사람과 조금 더 자주 이야기하는 장면을 떠올려 보세요.","한꺼번에 많이 연락하기보다 서로 편한 요일을 정해 보는 편이 좋아요.","첫 주에 편하게 연락할 사람 한 명을 고르고, 차 한 잔 할 날짜를 물어보세요."],["바쁜 일정 때문에 새로운 약속을 계속 미루는 장면을 떠올려 보세요.","시간을 낼 수 있는지 먼저 말하고, 어렵다면 가능한 날을 함께 알려 주세요.","월초에 만남을 위해 두 시간을 비워 두고, 그 시간에 할 약속 하나를 등록하세요."],["진지한 만남을 바라지만 어떻게 말할지 고민하는 장면을 떠올려 보세요.","상대의 뜻을 짐작하지 말고 만나는 횟수나 연락 방식부터 물어보세요.","셋째 주 안에 내가 바라는 만남을 한 문장으로 적고, 대화할 때 먼저 말해 보세요."],["혼자 있는 시간이 편해서 새로운 연락을 미루는 장면을 떠올려 보세요.","쉬고 싶은 날과 만나고 싶은 날을 나눠 알려 주면 오해를 줄일 수 있어요.","주말 하루는 혼자 쉬고, 다른 하루에 만날 수 있는 시간을 두 시간만 적어 두세요."],["수업이나 책 모임에서 같은 주제로 이야기를 나누는 장면을 떠올려 보세요.","서로 배운 점을 묻다 보면 직업이나 조건보다 생각을 먼저 알 수 있어요.","15일까지 배우고 싶은 모임 하나를 신청하고, 처음 만난 사람에게 물어볼 말을 적어 두세요."]],[["오랜만에 나간 모임에서 이야기가 잘 통하는 사람을 만나는 장면을 떠올려 보세요.","여러 사람과 짧게 인사하기보다 한 사람의 이야기를 끝까지 들어 보세요.","모임 다음 날, 더 이야기하고 싶은 한 사람에게 함께 나눈 주제로 안부를 보내세요."],["주변의 만남 소식에 약속을 서둘러 늘리는 장면을 떠올려 보세요.","누군가를 만나고 싶은지, 혼자 있고 싶지 않은지부터 나눠 생각해 보세요.","약속을 정하기 전날 만나고 싶은 까닭을 한 줄 적고, 비어 있으면 친구와 만날 날로 바꾸세요."],["집에서 간단한 음식을 나누며 천천히 이야기하는 장면을 떠올려 보세요.","비싼 장소보다 말하기 편한 조용한 곳을 골라 보세요.","주말에 만날 장소 두 곳을 저장하고, 상대에게 하나를 골라 달라고 보내세요."],["올해 있었던 일을 서로 묻고 답하는 장면을 떠올려 보세요.","지난 만남의 불만을 길게 말하기보다 앞으로 해 보고 싶은 일을 나눠 보세요.","만나기 전날 묻고 싶은 질문 두 개를 적고, 답을 들은 뒤 내 이야기도 하나 나누세요."],["한번 보자는 말만 주고받고 날짜는 정하지 않는 장면을 떠올려 보세요.","만날 마음이 있다면 활동과 날짜를 함께 말하는 편이 답하기 쉬워요.","셋째 주까지 이번 달 안에 가능한 날짜 두 개를 보내고, 답이 온 날을 달력에 적으세요."],["올 한 해 꾸준히 안부를 물어 준 사람을 떠올려 보세요.","새 인연을 찾기 전에 이미 편하게 이어진 사이에도 시간을 내어 보세요.","둘째 주까지 고마웠던 사람 한 명에게 커피나 산책 약속을 제안하세요."],["일정이 많아 정작 만나고 싶은 사람과는 시간이 맞지 않는 장면을 떠올려 보세요.","약속의 수보다 여유 있게 이야기할 시간이 있는지 보고 골라 보세요.","월초에 겹친 약속 하나를 줄이고, 비운 날에 만나고 싶은 사람의 이름을 적으세요."],["앞으로 어떤 만남을 하고 싶은지 스스로 묻는 장면을 떠올려 보세요.","나이나 주변의 말보다 함께 지키고 싶은 약속을 기준으로 생각해 보세요.","셋째 주까지 바라는 만남의 조건을 세 가지로 적고, 바꿔도 되는 것에 표시하세요."],["지난 연락을 다시 읽으며 혼자 의미를 찾는 장면을 떠올려 보세요.","궁금한 점이 남았다면 짐작을 늘리기보다 가볍게 한 번 물어보세요.","저녁에 떠오른 말을 바로 보내지 말고, 다음 날 읽은 뒤 두 문장으로 줄여 보내세요."],["좋은 말을 해 준 사람에게 고마움을 전하는 장면을 떠올려 보세요.","도움을 받았던 일을 구체적으로 말하면 다음 이야기를 이어 가기 쉬워요.","주말까지 고마웠던 순간 하나를 적어 보내고, 상대의 요즘 일도 물어보세요."]],[["연말 모임에서 오랜만에 이야기가 잘 통하는 사람을 만나는 장면을 떠올려 보세요.","여러 사람과 짧게 인사하기보다 한 사람의 이야기를 끝까지 들어 보세요.","모임 다음 날, 더 이야기하고 싶은 한 사람에게 함께 나눈 주제로 안부를 보내세요."],["연말이 외롭다는 생각에 약속을 서둘러 늘리는 장면을 떠올려 보세요.","누군가를 만나고 싶은지, 혼자 있고 싶지 않은지부터 나눠 생각해 보세요.","약속을 정하기 전날 만나고 싶은 까닭을 한 줄 적고, 비어 있으면 친구와 만날 날로 바꾸세요."],["집에서 간단한 음식을 나누며 천천히 이야기하는 장면을 떠올려 보세요.","비싼 장소보다 말하기 편한 조용한 곳을 골라 보세요.","주말에 만날 장소 두 곳을 저장하고, 상대에게 하나를 골라 달라고 보내세요."],["올해 있었던 일을 서로 묻고 답하는 장면을 떠올려 보세요.","지난 만남의 불만을 길게 말하기보다 앞으로 해 보고 싶은 일을 나눠 보세요.","만나기 전날 묻고 싶은 질문 두 개를 적고, 답을 들은 뒤 내 이야기도 하나 나누세요."],["새해에 보자는 말만 주고받고 날짜는 정하지 않는 장면을 떠올려 보세요.","만날 마음이 있다면 활동과 날짜를 함께 말하는 편이 답하기 쉬워요.","마지막 주까지 1월에 가능한 날짜 두 개를 보내고, 답이 온 날을 달력에 적으세요."],["올 한 해 꾸준히 안부를 물어 준 사람을 떠올려 보세요.","새 인연을 찾기 전에 이미 편하게 이어진 사이에도 시간을 내어 보세요.","둘째 주까지 고마웠던 사람 한 명에게 커피나 산책 약속을 제안하세요."],["송년 약속이 많아 정작 만나고 싶은 사람과는 시간이 맞지 않는 장면을 떠올려 보세요.","약속의 수보다 여유 있게 이야기할 시간이 있는지 보고 골라 보세요.","월초에 겹친 약속 하나를 줄이고, 비운 날에 만나고 싶은 사람의 이름을 적으세요."],["새해에는 어떤 만남을 하고 싶은지 스스로 묻는 장면을 떠올려 보세요.","나이나 주변의 말보다 함께 지키고 싶은 약속을 기준으로 생각해 보세요.","마지막 주에 바라는 만남의 조건을 세 가지로 적고, 바꿔도 되는 것에 표시하세요."],["지난 연락을 다시 읽으며 혼자 의미를 찾는 장면을 떠올려 보세요.","궁금한 점이 남았다면 짐작을 늘리기보다 가볍게 한 번 물어보세요.","저녁에 떠오른 말을 바로 보내지 말고, 다음 날 읽은 뒤 두 문장으로 줄여 보내세요."],["좋은 말을 해 준 사람에게 고마움을 전하는 장면을 떠올려 보세요.","도움을 받았던 일을 구체적으로 말하면 다음 이야기를 이어 가기 쉬워요.","주말까지 고마웠던 순간 하나를 적어 보내고, 상대의 요즘 일도 물어보세요."]]],"pair":[[["각자 일정이 있는데 늘 한쪽이 맞추게 되는 장면을 떠올려 보세요.","만날 횟수를 정할 때는 서로 혼자 보내고 싶은 날도 함께 말해 보세요.","첫 주에 두 사람의 달력을 함께 보고, 만날 날과 각자 쉴 날을 하나씩 정하세요."],["데이트 비용이나 선물값 때문에 서운함이 남는 장면을 떠올려 보세요.","누가 더 냈는지보다 둘이 편하게 쓸 수 있는 금액을 기준으로 이야기하세요.","5일까지 이번 달 함께 쓸 금액을 정하고, 결제한 뒤 남은 금액을 서로 확인하세요."],["함께 요리하거나 좋아하는 음식을 먹으며 쉬는 장면을 떠올려 보세요.","특별한 계획이 없어도 둘이 편하게 웃을 수 있는 시간을 먼저 잡아 보세요.","주말 하루 두 시간을 비워 함께 만들 음식을 하나 정하고, 장보기 목록을 나누세요."],["괜찮다고 말했지만 실은 서운했던 일을 떠올려 보세요.","“항상”이나 “맨날” 대신 언제 어떤 일이 서운했는지 하나만 말해 보세요.","둘째 주에 이야기할 시간을 30분 정하고, 바라는 점을 한 문장으로 말한 뒤 상대의 답도 들으세요."],["여행이나 기념일 계획을 세우다 보니 비용이 커지는 장면을 떠올려 보세요.","하고 싶은 것을 고를 때는 각자 하나씩 고르고 나머지는 줄여 보세요.","예약하기 전에 교통, 식사, 숙소 금액을 표로 적고, 둘이 정한 한도 안인지 확인하세요."],["기념일이나 함께 쓰는 생활비를 말없이 짐작하는 장면을 떠올려 보세요.","서로 당연하다고 생각한 약속이 무엇인지 하나씩 말해 보세요.","주말에 다음 달 기념일과 함께 낼 비용을 적고, 맡을 것을 나누세요."],["서로 바빠서 답장이 늦고 말이 짧아지는 장면을 떠올려 보세요.","연락이 어려운 시간과 이야기할 수 있는 시간을 미리 알려 주세요.","바쁜 주가 시작되기 전날 연락 가능한 시간을 정하고, 만날 시간 하나를 달력에 등록하세요."],["앞으로의 약속을 한쪽만 정해진 일로 생각하는 장면을 떠올려 보세요.","중요한 약속은 날짜와 함께, 아직 정하지 않은 것도 구체적으로 말해 보세요.","셋째 주까지 둘이 지킬 약속 하나를 문장으로 적고, 같은 뜻으로 이해했는지 확인하세요."],["혼자 취미를 즐기고 싶은데 거리를 두는 것처럼 보일까 걱정하는 장면을 떠올려 보세요.","혼자 있고 싶은 까닭과 다시 연락할 시간을 함께 말해 보세요.","이번 달 하루를 각자 취미 시간으로 정하고, 끝난 저녁에 있었던 일을 서로 나누세요."],["상대가 애쓴 일을 알고도 고맙다는 말을 미루는 장면을 떠올려 보세요.","“고마워”에 무엇이 도움이 되었는지 한마디를 더 붙여 보세요.","주중에 고마웠던 일 하나를 메모해 두고, 주말에 만나 직접 말해 주세요."]],[["연말 약속을 각자 잡아 둘이 보낼 날이 남지 않은 장면을 떠올려 보세요.","둘의 약속을 남는 날에 넣지 말고 하루는 먼저 비워 두세요.","월초에 각자의 모임 날짜를 나란히 적고, 둘만 보낼 날 하나를 고르세요."],["선물 금액이 서로 달라 난처해지는 장면을 떠올려 보세요.","깜짝 선물보다 부담 없는 금액을 먼저 맞춰 보는 편이 편할 수 있어요.","선물을 사기 일주일 전에 한도를 정하고, 갖고 싶은 것을 두 개씩 말하세요."],["한 해 동안 함께 찍은 사진을 보며 이야기하는 장면을 떠올려 보세요.","잘 나온 사진만 고르지 말고 둘이 기억하는 날을 하나씩 골라 보세요.","주말에 함께 좋았던 사진 다섯 장을 고르고, 각각 떠오르는 일을 한 줄로 적으세요."],["올해 넘기고 싶지 않은 서운함을 꺼낼지 고민하는 장면을 떠올려 보세요.","한 번에 여러 일을 꺼내지 말고 앞으로 바꾸고 싶은 일 하나를 고르세요.","만나기 전날 있었던 일과 바라는 점을 두 문장으로 적고, 다음에 바꿀 일을 함께 정하세요."],["함께 갈 여행을 이야기하면서 날짜와 비용은 정하지 않은 장면을 떠올려 보세요.","장소보다 먼저 둘 다 쉴 수 있는 날과 쓸 수 있는 금액을 맞춰 보세요.","월말까지 가능한 날짜 두 개와 최대 금액을 적고, 예약은 둘 다 확인한 뒤 하세요."],["함께 쓴 돈을 서로 다르게 기억하는 장면을 떠올려 보세요.","따지려는 말보다 앞으로 어떻게 나누고 싶은지부터 물어보세요.","셋째 주까지 올해 함께 쓴 큰 비용 세 가지를 적고, 연말 비용을 나눌 방식을 정하세요."],["서로 바쁜 일정에 지쳐 약속 전부터 말이 날카로워지는 장면을 떠올려 보세요.","만나기 어렵다면 취소만 말하지 말고 다시 볼 날을 함께 제안하세요.","바쁜 주에는 약속 하나를 줄이고, 둘이 쉬는 저녁을 달력에 등록하세요."],["가족 모임이나 연말 일정을 상대에게 늦게 알리는 장면을 떠올려 보세요.","가족과 관련한 약속은 답하기 전에 상대가 편한 날인지 먼저 물어보세요.","셋째 주까지 이미 정해진 연말 일정을 서로 알려 주고, 함께할 날과 쉴 날을 표시하세요."],["한 해를 돌아보고 싶지만 혼자 정리할 시간이 필요한 장면을 떠올려 보세요.","말없이 답을 늦추기보다 언제 다시 이야기할지 알려 주세요.","혼자 쉴 저녁 하루를 정해 미리 말하고, 다음 날 만나 나눌 이야기 하나를 적으세요."],["올해 서로 도와준 일을 당연하게 지나치는 장면을 떠올려 보세요.","큰 선물 대신 힘들 때 도움이 되었던 말이나 행동을 떠올려 보세요.","마지막 주에 고마웠던 일 세 가지를 짧은 편지로 써서 직접 건네세요."]],[["연말 약속을 각자 잡아 둘이 보낼 날이 남지 않은 장면을 떠올려 보세요.","둘의 약속을 남는 날에 넣지 말고 하루는 먼저 비워 두세요.","월초에 각자의 모임 날짜를 나란히 적고, 둘만 보낼 날 하나를 고르세요."],["선물 금액이 서로 달라 난처해지는 장면을 떠올려 보세요.","깜짝 선물보다 부담 없는 금액을 먼저 맞춰 보는 편이 편할 수 있어요.","선물을 사기 일주일 전에 한도를 정하고, 갖고 싶은 것을 두 개씩 말하세요."],["한 해 동안 함께 찍은 사진을 보며 이야기하는 장면을 떠올려 보세요.","잘 나온 사진만 고르지 말고 둘이 기억하는 날을 하나씩 골라 보세요.","주말에 함께 좋았던 사진 다섯 장을 고르고, 각각 떠오르는 일을 한 줄로 적으세요."],["올해 넘기고 싶지 않은 서운함을 꺼낼지 고민하는 장면을 떠올려 보세요.","한 번에 여러 일을 꺼내지 말고 앞으로 바꾸고 싶은 일 하나를 고르세요.","만나기 전날 있었던 일과 바라는 점을 두 문장으로 적고, 다음에 바꿀 일을 함께 정하세요."],["새해 여행을 이야기하면서 날짜와 비용은 정하지 않은 장면을 떠올려 보세요.","장소보다 먼저 둘 다 쉴 수 있는 날과 쓸 수 있는 금액을 맞춰 보세요.","월말까지 가능한 날짜 두 개와 최대 금액을 적고, 예약은 둘 다 확인한 뒤 하세요."],["올해 함께 쓴 돈을 서로 다르게 기억하는 장면을 떠올려 보세요.","따지려는 말보다 내년에 어떻게 나누고 싶은지부터 물어보세요.","마지막 주에 함께 쓴 큰 비용 세 가지를 적고, 1월부터 나눌 방식을 정하세요."],["연말 일정에 지쳐 약속 전부터 말이 날카로워지는 장면을 떠올려 보세요.","만나기 어렵다면 취소만 말하지 말고 다시 볼 날을 함께 제안하세요.","바쁜 주에는 약속 하나를 줄이고, 둘이 쉬는 저녁을 달력에 등록하세요."],["가족 모임이나 새해 일정을 상대에게 늦게 알리는 장면을 떠올려 보세요.","가족과 관련한 약속은 답하기 전에 상대가 편한 날인지 먼저 물어보세요.","둘째 주까지 연말 가족 일정을 함께 보고, 참석할 날과 쉴 날을 표시하세요."],["한 해를 돌아보고 싶지만 혼자 정리할 시간이 필요한 장면을 떠올려 보세요.","말없이 답을 늦추기보다 언제 다시 이야기할지 알려 주세요.","혼자 쉴 저녁 하루를 정해 미리 말하고, 다음 날 만나 나눌 이야기 하나를 적으세요."],["올해 서로 도와준 일을 당연하게 지나치는 장면을 떠올려 보세요.","큰 선물 대신 힘들 때 도움이 되었던 말이나 행동을 떠올려 보세요.","마지막 주에 고마웠던 일 세 가지를 짧은 편지로 써서 직접 건네세요."]]],"skip":[[["가까운 사람과 집안일이나 모임 준비가 겹치는 장면을 떠올려 보세요.","누가 더 많이 했는지 묻기 전에 남은 일을 함께 적어 보세요.","첫 주에 함께 할 일을 세 개로 나누고, 이름과 끝낼 날을 옆에 적으세요."],["빌려준 물건이나 돈을 다시 묻기 어려운 장면을 떠올려 보세요.","편한 사이일수록 날짜와 금액을 가볍고 분명하게 말해 보세요.","이번 주 안에 확인할 것을 하나 고르고, 돌려받을 날짜를 묻는 말을 두 문장으로 보내세요."],["직접 만든 음식이나 작은 선물을 가까운 사람과 나누는 장면을 떠올려 보세요.","완벽하게 준비하기보다 함께 쓸 수 있는 만큼만 준비해 보세요.","주말에 간단한 것 하나를 만들어 나누고, 상대가 좋아한 점을 적어 두세요."],["작은 오해 뒤로 먼저 연락하지 못한 사람을 떠올려 보세요.","누가 맞는지 길게 설명하기보다 안부를 묻는 말부터 보내 보세요.","둘째 주까지 “그때 일이 마음에 남아 있어” 한 줄과 안부를 함께 보내세요."],["새로운 모임에 초대받고 비용과 시간을 확인하는 장면을 떠올려 보세요.","거절하기 어렵다면 처음 한 번만 가 보고 정하겠다고 말해 보세요.","모임에 답하기 전에 비용과 끝나는 시간을 적고, 갈 수 있는 날짜 하나만 보내세요."],["정기적으로 연락하던 가족이나 친구에게 뜸해진 장면을 떠올려 보세요.","오래 통화하기 어렵다면 부담 없는 날짜와 시간을 정해 보세요.","매주 일요일 저녁 10분을 비우고, 이번 달 연락할 사람 네 명의 이름을 적으세요."],["바빠서 가족이나 친구와의 약속을 자꾸 뒤로 미루는 장면을 떠올려 보세요.","못 간다는 말만 남기지 말고 가능한 날짜를 하나 함께 말해 보세요.","월초에 미룬 약속 하나의 날짜를 다시 정해 달력에 먼저 등록하세요."],["약속 시간이나 역할을 서로 다르게 알고 있는 장면을 떠올려 보세요.","기억에 기대지 말고 날짜, 장소, 맡을 일을 한 번 더 확인하세요.","약속 이틀 전에 시간과 장소를 한 줄로 정리해 보내고 답을 확인하세요."],["혼자 쉬고 싶지만 연락을 모두 받아 주게 되는 장면을 떠올려 보세요.","바로 답하기 어려운 날에는 답할 시간을 먼저 알려 주세요.","이번 달 쉬는 저녁 하루를 정하고, 그날 연락은 다음 날 답하겠다고 알리세요."],["도움을 받은 뒤 고맙다는 말을 미루는 장면을 떠올려 보세요.","큰 답례보다 무엇이 도움이 되었는지 말해 주는 것부터 시작해 보세요.","15일까지 고마운 사람 한 명에게 도움받은 일과 달라진 점을 두 문장으로 보내세요."]],[["연말 모임 준비를 늘 같은 사람이 맡는 장면을 떠올려 보세요.","역할을 바꿀 때는 할 수 있는 일을 먼저 말하고 하나씩 골라 보세요.","월초에 모임 준비를 장소, 연락, 비용으로 나누고 맡을 사람을 적으세요."],["선물이나 회비를 얼마까지 낼지 말하기 어려운 장면을 떠올려 보세요.","주변 금액에 맞추기 전에 내가 편하게 낼 수 있는 금액을 정해 보세요.","모임 일주일 전에 낼 수 있는 금액을 적고, 넘는다면 다른 방식을 제안하세요."],["가까운 사람과 요즘 재미있었던 일을 나누는 장면을 떠올려 보세요.","잘한 일보다 함께 웃었던 작은 일을 먼저 꺼내 보세요.","셋째 주말에 함께 찍은 사진 한 장을 골라 짧은 이야기와 함께 보내세요."],["가족 모임에서 말이 엇갈리는 장면을 떠올려 보세요.","바로 맞받아치기보다 내가 들은 뜻이 맞는지 한 번 되물어 보세요.","모임 전날 피하고 싶은 주제 하나와 대신 꺼낼 이야기 두 개를 적으세요."],["연말에 보자는 연락이 여러 곳에서 들어오는 장면을 떠올려 보세요.","모두 받기보다 비용, 거리, 쉬는 날을 보고 두 곳까지만 골라 보세요.","월말까지 연말 약속 후보를 적고, 가지 않을 곳에는 고맙다는 말과 함께 답하세요."],["매년 챙기던 사람의 생일이나 안부를 놓친 장면을 떠올려 보세요.","많은 이름을 넣기보다 실제로 챙기고 싶은 사람부터 남겨 보세요.","이번 달 저녁에 챙길 사람 다섯 명의 생일을 내년 달력에 옮겨 적으세요."],["갑작스러운 부탁이 연말 일정 위에 더해지는 장면을 떠올려 보세요.","돕고 싶다면 할 수 있는 시간과 범위를 함께 말해 보세요.","부탁을 받은 날 가능한 시간을 확인하고, 할 수 있는 일 하나만 답하세요."],["가족이나 친구와 내년에 함께할 일정을 정하는 장면을 떠올려 보세요.","아직 바뀔 수 있는 날짜라면 정한 날과 확인할 날을 나눠 적어 보세요.","둘째 주까지 꼭 함께할 날짜 하나를 고르고, 모두가 본 뒤 달력에 표시하세요."],["사람을 많이 만난 뒤 조용히 쉬고 싶은 장면을 떠올려 보세요.","쉬는 날을 설명하기 어렵다면 다음에 연락할 날만 가볍게 알려 주세요.","모임 다음 날 저녁을 비워 두고, 답할 메시지는 이틀 안에 할 것만 표시하세요."],["올해 조언이나 도움을 준 사람의 얼굴을 떠올려 보세요.","받은 말을 어떻게 써 보았는지 알려 주면 고마움이 더 구체적이에요.","마지막 주에 고마운 사람 두 명을 적고, 한 명에게 직접 전화하거나 편지를 보내세요."]],[["연말 모임 준비를 늘 같은 사람이 맡는 장면을 떠올려 보세요.","역할을 바꿀 때는 할 수 있는 일을 먼저 말하고 하나씩 골라 보세요.","월초에 모임 준비를 장소, 연락, 비용으로 나누고 맡을 사람을 적으세요."],["선물이나 회비를 얼마까지 낼지 말하기 어려운 장면을 떠올려 보세요.","주변 금액에 맞추기 전에 내가 편하게 낼 수 있는 금액을 정해 보세요.","모임 일주일 전에 낼 수 있는 금액을 적고, 넘는다면 다른 방식을 제안하세요."],["가까운 사람과 올해 좋았던 일을 나누는 장면을 떠올려 보세요.","잘한 일보다 함께 웃었던 작은 일을 먼저 꺼내 보세요.","마지막 주말에 올해 좋았던 사진 한 장을 골라 짧은 이야기와 함께 보내세요."],["가족 모임에서 말이 엇갈리는 장면을 떠올려 보세요.","바로 맞받아치기보다 내가 들은 뜻이 맞는지 한 번 되물어 보세요.","모임 전날 피하고 싶은 주제 하나와 대신 꺼낼 이야기 두 개를 적으세요."],["새해 모임 약속이 여러 곳에서 들어오는 장면을 떠올려 보세요.","모두 받기보다 비용, 거리, 쉬는 날을 보고 두 곳까지만 골라 보세요.","마지막 주까지 새해 약속 후보를 적고, 가지 않을 곳에는 고맙다는 말과 함께 답하세요."],["매년 챙기던 사람의 생일이나 안부를 놓친 장면을 떠올려 보세요.","많은 이름을 넣기보다 실제로 챙기고 싶은 사람부터 남겨 보세요.","이번 달 저녁에 챙길 사람 다섯 명의 생일을 내년 달력에 옮겨 적으세요."],["갑작스러운 부탁이 연말 일정 위에 더해지는 장면을 떠올려 보세요.","돕고 싶다면 할 수 있는 시간과 범위를 함께 말해 보세요.","부탁을 받은 날 가능한 시간을 확인하고, 할 수 있는 일 하나만 답하세요."],["가족이나 친구와 내년에 함께할 일정을 정하는 장면을 떠올려 보세요.","아직 바뀔 수 있는 날짜라면 정한 날과 확인할 날을 나눠 적어 보세요.","둘째 주까지 꼭 함께할 날짜 하나를 고르고, 모두가 본 뒤 달력에 표시하세요."],["사람을 많이 만난 뒤 조용히 쉬고 싶은 장면을 떠올려 보세요.","쉬는 날을 설명하기 어렵다면 다음에 연락할 날만 가볍게 알려 주세요.","모임 다음 날 저녁을 비워 두고, 답할 메시지는 이틀 안에 할 것만 표시하세요."],["올해 조언이나 도움을 준 사람의 얼굴을 떠올려 보세요.","받은 말을 어떻게 써 보았는지 알려 주면 고마움이 더 구체적이에요.","마지막 주에 고마운 사람 두 명을 적고, 한 명에게 직접 전화하거나 편지를 보내세요."]]]},"money":[[["함께 쓰는 비용이 있다면 전체 금액과 내 몫을 따로 적어 보세요.","10일까지 공동 비용 하나를 골라 내 몫을 계산하고, 결제한 사람과 금액을 맞춰 보세요."],["갑자기 사고 싶은 것이 생기면 이번 달 카드 한도부터 확인해 보세요.","월초에 카드 사용 한도를 정하고, 절반을 넘긴 날짜를 달력에 표시하세요."],["식비와 취미비가 한데 섞여 있다면 예산을 둘로 나눠 보세요.","첫 주에 식비와 취미비를 따로 적고, 월말에 실제 금액과 비교하세요."],["기분에 따라 담은 물건은 사흘 뒤에도 필요한지 다시 살펴보세요.","사고 싶은 물건은 목록에 적고, 사흘째 저녁에 남길 하나만 표시하세요."],["큰 지출이 예정되어 있다면 견적을 두 곳 이상 받아 나란히 비교해 보세요.","결제하기 이틀 전까지 견적 두 개의 금액과 취소 조건을 표에 적으세요."],["자동이체 날짜가 흩어져 있다면 잔액이 가장 적은 날부터 확인해 보세요.","이번 달 25일까지 자동이체 날짜와 금액을 한 목록으로 옮겨 적으세요."],["예정에 없던 지출에 쓸 금액을 생활비와 나눠 두면 계산이 쉬워요.","수입이 들어왔다면 그날 저녁에 비상금 칸에 넣을 금액을 정해 적으세요."],["세금이나 보험료처럼 날짜가 정해진 돈부터 달력에 옮겨 보세요.","월초에 이번 달 납부일을 모두 표시하고, 사흘 전 알림을 맞추세요."],["관심 있는 분야에 쓰는 돈은 지난 석 달의 합계를 먼저 살펴보세요.","주말에 책, 강의, 장비에 쓴 금액을 더하고 이번 달 한도를 적으세요."],["배우는 데 드는 비용은 수강료와 교재비, 교통비까지 함께 계산해 보세요.","신청하기 전날 전체 비용을 적고, 한 달 예산 안에 있는지 확인하세요."]],[["모임비를 대신 냈다면 내가 먼저 낸 돈과 돌려받을 돈을 나눠 적어 보세요.","모임 다음 날 공동 비용을 계산해 보내고, 정산이 끝난 것에 표시하세요."],["선물과 할인 상품이 겹치는 때라면 결제하기 전에 총액부터 더해 보세요.","장바구니를 채운 날 합계를 적고, 다음 날 하나를 뺀 뒤 다시 확인하세요."],["연말 외식이 늘기 전에 요즘 한 주에 쓰는 식비부터 살펴보세요.","일요일 저녁에 다음 주 외식 횟수를 정하고, 쓴 금액을 옆에 적으세요."],["올해 충동적으로 산 물건을 떠올리며 다시 사지 않을 기준을 세워 보세요.","마지막 주에 아쉬웠던 구매 세 개와 그 까닭을 한 줄씩 적으세요."],["내년 여행이나 큰 구매는 할부가 끝나는 날까지 함께 비교해 보세요.","월말까지 남은 할부와 새로 살 것의 금액을 한 표에 적으세요."],["올해 고정비가 언제 얼마나 달라졌는지 첫 달과 견주어 보세요.","마지막 주 저녁에 1월과 이번 달의 고정비를 나란히 적고 차이를 계산하세요."],["연말까지 급히 나갈 수 있는 돈과 미룰 수 있는 돈을 나눠 보세요.","월초에 올해 남은 지출을 날짜순으로 적고, 미룰 하나에 표시하세요."],["내년에도 이어질 보험료와 회비는 납부 방식부터 확인해 보세요.","셋째 주까지 내년 초 납부할 항목과 날짜를 달력에 옮기세요."],["올해 관심 분야에 쓴 돈 가운데 실제로 자주 쓴 것을 찾아보세요.","주말에 가장 많이 쓴 것과 거의 쓰지 않은 것을 두 개씩 적으세요."],["내년 배움에 쓸 돈은 한 번에 낼 금액과 매달 낼 금액을 나눠 보세요.","월말까지 배우고 싶은 것의 전체 비용을 적고, 한 달에 낼 수 있는 금액과 비교하세요."]],[["연말 모임비는 내가 먼저 낸 돈과 돌려받을 돈을 나눠 적어 보세요.","모임 다음 날 공동 비용을 계산해 보내고, 정산이 끝난 것에 표시하세요."],["선물과 할인 상품이 겹치는 때라면 결제하기 전에 총액부터 더해 보세요.","장바구니를 채운 날 합계를 적고, 다음 날 하나를 뺀 뒤 다시 확인하세요."],["연말 외식이 늘었다면 집에서 먹는 날의 식비도 함께 살펴보세요.","일요일 저녁에 다음 주 외식 횟수를 정하고, 쓴 금액을 옆에 적으세요."],["올해 충동적으로 산 물건을 떠올리며 다시 사지 않을 기준을 세워 보세요.","마지막 주에 아쉬웠던 구매 세 개와 그 까닭을 한 줄씩 적으세요."],["내년 여행이나 큰 구매는 할부가 끝나는 날까지 함께 비교해 보세요.","월말까지 남은 할부와 새로 살 것의 금액을 한 표에 적으세요."],["올해 고정비가 언제 얼마나 달라졌는지 첫 달과 견주어 보세요.","마지막 주 저녁에 1월과 이번 달의 고정비를 나란히 적고 차이를 계산하세요."],["연말에 급히 나갈 수 있는 돈과 미룰 수 있는 돈을 나눠 보세요.","월초에 남은 지출을 날짜순으로 적고, 미룰 하나에 1월 날짜를 붙이세요."],["내년에도 이어질 보험료와 회비는 납부 방식부터 확인해 보세요.","셋째 주까지 내년 초 납부할 항목과 날짜를 달력에 옮기세요."],["올해 관심 분야에 쓴 돈 가운데 실제로 자주 쓴 것을 찾아보세요.","주말에 가장 많이 쓴 것과 거의 쓰지 않은 것을 두 개씩 적으세요."],["내년 배움에 쓸 돈은 한 번에 낼 금액과 매달 낼 금액을 나눠 보세요.","월말까지 배우고 싶은 것의 전체 비용을 적고, 1월 예산에 넣을지 정하세요."]]],"health":[[["함께 걷는 사람이 있다면 부담 없는 시간부터 맞춰 보세요.","이번 달 매주 하루, 함께 걸을 요일을 정하고 걸은 날에 표시하세요."],["약속이 이어지는 주에는 쉬는 저녁 하루를 먼저 비워 보세요.","월초에 쉬는 저녁 네 번을 달력에 적고, 다른 약속보다 먼저 지켜 보세요."],["끼니때가 자주 바뀐다면 점심시간 하나부터 일정하게 맞춰 보세요.","평일 점심시간을 달력에 넣고, 한 주 동안 지킨 날에 표시하세요."],["오래 앉아 말하거나 글을 쓰는 날에는 중간에 자리에서 일어나 보세요.","평일 오전과 오후에 3분 알림을 하나씩 맞추고, 울리면 자리에서 일어나세요."],["바깥 일정이 많은 주에는 돌아와 쉬는 시간까지 일정에 넣어 보세요.","외출하는 날마다 집에 돌아온 뒤 30분을 비우고, 쉰 날에 표시하세요."],["잠드는 시간을 바꾸기 어렵다면 일어나는 시간부터 비슷하게 맞춰 보세요.","첫 주 평일에 일어난 시간을 기록하고, 둘째 주에 맞출 시간을 하나 정하세요."],["마감이 겹치는 주에는 늦게까지 할 일보다 그만할 시간을 먼저 정해 보세요.","바쁜 주 월요일에 하루를 마칠 시간을 정하고 알림을 맞추세요."],["식사와 잠자리 준비를 비슷한 시간에 하면 하루를 마무리하기 편해요.","이번 달 평일 사흘은 같은 시간에 잠자리를 준비하고, 지킨 날에 표시하세요."],["화면을 오래 본 날에는 창밖이나 먼 곳을 보며 쉬는 시간을 만들어 보세요.","저녁에 화면을 끌 시간을 하나 정하고, 지킨 날을 달력에 표시하세요."],["식사 뒤 짧은 산책처럼 이미 하는 일에 붙일 수 있는 습관을 골라 보세요.","이번 주 식사 뒤 10분 걷기를 세 번 하고, 가장 편했던 때를 적으세요."]],[["약속을 다른 사람에게 모두 맞추기보다 혼자 쉴 날도 남겨 보세요.","월초에 쉬는 날 이틀을 먼저 표시하고, 그날의 약속은 다른 날로 옮기세요."],["늦은 모임이 이어진다면 다음 날 아침 일정부터 가볍게 줄여 보세요.","모임이 있는 날에는 돌아올 시간을 정하고, 다음 날 오전 한 시간을 비우세요."],["모임 음식이 잦은 때에는 집에서 천천히 먹는 끼니도 정해 두세요.","이번 달 매주 두 끼는 집에서 먹을 날로 정하고, 먹은 날에 표시하세요."],["사람을 많이 만난 날에는 말없이 쉬는 짧은 시간을 남겨 보세요.","모임이 끝난 저녁 20분은 연락을 쉬고, 다음 날 할 일 하나만 적으세요."],["이동이 많은 주에는 여러 곳을 하루에 묶을지 나눌지 먼저 살펴보세요.","나가기 전날 이동 순서를 적고, 중간에 앉아 쉴 시간을 한 번 넣으세요."],["올해 가장 쉽게 이어 온 습관 하나를 골라 그대로 남겨 보세요.","첫 주에 이어 온 습관 하나를 고르고, 이번 달에 한 주에 몇 번 할지 적으세요."],["올해 안에 끝내려는 일이 많다면 쉬는 시간을 맨 앞에 놓아 보세요.","월초에 일하지 않을 저녁 세 번을 정하고, 지키지 못한 날은 다음 날로 옮기세요."],["쉬는 날에도 일어나는 시간 하나는 비슷하게 두면 월요일 아침이 덜 급해요.","첫 주말에 일어날 시간을 정하고, 이번 달 주말마다 실제 시간을 적으세요."],["혼자 생각이 길어지는 밤에는 떠오른 일을 종이에 옮겨 두고 쉬어 보세요.","잠들기 30분 전에 내일 할 일 세 줄을 적고, 화면을 멀리 두세요."],["내년 습관은 새로 만들기보다 올해 편했던 것을 조금 늘려 보세요.","마지막 주까지 이어 갈 습관 하나와 할 요일 두 개를 달력에 적으세요."]],[["연말 약속을 다른 사람에게 모두 맞추기보다 혼자 쉴 날도 남겨 보세요.","월초에 쉬는 날 이틀을 먼저 표시하고, 그날의 약속은 다른 날로 옮기세요."],["늦은 모임이 이어진다면 다음 날 아침 일정부터 가볍게 줄여 보세요.","모임이 있는 날에는 돌아올 시간을 정하고, 다음 날 오전 한 시간을 비우세요."],["모임 음식이 잦은 때에는 집에서 천천히 먹는 끼니도 정해 두세요.","이번 달 매주 두 끼는 집에서 먹을 날로 정하고, 먹은 날에 표시하세요."],["사람을 많이 만난 날에는 말없이 쉬는 짧은 시간을 남겨 보세요.","모임이 끝난 저녁 20분은 연락을 쉬고, 다음 날 할 일 하나만 적으세요."],["이동이 많은 주에는 여러 곳을 하루에 묶을지 나눌지 먼저 살펴보세요.","나가기 전날 이동 순서를 적고, 중간에 앉아 쉴 시간을 한 번 넣으세요."],["한 해 동안 가장 쉽게 이어 온 습관 하나를 골라 그대로 남겨 보세요.","마지막 주에 이어 온 습관 하나를 고르고, 1월에는 한 주에 몇 번 할지 적으세요."],["올해 안에 끝내려는 일이 많다면 쉬는 시간을 맨 앞에 놓아 보세요.","월초에 일하지 않을 저녁 세 번을 정하고, 지키지 못한 날은 다음 날로 옮기세요."],["연휴에도 일어나는 시간 하나는 비슷하게 두면 다시 일상으로 돌아오기 편해요.","연휴 전날 일어날 시간을 정하고, 사흘 동안 실제 시간을 적으세요."],["혼자 생각이 길어지는 밤에는 떠오른 일을 종이에 옮겨 두고 쉬어 보세요.","잠들기 30분 전에 내일 할 일 세 줄을 적고, 화면을 멀리 두세요."],["내년 습관은 새로 만들기보다 올해 편했던 것을 조금 늘려 보세요.","마지막 주까지 이어 갈 습관 하나와 할 요일 두 개를 달력에 적으세요."]]],"career":[[["맡을 일이 겹친다면 끝낼 사람의 이름부터 하나로 정해 보세요."],["남과 양을 견주기보다 이번 달에 실제로 끝낸 일의 개수를 세어 보세요."],["하루에 한 번, 만든 것을 파일이나 사진으로 남겨 보세요."],["바꾸고 싶은 방식이 있다면 지금 방식과 새 방식을 나란히 적어 보세요."],["새로 부탁받은 일은 끝나는 날짜를 듣고 나서 답해 보세요."],["매주 되풀이하는 일은 걸린 시간을 한 번 재어 보세요."],["날짜가 정해진 일이 세 개를 넘으면 하나는 도움을 구해 보세요."],["시작하기 전에 ‘다 됐다’고 볼 조건을 한 줄로 적어 보세요."],["찾아본 자료는 어디에 쓸지 옆에 적어 두면 다시 찾는 시간이 줄어요."],["모르는 부분은 물어볼 사람과 물어볼 말을 짝지어 적어 보세요."]],[["올해 혼자 맡은 일 가운데 내년에는 나누고 싶은 것을 골라 보세요."],["연말에 급히 들어온 일은 원래 하던 일의 마감부터 확인하고 받으세요."],["올해 만든 것 가운데 다시 꺼내 쓸 것을 하나 골라 두세요."],["올해 하지 못한 제안이 있다면 내년에 꺼낼 날짜를 붙여 보세요."],["내년 일정에 새 일을 넣기 전에 비워 둘 주부터 표시해 보세요."],["올해 시간이 가장 많이 든 일 하나를 찾아 줄일 단계를 적어 보세요."],["해를 넘겨도 되는 일에는 새 마감일을 바로 적어 두세요."],["자주 쓰는 파일의 이름 짓는 방식을 하나로 맞춰 보세요."],["올해 새로 알게 된 것 가운데 실제로 써 본 것을 하나 적어 보세요."],["내년에 물어보고 싶은 것을 지금 세 줄로 적어 두세요."]],[["올해 혼자 맡은 일 가운데 내년에는 나누고 싶은 것을 골라 보세요."],["연말에 급히 들어온 일은 원래 하던 일의 마감부터 확인하고 받으세요."],["올해 만든 것 가운데 다시 꺼내 쓸 것을 하나 골라 두세요."],["올해 하지 못한 제안이 있다면 내년에 꺼낼 날짜를 붙여 보세요."],["내년 일정에 새 일을 넣기 전에 비워 둘 주부터 표시해 보세요."],["올해 시간이 가장 많이 든 일 하나를 찾아 줄일 단계를 적어 보세요."],["해를 넘겨도 되는 일에는 새 마감일을 바로 적어 두세요."],["자주 쓰는 파일의 이름 짓는 방식을 하나로 맞춰 보세요."],["올해 새로 알게 된 것 가운데 실제로 써 본 것을 하나 적어 보세요."],["내년에 물어보고 싶은 것을 지금 세 줄로 적어 두세요."]]],"care":[["다만 남의 일정에 맞추느라 내 마감이 뒤로 밀리지 않는지 확인해 보세요.","다만 비슷한 처지의 사람과 견주기 전에, 내 일정표에 남은 빈칸부터 세어 보세요."],["다만 돈이나 약속을 그 자리에서 정해야 한다면, 하루 뒤에 답하겠다고 말해 두세요.","다만 분위기에 휩쓸려 비용을 떠안지 않도록, 낼 수 있는 금액을 먼저 말해 보세요."],["다만 더 다듬으려다 끝내는 날이 늦어진다면, 덜 끝난 모습이라도 한 사람에게 먼저 보여 주세요.","다만 하고 싶은 일이 먼저여서 답장이 밀린다면, 답할 시간 20분을 따로 떼어 두세요."],["다만 고칠 점을 말할 때는 바꿀 방법도 한 문장 붙여 보세요.","다만 서운한 메시지를 썼다면 바로 보내지 말고, 30분 뒤에 다시 읽어 보세요."],["다만 좋은 조건처럼 보여도 금액, 날짜, 그만둘 때의 조건은 글로 확인하세요.","다만 약속이 한 주에 세 개를 넘는다면, 하나는 다음 주로 옮겨 보세요."],["다만 작은 금액이라고 넘긴 결제가 여러 개라면, 한 달 합계를 내 보세요.","다만 익숙한 방식만 고르고 있다면, 다른 방법을 하나만 더 비교해 보세요."],["다만 잠을 줄여야 맞출 수 있는 일정이라면, 마감이나 양을 먼저 다시 이야기해 보세요.","다만 부탁을 모두 받아 두었다면, 이미 잡힌 일정을 보여 주고 순서를 물어보세요."],["다만 하던 순서만 고집하기보다, 바꿔도 되는 단계가 있는지 한 번 물어보세요.","다만 약속이 어긋났다면 탓하기 전에, 기준이 글로 남아 있는지부터 확인해 보세요."],["다만 혼자 내린 결론이라면, 정하기 전에 한 사람에게 물어 확인해 보세요.","다만 자료만 계속 찾고 있다면, 찾는 시간을 한 시간으로 끊고 적어 둔 것부터 써 보세요."],["다만 준비가 길어진다면, 준비를 끝낼 날짜를 먼저 달력에 적어 두세요.","다만 도와주겠다는 말을 들었다면, 필요한 것을 한 가지로 좁혀 부탁해 보세요."]],"month":[["새해 계획과 연초 지출이 겹치기 쉬운 때라, 올해 끝내고 싶은 일은 하나만 앞에 두어도 좋아요.","10일까지 올해 끝내고 싶은 일 하나를 한 문장으로 적고, 첫 단계의 날짜를 정하세요."],["설 연휴가 있는 달이라, 이동과 선물에 쓸 금액을 미리 정해 두면 월말 계산이 편해요.","설 연휴 일주일 전에 미룰 일과 먼저 끝낼 일을 두 개씩 적고 관련된 사람에게 알리세요."],["새 학기가 시작되고 1분기가 끝나 가는 때라, 1월에 세운 계획의 남은 일을 세어 볼 만해요.","마지막 주에 1분기에 끝낸 일과 남은 일을 세 개씩 적고, 하나는 4월 날짜로 옮기세요."],["나들이와 봄 약속이 늘어나는 때라, 미뤄 둔 만남은 날짜부터 정하는 편이 쉬워요.","첫 주에 4월 일정 가운데 겹치는 두 개를 찾고, 하나의 시간을 바꿔 등록하세요."],["어린이날과 어버이날이 이어지는 때라, 선물과 식사 비용은 항목별로 나눠 보세요.","휴일 전날 처리할 일 두 개를 정하고, 끝낸 뒤 목록에서 지우세요."],["상반기가 끝나 가는 때라, 지난 여섯 달에 끝낸 일과 쓴 돈을 한 번에 돌아보기 좋아요.","마지막 주까지 상반기에 끝낸 일 세 가지를 결과와 함께 한 장에 적으세요."],["더위와 휴가 계획이 겹치는 때라, 쉬는 날과 쓸 금액을 함께 정해 두면 일정이 덜 엉켜요.","휴가를 간다면 2주 전에 자리를 비우는 날과 대신 확인할 사람을 적어 알리세요."],["휴가철이 지나고 하반기로 접어드는 때라, 남은 다섯 달에 할 일을 세 가지까지만 남겨 보세요.","셋째 주에 하반기에 할 일 세 가지를 적고, 가장 먼저 할 것의 첫 날짜를 정하세요."],["추석 연휴가 있는 달이라, 앞뒤의 마감과 이동 시간을 넉넉하게 잡아 두면 좋아요.","연휴 열흘 전에 연휴 전에 끝낼 일과 뒤에 할 일을 나누고 날짜를 적으세요."],["올해가 석 달 남은 때라, 남은 쉬는 날과 예산을 달력 한 장에서 함께 살펴보세요.","15일까지 올해 남은 날에 꼭 할 일 세 개를 적고, 하나씩 다른 달에 배치하세요."],["끝낼 일이 눈에 띄게 늘어나는 때라, 올해 안에 하지 않을 일도 함께 골라 보세요.","첫 주에 올해 끝낼 일과 내년으로 넘길 일을 나누고, 넘길 일에 새 날짜를 적으세요."],["모임과 정산이 겹치는 때라, 하루는 약속 없이 비워 두고 올해 지출을 돌아보세요.","마지막 주에 올해 끝낸 일 다섯 개를 적고, 1월 첫 주에 할 일 하나를 정하세요."]],"natal":[["나 자신과 동료","회의가 끝난 뒤 각자 맡을 일을 한 줄로 확인하는 장면","비슷한 업체와 다른 내 작업 범위를 소개문에 적는 장면","함께 준비하는 사람과 서류를 바꿔 읽는 장면","조별 과제에서 내가 끝낼 부분을 먼저 말하는 장면","가까운 사람과 집안일을 하나씩 나누는 장면"],["표현과 만들어 내는 일","생각만 하던 개선안을 한 장으로 만들어 보여 주는 장면","완성한 작업을 과정과 함께 소개하는 장면","해 본 일을 짧은 이야기로 다시 쓰는 장면","배운 내용을 친구에게 말로 설명하는 장면","취미로 만든 것을 사진으로 남기는 장면"],["돈과 눈에 보이는 결과","새 업무의 시간과 보상을 적어 비교하는 장면","견적과 실제 작업 시간을 나란히 놓는 장면","공고의 급여와 근무 조건을 표로 비교하는 장면","교재비와 생활비를 주마다 나눠 적는 장면","큰 지출을 하기 전에 두 곳의 가격을 비교하는 장면"],["책임과 약속","마감과 확인받을 날짜를 미리 정하는 장면","납기와 수정 횟수를 글로 확인하는 장면","접수일과 준비할 서류를 한 달력에 모으는 장면","과제의 형식과 제출일을 다시 확인하는 장면","미뤄 둔 약속이나 신청의 날짜를 정하는 장면"],["배움과 문서","업무에 필요한 교육과 자료를 차근차근 모으는 장면","계약서와 세금 자료를 한곳에 정리하는 장면","자격 요건을 읽고 준비할 순서를 정하는 장면","책을 덮고 배운 내용을 다시 적어 보는 장면","중요한 서류를 읽고 끝나는 날짜를 적는 장면"]],"topic":{"money":[["새해 할인 때 물건을 샀다면, 원래 사려던 것과 아닌 것을 나눠 합계를 내 보세요."],["명절에 오간 돈은 받은 금액과 쓴 금액을 따로 적어야 이번 달 생활비가 보여요."],["1월부터 석 달 동안 쓴 카드 금액을 나란히 놓으면 늘어난 항목을 찾기 쉬워요."],["나들이 비용은 교통비와 식비로 나눠 적어 보세요."],["선물은 받을 사람별로 금액을 먼저 정하고 고르면 합계를 지키기 쉬워요."],["한 해 예산을 세웠다면 절반이 지난 지금 남은 금액을 확인해 보세요."],["휴가를 간다면 떠나기 전에 낸 돈까지 더해야 실제 금액이 나와요."],["휴가 때 카드를 썼다면 대금이 언제 빠져나가는지 날짜를 찾아보세요."],["추석에 선물이나 이동으로 쓴 돈이 있다면 연휴가 끝난 다음 날 한 번에 더해 보세요."],["올해 남은 석 달의 큰 지출을 하나씩 적어 어느 달이 무거운지 살펴보세요."],["할인 행사 전에 살 것의 목록과 가장 높은 금액을 정해 두세요."],["올해 가장 잘 썼다고 느낀 지출과 아쉬운 지출을 하나씩 골라 보세요."]],"job":[["올해 맡고 싶은 일과 그만하고 싶은 일을 하나씩만 적어도 계획이 짧아져요."],["연휴가 있는 달이라 실제로 일할 수 있는 날부터 세어 보세요."],["석 달 동안 미뤄진 일은 양이 많은지, 순서가 뒤였는지 까닭을 나눠 보세요."],["바깥 약속이 늘면 집중할 오전 시간을 먼저 막아 두는 것도 방법이에요."],["쉬는 날이 있는 주에는 마감을 하루 앞당겨 적어 보세요."],["상반기에 끝낸 일을 말로 설명해 보면 빠진 숫자나 자료가 눈에 띄어요."],["휴가를 간다면 전날에는 새 일을 시작하지 말고 하던 일을 어디까지 했는지 적으세요."],["휴가를 다녀왔다면 첫날에는 답할 것과 만들 것을 나눠 놓고 시작해 보세요."],["연휴 앞의 닷새에 할 일을 모두 넣지 말고 하나는 다음 주로 보내세요."],["올해 배운 것 가운데 남은 석 달에 써 볼 것을 하나 정하세요."],["한 해를 정리할 자료는 기억이 남아 있는 지금부터 한 폴더에 모아 보세요."],["내년 첫 주에 바로 볼 수 있도록 하던 일의 다음 순서를 한 줄로 남겨 두세요."]],"health":[["새해 습관은 매일 하기보다 한 주에 몇 번 할지부터 정해 보세요."],["명절 이동이 길다면 도착한 날 저녁은 비워 두세요."],["아침저녁 온도 차가 큰 때라 겉옷을 챙겨 짧게 걸어 보세요."],["바깥 약속 하나를 산책으로 바꾸면 따로 시간을 내지 않아도 돼요."],["쉬는 날에도 끼니때 하나는 평소와 비슷하게 맞춰 보세요."],["낮이 길어지는 때라 저녁 약속이 늦어지기 쉬워요. 집에 갈 시간을 먼저 정해 보세요."],["더운 날에는 걷는 시간을 아침이나 해가 진 뒤로 옮겨 보세요."],["휴가 뒤에 잠드는 시간이 늦어졌다면 하루에 조금씩 되돌려 보세요."],["연휴 마지막 날은 약속 없이 비워 두면 다음 날 아침이 덜 급해요."],["선선한 때라 가까운 거리 하나를 걸어 다니는 길로 정해 보기 좋아요."],["해가 일찍 지는 때라 낮에 10분 바깥에 나갈 시간을 정해 보세요."],["모임이 있는 주에는 약속 없는 아침 하루를 꼭 남겨 보세요."]]},"end":["서두르지 않아도 돼요. 적어 둔 순서에서 하나씩 지워 가면 돼요.","이번 달은 하나만 끝까지 해 봐도 좋아요. 나머지는 다음 달로 옮기면 돼요.","확인한 답을 적어 두면 같은 고민을 다시 할 때 꺼내 볼 수 있어요.","조금이라도 준비해 두면 다음 달에 할 일이 그만큼 줄어요.","큰 약속보다 이번 주에 지킬 수 있는 약속을 골라 보세요.","날짜와 금액을 함께 적어 두면 다음에 비슷한 일을 고르기 쉬워요.","못 한 일이 남아도 괜찮아요. 남은 까닭을 한 줄 적어 두면 돼요.","혼자 정하기 어렵다면 이 편지를 덮고 한 사람에게 물어봐도 좋아요."],"season":[["새 학기와 1분기 마무리에서 시작해 5월의 여러 약속까지 이어지는 석 달이에요.","봄에 다시 잡는 약속","봄 영수증을 펼쳐 놓고","봄에 끝을 볼 일 하나","봄 달력에 쉬는 칸부터"],["상반기를 마무리하고 휴가철을 지나 하반기로 넘어가는 석 달이에요.","여름 저녁에 나눌 이야기","휴가비를 세어 본 여름","휴가 전에 끝낼 일 하나","더운 날의 쉬는 시간표"],["추석을 앞뒤로 두고 한 해에 남은 일을 추리는 석 달이에요.","추석 다음에 이어질 약속","가을 가계부의 빈칸","올해 해낸 일을 모으는 가을","해가 짧아질 때 지킬 저녁"],["새해를 여는 1월과 2월, 그리고 한 해를 닫는 12월을 묶어 읽는 편지예요.","겨울에 먼저 건넬 안부","1월 예산과 12월 영수증","1월에 정한 일, 12월에 다시","겨울에 비워 둘 하루"]],"high":[["오래 미룬 만남 하나의 날짜를 이 석 달 안에 정해 보세요.","더운 낮보다 편한 저녁 시간을 골라 천천히 이야기해 보세요.","추석 전후의 안부를 만날 약속 하나로 이어 보세요.","새해 인사와 연말 인사에 구체적으로 고마웠던 일을 한 줄씩 넣어 보세요."],["봄에 새로 시작한 지출이 있다면 석 달 합계를 적어 다음 예산을 정해 보세요.","휴가비를 다녀오기 전과 뒤로 나눠 적으면 남은 여름 예산을 맞추기 쉬워요.","추석 비용이 끝난 뒤 10월과 11월에 남길 금액을 숫자로 적어 보세요.","1월에 정한 예산과 12월에 실제로 쓴 금액을 나란히 비교해 보세요."],["새로 맡거나 시작한 일은 5월 말까지 보여 줄 결과 하나를 정해 두세요.","휴가 앞뒤 일정까지 넣어 여름 안에 끝낼 일 하나를 골라 보세요.","올해 해낸 일 가운데 숫자나 자료로 보여 줄 것을 먼저 모아 보세요.","1월에 정한 일 하나를 12월에 다시 꺼내 끝낸 부분을 확인해 보세요."],["걷거나 쉬는 요일을 하나 정하고 봄 동안 그대로 이어 보세요.","바깥 일정 뒤에 쉬는 30분을 미리 붙여 두세요.","해가 짧아지는 동안 하루를 마치는 시간을 비슷하게 맞춰 보세요.","연말 약속보다 쉬는 날을 먼저 달력에 적어 보세요."]],"low":[["답장이 밀린 사람 한 명에게 언제 이야기할 수 있는지 먼저 알려 주세요.","서로 다른 휴가 계획은 짐작하지 말고 날짜부터 물어보세요.","바쁜 까닭과 다시 만날 날을 한 문장에 함께 말해 보세요.","모든 모임에 가기보다 편하게 만날 한 사람을 골라 보세요."],["봄맞이로 사고 싶은 것은 목록에 적고, 이미 가진 것부터 확인하세요.","휴가를 정하기 전에 9월에 나갈 고정비를 먼저 빼 두세요.","새로 사기 전에 추석과 가을에 쓴 카드 금액부터 더해 보세요.","선물과 모임에 쓸 합계를 정하고, 넘으면 한 항목을 줄여 보세요."],["동시에 시작한 일이 세 개를 넘는다면 하나의 시작일을 늦춰 보세요.","휴가 전에 모두 끝내려 하지 말고 멈춰도 되는 일을 표시해 두세요.","새 일을 더하기 전에 올해 마감이 정해진 일부터 세어 보세요.","올해 못 끝낸 일을 모두 넘기지 말고, 그만둘 일 하나도 골라 보세요."],["봄 약속이 늘어난 주에는 아무 일정도 넣지 않은 저녁 하루를 남겨 보세요.","한낮의 바깥 일정은 줄일 수 있는지 살펴보고, 쉴 곳을 함께 정해 두세요.","마감이 몰린 주에는 일을 마칠 시간을 달력에 먼저 적어 보세요.","늦은 약속이 이어지지 않도록 모임 사이에 이틀을 비워 보세요."]]};
+/* 지수와 풀이 모듈. 만세력(MANSE)이 낸 간지만 입력으로 받고, 이름·생년월일은 받지 않습니다.
+   점수 = 52 + 월운 천간 십성 + 월운 지지 본기 십성×0.6 + 세운 천간 십성×0.5, 35~92로 제한 (망치 #131·#134, 먼지 승인 #135)
+   가중치는 제품에서 정한 가설이며 전통 명리의 확정 공식이 아닙니다. */
+var READING=(function(M){
+'use strict';
+var VERSION='index-0.6.0',TEXT='copy-0.7.3',YEAR=2027,NAMES=['연애운','금전운','직업운','건강운'];
+//            비견 겁재 식신 상관 편재 정재 편관 정관 편인 정인
+var W=[[-2,-5,6,3,6,8,2,7,-2,3],[-4,-8,7,5,8,10,-3,2,-2,1],[2,-3,6,4,4,6,6,9,3,7],[4,-5,7,-2,0,3,-7,2,-3,8]];
+function round(x){return x<0?-Math.round(-x):Math.round(x)} // .5는 절댓값이 큰 쪽
+function clean(x){return Math.round(x*10)/10}
+function score(ds,monthPillar,yearPillar){
+  var a=M.ten(ds,monthPillar%10),b=M.ten(ds,M.MAIN[monthPillar%12]),c=M.ten(ds,yearPillar%10);
+  return NAMES.map(function(n,i){
+    var t=[['월운 천간',a,W[i][M.TEN.indexOf(a)]],['월운 지지',b,round(clean(W[i][M.TEN.indexOf(b)]*.6))],['세운 천간',c,round(clean(W[i][M.TEN.indexOf(c)]*.5))]];
+    var raw=52+t[0][2]+t[1][2]+t[2][2];
+    return{name:n,value:Math.max(35,Math.min(92,raw)),terms:t,raw:raw}})}
+function band(v){return v>=68?'확장해 보기':v>=60?'순조로움':v>=52?'보통, 선택이 중요':v>=44?'점검하고 줄이기':'무리하지 말고 정리하기'}
+function grp(t){return M.TEN.indexOf(t)>>1} // 0 비겁 1 식상 2 재성 3 관성 4 인성
+var GN=['비겁','식상','재성','관성','인성'];
+
+// 2027 세운 정화(입춘 이후)의 십성별 [키워드, 문장]
+var KEY={
+비견:['나란히, 나답게','비슷한 길을 걷는 사람들 사이에서 내 속도를 정하는 해로 읽어보세요.'],
+겁재:['나눔과 경계','함께 쓰는 것과 내가 지킬 것을 나눠 보는 해로 읽어보세요.'],
+식신:['꾸준한 솜씨','좋아하는 일을 천천히 이어가며 내 것으로 만드는 해로 읽어보세요.'],
+상관:['새로운 목소리','익숙한 방식에 질문을 던지고 내 말로 표현하는 해로 읽어보세요.'],
+편재:['넓어지는 발걸음','여러 길을 둘러보고 그중 하나를 고르는 해로 읽어보세요.'],
+정재:['단단한 살림','가진 것을 챙기고 약속을 차곡차곡 지키는 해로 읽어보세요.'],
+편관:['무게와 균형','맡은 일의 무게를 살피며 내려놓을 것도 정하는 해로 읽어보세요.'],
+정관:['나의 자리','내 역할을 또렷하게 하고 스스로 기준을 세우는 해로 읽어보세요.'],
+편인:['깊이 보는 눈','남들과 다른 각도로 생각하고 나를 알아가는 해로 읽어보세요.'],
+정인:['배움과 채움','도움을 받아들이고 차분히 배우며 채우는 해로 읽어보세요.']};
+// 2027 세운 미토(지지 본기 기토)의 십성 묶음별 분야 글
+var THEME=[['직업',[
+['맡을 범위를 먼저 정하기','비슷한 일을 하는 사람과 힘을 모을수록 누가 무엇을 맡는지가 중요해집니다. 시작하기 전에 내 몫과 상대의 몫을 글로 나눠 보세요.'],
+['만든 것을 꺼내 보이기','머릿속 생각을 작은 결과물로 바꿔 보세요. 완성될 때까지 기다리기보다 중간 모습을 한 사람에게 보여 주면 다음에 고칠 곳이 보입니다.'],
+['끝낼 일 하나 고르기','하고 싶은 일이 많을수록 끝맺을 일을 먼저 골라 보세요. 결과를 숫자나 목록으로 정리해 두면 다음 선택에 쓸 수 있습니다.'],
+['기준을 글로 확인하기','책임이 늘어난다고 느낀다면 기한과 기준을 글로 확인해 보세요. 혼자 짐작하며 버티는 시간을 줄일 수 있습니다.'],
+['배우며 준비하기','서둘러 나서기보다 필요한 것을 배우는 시간을 잡아 보세요. 다만 준비가 끝없이 길어지지 않도록 시작할 날짜도 함께 적어 두세요.']]],
+['금전',[
+['함께 쓰는 돈의 기준 세우기','모임이나 가족과 함께 쓰는 돈이 있다면 한도를 먼저 정해 보세요. 마음이 상하기 전에 숫자로 이야기하는 편이 편합니다.'],
+['들인 비용도 함께 적기','취미나 새 일에 쓰는 돈을 한곳에 적어 보세요. 즐거움을 줄이자는 뜻이 아니라 얼마까지 편하게 쓸 수 있는지 아는 일입니다.'],
+['들어오고 나가는 길 살피기','돈이 움직이는 날을 달력에 표시해 보세요. 고정비와 그때그때 쓰는 돈만 나눠도 한 달이 한눈에 들어옵니다.'],
+['빈칸 있는 예산 만들기','갑자기 돈 쓸 일이 생길 때를 위해 예산에 빈칸을 남겨 두세요. 정한 금액을 지키기 어렵다면 금액을 다시 맞춰도 괜찮습니다.'],
+['결제 전에 한 번 더 알아보기','사고 싶은 것이 생기면 하루 동안 필요한 이유를 적어 보세요. 미뤄 둔 해지나 정산도 하나씩 끝내 보세요.']]],
+['관계',[
+['편한 거리 찾기','가까운 사이여도 편하게 만나는 횟수는 서로 다를 수 있어요. 이번 주에 만날지, 쉬어 갈지를 솔직하게 말해 보세요.'],
+['생각보다 부드럽게 말하기','하고 싶은 말이 많을 때는 사실과 마음을 나눠 말해 보세요. “그때 나는 이렇게 느꼈어”라는 말이면 충분합니다.'],
+['시간을 내어 만나기','연락만 이어 온 사람이 있다면 만날 날을 먼저 제안해 보세요. 여러 약속보다 한 번의 느긋한 만남이 어울립니다.'],
+['작은 약속 지키기','큰 다짐보다 지킬 수 있는 약속 하나가 좋습니다. 의무감이 커졌다면 편한 횟수로 다시 정해 보세요.'],
+['듣는 시간 늘리기','조언보다 질문을 하나 더 건네 보세요. 도움을 받는 것도 관계를 이어가는 방법입니다.']]],
+['건강',[
+['이어갈 만큼만 움직이기','남들과 같은 양을 채우려 하지 말고 내가 이어갈 수 있는 만큼만 정해 보세요. 가벼운 산책도 괜찮습니다.'],
+['끼니와 쉬는 때 맞추기','바쁜 날일수록 먹고 쉬는 시간을 먼저 적어 보세요. 거창한 계획보다 매일 같은 때에 하는 작은 일이 이어가기 쉽습니다.'],
+['바깥 일정 뒤에 하루 비우기','약속이 이어진다면 다음 날 한 칸을 비워 두세요. 집에 돌아와 쉬는 순서를 정해 두면 하루를 마무리하기 편합니다.'],
+['쉬는 시간도 약속으로 두기','빠듯한 일정이 이어질수록 쉬는 시간을 먼저 잡아 보세요. 잠드는 시간 하나만 일정하게 맞춰 봐도 좋습니다.'],
+['생각을 멈추는 때 정하기','생각이 많아 밤이 길어진다면 멈출 시간을 정해 보세요. 적어 두고 내일 이어서 생각해도 늦지 않습니다.']]]];
+var IMAGE=['큰 나무','풀과 덩굴','태양','촛불','큰 산','논밭','바위와 쇠','보석','바다와 큰 강','비와 이슬'];
+
+// ── v0.7 글 조합. 점수에는 손대지 않습니다. 직업·연애·관심 주제는 여기서만 쓰고 score()에는 들어가지 않습니다 ──
+var JOBS=[['work','직장인'],['free','프리랜서·사업'],['seek','구직·이직 준비'],['study','학생'],['skip','해당 없음·건너뛰기']];
+var LOVES=[['single','싱글'],['pair','연애 중·동반자 있음'],['skip','건너뛰기']];
+var TOPICS=[['love','연애'],['money','금전'],['job','직업'],['health','건강'],['all','모두']];
+var AREA=['love','money','job','health'],SEASON=[['spring','봄',[3,4,5]],['summer','여름',[6,7,8]],['autumn','가을',[9,10,11]],['winter','겨울',[1,2,12]]];
+// 받침에 맞는 조사: josa('겁재','이','가') → 겁재가
+function josa(w,a,b){var c=w.replace(/[^가-힣]/g,'').slice(-1).charCodeAt(0)-44032;return w+(c%28?a:b)}
+function has(list,v){return list.some(function(x){return x[0]===v})}
+function label(list,v){return list.filter(function(x){return x[0]===v})[0][1]}
+function situation(s){s=s||{};return{job:has(JOBS,s.job)?s.job:'skip',love:has(LOVES,s.love)?s.love:'skip',topic:has(TOPICS,s.topic)?s.topic:'all'}}
+// 장면 문장의 끝만 달마다 다르게. 조건이 붙은 문장은 그대로 둡니다
+var TAIL=[' 장면을 떠올려 보세요.',' 날이 있을 수 있어요.',' 상황이라면 어떨까요?',' 순간을 그려 보세요.'];
+function vary(s,n){return / 장면을 (떠올려|그려) 보세요\.$/.test(s)&&!/(다면|라면|때),? /.test(s)?s.replace(/ 장면을 (떠올려|그려) 보세요\.$/,TAIL[n%4]):s}
+function tone(v,i){return v[i]>=68&&i!==3&&v[3]<=51?'순조로움, 쉬는 날부터 정하기':band(v[i])}
+function same(a,x){return a.map(function(n,i){return n===x?i:-1}).filter(function(i){return i>=0})}
+// 숫자 뒤 조사: 66으로, 55로
+function ro(n){return n+(/[036]$/.test(n)?'으로':'로')}
+function names(a){return a.map(function(i){return NAMES[i]}).join('·')}
+
+// 원국 십성 묶음을 많은 순서로. 나를 뜻하는 일간은 세지 않습니다
+function natal(chart,job){var n=[0,0,0,0,0],col={work:1,free:2,seek:3,study:4,skip:5}[job];
+  chart.cols.forEach(function(c,i){if(!c)return;if(i!==2)n[grp(c.stemTen)]++;n[grp(c.branchTen)]++});
+  return[0,1,2,3,4].sort(function(a,b){return n[b]-n[a]||a-b}).map(function(g){return{name:GN[g],n:n[g],mean:COPY.natal[g][0],scene:COPY.natal[g][col]}})}
+function natalText(g,i){var a='원국 십성 분포에서 '+g.name+'은 '+g.n+'개예요. ',z=g.n?'':' '+['0개라고 해서 부족하다는 뜻은 아니에요.','0개는 세어 본 숫자일 뿐, 좋고 나쁨이 아니에요.','글자가 없다고 그 일이 안 된다는 말은 아니에요.','0개여도 모자라다는 뜻으로 읽지 않아요.','숫자가 0이어도 빠진 것이 있다는 말은 아니에요.'][i];
+  return a+['전통적으로 '+g.mean+'의 상징으로 읽어서, '+g.scene+'을 예시로 골랐어요.',josa(g.mean,'을','를')+' 뜻한다고 보는 묶음이라, '+g.scene+'도 함께 적어 둘게요.','옛 풀이에서 '+g.mean+'에 빗대는 자리라, '+g.scene+'을 골라 봤어요.',g.mean+'의 상징으로 보는 묶음이에요. '+g.scene+'이 여기에 어울리는 예시예요.',josa(g.mean,'과','와')+' 이어 읽는 묶음이라, '+g.scene+'을 하나 덧붙여요.'][i]+z}
+
+// chart: MANSE가 낸 chart. 이름(name)은 부르는 말에만, 상황(s)은 글에만 씁니다
+function build(chart,name,s){s=situation(s);
+  var ds=chart.dayStem,L=M.luck(YEAR),dn=chart.cols[2].name[0]+M.EL[ds>>1],ys=M.ten(ds,L.pillar%10),yb=M.ten(ds,M.MAIN[L.pillar%12]),k=KEY[ys];
+  var N=natal(chart,s.job),ji=JOBS.map(function(x){return x[0]}).indexOf(s.job),seen={},ends=0;
+  var months=L.months.map(function(m,i){
+    var sc=score(ds,m.pillar,m.yearPillar),v=sc.map(function(x){return x.value}),st=M.ten(ds,m.pillar%10),bt=M.ten(ds,M.MAIN[m.pillar%12]),t=M.TEN.indexOf(st),b=M.TEN.indexOf(bt),late=i>9?i-9:0;
+    var J=COPY.job[s.job][late][t],V=COPY.love[s.love][late][t],mo=COPY.money[late][t],he=COPY.health[late][t],q=i%3===0;
+    var again=seen[bt]||0;seen[bt]=again+1;
+    var hi=same(v,Math.max.apply(null,v)),lo=same(v,Math.min.apply(null,v));
+    var text=[(s.love!=='skip'||s.topic==='love'?vary(V[0],ds+i+1)+' ':'')+V[1],mo[0],COPY.career[late][t][0],he[0]];
+    var ti=AREA.indexOf(s.topic);if(ti>0)text[ti]+=' '+COPY.topic[s.topic][i][0];
+    // 두 번째 할 일: 고른 관심 주제, 고르지 않았다면 그달에 가장 낮은 운
+    var ai=ti<0?lo[lo.length-1]:ti,second=[V[2],mo[1],COPY.month[i][1],he[1]][ai];
+    return{m:i+1,title:J[0],key:COPY.ten[t][0],scene:vary(J[1],ds+i+ji)+' '+J[2],more:COPY.care[b][again]+' '+COPY.month[i][0]+(q?'':' '+COPY.end[(ds+ends++)%8]),natal:q?natalText(N[i/3+1],i/3+1):'',
+      todos:[[COPY.ten[t][1],J[3]],[NAMES[ai].slice(0,2),second]],v:v,lucks:v.map(function(x,j){return{name:NAMES[j],v:x,tone:tone(v,j),mark:hi.indexOf(j)>=0?'가장 높음':lo.indexOf(j)>=0?'살펴보기':'',text:text[j]}}),
+      luck:m,stem:st,branch:bt,scores:sc,year:M.name(m.yearPillar)}});
+  function T(m,a,b){var t='‘'+months[m-1].title+'’';return a?josa(t,a,b):t}
+  var letters={};SEASON.forEach(function(S,i){var ms=S[2],sum=NAMES.map(function(x,j){return ms.reduce(function(a,m){return a+months[m-1].v[j]},0)}),hi=same(sum,Math.max.apply(null,sum)),lo=same(sum,Math.min.apply(null,sum)),C=COPY.season[i];
+    function av(x){return Math.round(x/3)}
+    // 이어진 두 달 사이에 가장 크게 달라지는 운(겨울은 1월과 2월)
+    var ch=null;for(var x=1;x<ms.length;x++)if(ms[x]-ms[x-1]===1)NAMES.forEach(function(n,j){var a=months[ms[x-1]-1].v[j],b=months[ms[x]-1].v[j];if(!ch||Math.abs(b-a)>Math.abs(ch.b-ch.a))ch={n:n,m:ms[x],a:a,b:b}});
+    var kinds=ms.filter(function(m,j){return ms.findIndex(function(o){return months[o-1].todos[0][0]===months[m-1].todos[0][0]})===j}).slice(0,2),A=kinds[0],B=kinds[1];
+    letters[S[0]]={title:C[1+hi[0]],sum:ms.map(function(m){return m+'월 · '+months[m-1].title}),
+      why:'석 달 평균 지수는 '+names(hi)+'이 '+ro(av(sum[hi[0]]))+' 가장 높고, '+names(lo)+'이 '+ro(av(sum[lo[0]]))+' 가장 낮아요.',
+      body:[S[1]+'의 '+name+'에게,',C[0]+' 네 운 가운데 '+names(hi)+'이 가장 높아서 이 이야기를 먼저 적어요. '+COPY.high[hi[0]][i],
+        (ch.b===ch.a?'':(ch.m)+'월은 '+ch.n+'이 '+'지수 '+ch.a+'에서 '+ro(ch.b)+' '+(ch.b>ch.a?'올라가는':'내려가는')+' 달이라, '+T(ch.m)+' 이야기를 '+['먼저 펼쳐 봐도 좋아요.','미리 읽어 두면 좋겠어요.','달력 옆에 두고 봐 주세요.','한 번 더 읽어 주세요.'][i]+' ')+names(lo)+'은 평균이 가장 낮으니 이렇게 점검해 볼까요? '+COPY.low[lo[0]][i],'2027년의 내가'],
+      todo:[A+'월에 '+T(A)+', '+B+'월에 '+T(B,'을','를')+' 할 날을 하나씩 달력에 적어 두세요. 5월 마지막 날에 끝낸 쪽에 표시하면 봄 할 일은 끝이에요.','휴가를 간다면 그 날짜부터 적고, 남은 날에 '+T(A,'과','와')+' '+T(B,'을','를')+' 하루씩 나눠 넣으세요. 8월 말에 못 한 것 하나만 9월로 옮기세요.','추석이 지난 첫 주말에 '+T(A,'과','와')+' '+T(B)+' 가운데 남은 일을 확인하고, 11월 말까지 끝낼 날짜를 정하세요.',A+'월에 '+T(A,'을','를')+' 해 본 결과를 한 줄 적어 두고, 12월 마지막 주에 다시 꺼내 달라진 점을 옆에 적으세요.'][i]}});
+  var tens={};chart.cols.forEach(function(c,i){if(!c)return;if(i!==2)tens[c.stemTen]=(tens[c.stemTen]||0)+1;tens[c.branchTen]=(tens[c.branchTen]||0)+1});
+  var hour=chart.cols[3],year=[natalText(N[0],0),hour?'태어난 시간의 두 글자 '+hour.name+'에서는 '+(hour.stemTen===hour.branchTen?josa(hour.stemTen,'이','가')+' 두 번':josa(hour.stemTen,'과','와')+' '+josa(hour.branchTen,'이','가'))+' 보여요. 시간이 달라지면 이 부분과 십성 개수도 달라져요.':'태어난 시간을 몰라 시간의 두 글자는 비워 두고 세었어요. 시간을 알게 되면 십성 개수와 이 부분의 글이 달라질 수 있어요.'];
+  var themes=THEME.map(function(t,i){var x=t[1][grp(yb)],j=[2,1,0,3][i],a=months.map(function(m){return m.v[j]}),h=same(a,Math.max.apply(null,a)).map(function(z){return z+1}),l=same(a,Math.min.apply(null,a)).map(function(z){return z+1});
+    return{area:AREA[j],name:t[0],title:x[0],body:x[1],when:NAMES[j]+' 지수는 '+h.join('·')+'월('+a[h[0]-1]+'%)이 가장 높고 '+l.join('·')+'월('+a[l[0]-1]+'%)이 가장 낮아요. '+h[0]+'월에는 '+T(h[0])+', '+l[0]+'월에는 '+T(l[0])+' 편지를 함께 읽어 보세요.'}}).sort(function(a,b){return(b.area===s.topic)-(a.area===s.topic)});
+  return{name:name,keyword:k[0],sentence:k[1],situ:{job:s.job,love:s.love,topic:s.topic,jobText:label(JOBS,s.job),loveText:label(LOVES,s.love),topicText:label(TOPICS,s.topic)},natal:year,
+    brief:SEASON.map(function(S){return S[1]+': '+letters[S[0]].title}),themes:themes,letters:letters,months:months,
+    calc:{chart:chart,dayName:dn,image:IMAGE[ds],tens:M.TEN.filter(function(t){return tens[t]}).map(function(t){return[t,tens[t]]}),yearStem:ys,yearBranch:yb,luck:L,versions:M.VERSION+' / '+VERSION+' / '+TEXT}}}
+return{VERSION:VERSION,NAMES:NAMES,JOBS:JOBS,LOVES:LOVES,TOPICS:TOPICS,score:score,band:band,build:build,_:{W:W,round:round,KEY:KEY,THEME:THEME}}
+})(MANSE);
+var NOTICE="이 파일의 달력 자료는 아래 두 오픈소스로 만들었습니다.\n\nkorean-lunar-calendar 0.4.0: 1919~2027년 음력 달의 길이와 윤달\nhttps://github.com/usingsky/korean_lunar_calendar_js\n\nMIT License\n\nCopyright (c) 2022 Jinil Lee\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nastronomy-engine 2.1.19: 1919~2028년 절기가 드는 시각 계산\nhttps://github.com/cosinekitty/astronomy\n\nMIT License\n\nCopyright (c) 2019-2023 Don Cross &#60;cosinekitty@gmail.com&#62;\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.";
+// 예시 인물 두 사람: 이름과 생일은 지어낸 값이고, 명식·지수·글은 직접 입력과 같은 방법으로 만듭니다
+var P={},SAMPLES={
+haru:{name:'하루',q:{y:1994,m:10,d:3,cal:'solar',leap:false,time:{h:14,mi:20}},job:'work',love:'pair',topic:'all'},
+byeola:{name:'별아',q:{y:1990,m:5,d:10,cal:'lunar',leap:true,time:null},job:'free',love:'single',topic:'money'}};
+var S=['spring','summer','autumn','winter'], SN={spring:'봄',summer:'여름',autumn:'가을',winter:'겨울'};
+var METHODS={card:'신용·체크카드',easy:'간편결제',phone:'휴대폰 결제',bank:'계좌이체'};
+var PRICE='9,900원';
+// 모든 상태는 이 화면이 열려 있는 동안 메모리에만 있습니다(저장·전송 없음)
+var st;
+// 처음에는 가상 값이 채워져 있습니다(실제 인물 아님)
+function sample(){return{name:'보리',y:'1996',m:'4',d:'12',cal:'solar',leap:false,known:true,time:'08:30',job:'skip',love:'skip',topic:'all'}}
+function isMe(k){return /^m/.test(k)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function today(){var t=new Date(Date.now()+9*36e5);return[t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()]} // 한국시간
+function num(s){return /^\d{1,4}$/.test(String(s).trim())?+s:NaN}
+function query(){var f=st.form,t=/^(\d{2}):(\d{2})/.exec(f.time);return{y:num(f.y),m:num(f.m),d:num(f.d),cal:f.cal,leap:f.cal==='lunar'&&f.leap,time:f.known?(t?{h:+t[1],mi:+t[2]}:{}):null}}
+function kdate(o){return o.y+'년 '+o.m+'월 '+o.d+'일'}
+function ktime(t){return t.h===0?'밤 12시'+(t.mi?' '+t.mi+'분':''):(t.h<12?'오전 ':t.h===12?'낮 ':'오후 ')+(t.h%12||12)+'시'+(t.mi?' '+t.mi+'분':'')}
+// 계산에 쓰는 값은 생년월일·달력·윤달·시간뿐이고, 닉네임은 부르는 말에만 씁니다
+function check(){var q=query(),r=MANSE.compute(q,today());st.err=null;
+  if(!r.ok){st.err=r;st.res=st.pid=null;return false}
+  var sig=JSON.stringify(q);if(!st.res||st.res.sig!==sig){st.res=r;r.sig=sig;r.q=q;st.pick=r.certain?0:null}
+  settle();return true}
+function settle(){if(st.pick===null){st.pid=null;st.who='me';return}
+  // 주문은 태어난 때에 묶고, 글은 상황까지 묶습니다: 상황만 바꾸면 다시 결제하지 않습니다
+  var f=st.form,birth=st.res.sig+'#'+st.pick,key=birth+'#'+[f.job,f.love,f.topic],id=st.ids[key]||(st.ids[key]='m'+(Object.keys(st.ids).length+1)),n=esc(f.name.trim().slice(0,10))||'나';
+  P[id]=make(st.res,st.pick,n,f,birth);
+  if(!st.read[id]){st.read[id]={};st.month[id]=1}
+  var o=order(id);if(o)o.who=id;
+  st.pid=st.who=id}
+function make(res,pick,name,s,owner){var p=READING.build(res.cases[pick].chart,name,s);p.res=res;p.picked=res.certain?'':res.cases[pick].label;p.owner=owner;return p}
+function fresh(){P={};
+  st={who:'me',orders:[],open:{},read:{haru:{},byeola:{}},month:{haru:1,byeola:1},method:'card',agree:false,look:null,form:sample(),ids:{},res:null,pid:null,pick:null,err:null};
+  Object.keys(SAMPLES).forEach(function(k){var s=SAMPLES[k],r=MANSE.compute(s.q,today());r.q=s.q;P[k]=make(r,0,s.name,s,k)});
+}
+fresh();
+var app=document.getElementById('app'), current=null, scrolls={}, viaClick=false;
+function $(q){return app.querySelector(q)}
+function ic(n){return '<svg aria-hidden="true"><use href="#i-'+n+'"/></svg>'}
+function stamp(s){return '<svg class="stamp" aria-hidden="true"><use href="#i-'+s+'"/></svg>'}
+function order(k){return st.orders.filter(function(o){return P[k]&&o.owner===P[k].owner})[0]}
+function monthSeason(m){return m>=3&&m<=5?'spring':m>=6&&m<=8?'summer':m>=9&&m<=11?'autumn':'winter'}
+function head(k,t,l,mid){return '<div'+(mid?' class="mid"':'')+'><p class="kicker">'+k+'</p><h1 tabindex="-1">'+t+'</h1>'+(l?'<p class="lead">'+l+'</p>':'')+'</div>'}
+function det(id,sum,body,cls){return '<details data-id="'+id+'" class="'+(cls||'')+'"'+(st.open[id]?' open':'')+'><summary>'+sum+'</summary><div class="in">'+body+'</div></details>'}
+function rows(a,c){return '<dl class="rows '+(c||'')+'">'+a.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'}).join('')+'</dl>'}
+function flow(n){return '<p class="flow">'+['정보 입력','확인','무료 결과'].map(function(t,i){return i===n?'<b aria-current="step">'+t+'</b>':'<span>'+t+'</span>'}).join('<span aria-hidden="true">›</span>')+'</p>'}
+function situText(p){return p.situ.job==='skip'&&p.situ.love==='skip'?'상황 건너뜀':[p.situ.job==='skip'?'':p.situ.jobText,p.situ.love==='skip'?'':p.situ.loveText].filter(Boolean).join(', ')}
+function situLead(p){return p.situ.job==='skip'&&p.situ.love==='skip'?'상황을 건너뛰어 누구나 읽을 수 있는 예시로 골랐어요.':'글을 고른 상황: '+situText(p)}
+function quote(k){var p=P[k];return '<div class="quote"><p>'+p.name+'의 2027년 키워드</p><p class="kw">'+p.keyword+'</p><p>'+p.sentence+'</p></div>'}
+function yearNote(k){var c=P[k].calc;if(!c)return '';var i=c.luck.ipchun;return '<p class="lead">2027년 '+i.m+'월 '+i.d+'일 '+ktime(i)+' 입춘부터 이어지는 '+c.luck.name+'년 이야기예요. 일간 기준으로 '+c.luck.name[0]+' 글자는 '+c.yearStem+', '+c.luck.name[1]+' 글자는 '+c.yearBranch+'입니다.</p>'}
+function sumList(a){return '<ul class="sum">'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+function letterBody(l){return '<p class="lunar-line">'+l.why+'</p><div class="body">'+l.body.map(function(x){return '<p>'+x+'</p>'}).join('')+'</div><div class="todo"><b>이번 계절 할 일</b><p>'+l.todo+'</p></div>'}
+function natalCard(k){var p=P[k];return '<section class="card"><h2>명식에서 가져온 이야기</h2><p><span class="chip n">명식 근거</span></p>'+p.natal.map(function(x){return '<p>'+x+'</p>'}).join('')+'</section>'}
+function themeBody(t){return '<div class="body"><p>'+t.body+'</p><p>'+t.when+'</p></div>'}
+var LUCK=['연애운','금전운','직업운','건강운'];
+function rings(v){return '<ul class="luck">'+v.map(function(n,i){return '<li class="l'+i+'"><span class="ring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="t" cx="18" cy="18" r="15.9155"/><circle class="v" cx="18" cy="18" r="15.9155" stroke-dasharray="'+n+' '+(100-n)+'"/></svg><b>'+n+'%</b></span>'+LUCK[i]+'</li>'}).join('')+'</ul>'}
+function luckBox(k,m){var p=P[k],a=p.months[m-1];
+  function sg(n){return n>0?'+'+n:n<0?'−'+(-n):'0'}
+  var ls=a.lucks.map(function(l,i){return[l,i]}).sort(function(x,y){return(READING.TOPICS[y[1]][0]===p.situ.topic)-(READING.TOPICS[x[1]][0]===p.situ.topic)||x[1]-y[1]});
+  return '<div class="luckbox"><div><h4>'+m+'월 운세 지수</h4></div>'+rings(a.v)+'<p class="tiny">운세 지수는 자체 기준으로 계산한 값이며 실제 발생 확률은 아닙니다.</p><dl class="points">'+ls.map(function(x){var l=x[0];return '<div><dt>'+l.name+' '+l.v+'% <span class="val">'+l.tone+'</span>'+(l.mark?'<span class="chip">'+l.mark+'</span>':'')+'</dt><dd>'+(x[1]===0&&p.situ.love!=='skip'?'<span class="chip" style="margin:0 6px 0 0;color:#7A4B12;background:#FBF0DC">상황 맞춤</span>':'')+l.text+'</dd></div>'}).join('')+'</dl>'+
+    det('ev-'+k+'-'+m,'점수는 이렇게 나왔어요','<table class="ev"><tr><th scope="col">기준 52</th>'+a.scores[0].terms.map(function(t){return '<th scope="col">'+t[0]+'<br>'+t[1]+'</th>'}).join('')+'<th scope="col">지수</th></tr>'+a.scores.map(function(s){return '<tr><th scope="row">'+s.name+'</th>'+s.terms.map(function(t){return '<td>'+sg(t[2])+'</td>'}).join('')+'<td>'+s.value+'</td></tr>'}).join('')+'</table><p class="lead">더하고 빼는 값은 운명수신함의 자체 기준이에요.</p>')+'</div>'}
+function luckLine(a){var l=a.luck,m=a.m;return '<div class="part"><span class="chip n">명식 근거</span><p class="lunar-line">월운 <b>'+l.name+'</b> · 천간 '+a.stem+', 지지 본기 '+a.branch+' 기준이에요.<br>'+m+'월 15일 낮 12시 기준'+(m===1?', 세운 '+a.year+'(입춘 전이라 2026년 간지)':'')+'이고, '+l.atText+' '+l.jeol+' 전에는 '+l.before+'월이에요.</p>'+(a.natal?'<p>'+a.natal+'</p>':'')+'</div>'}
+function monthCard(k,m){var p=P[k],a=p.months[m-1],s=p.situ;return '<div class="card month '+monthSeason(m)+'"><p class="tag">'+m+'월 · '+a.key+'</p><h3 style="margin-top:2px">'+a.title+'</h3><p class="lunar-line">아래 장면은 이번 달에 선택해 볼 수 있는 예시예요.</p>'+
+  '<div class="part"><span class="chip">'+(s.job==='skip'?'일상 예시':'상황 맞춤 · '+s.jobText)+'</span><p>'+a.scene+'</p><p>'+a.more+'</p></div>'+
+  '<div class="todo"><b>'+m+'월에 할 일</b><ul class="todos">'+a.todos.map(function(x){return '<li><span class="chip">'+x[0]+'</span><span>'+x[1]+'</span></li>'}).join('')+'</ul></div>'+luckLine(a)+luckBox(k,m)+'</div>'}
+function chartCard(k){var p=P[k],c=p.calc;if(!c)return '';var L=['태어난 해','달','날','시간'];
+  function cell(o,s){if(!o)return '<td class="none">모름</td>';var me=o.key==='day'&&!s;return '<td'+(me?' class="me"':'')+'><b>'+o.name[s]+' '+o.hanja[s]+'</b>'+(s?o.branchEl:o.stemEl)+'<br>'+(s?o.branchTen:o.stemTen)+'</td>'}
+  return '<section class="card" id="mychart"><h2>'+p.name+'의 명식</h2><p class="lead">나를 뜻하는 글자(일간)는 <b>'+c.dayName+'</b>, 전통적으로 '+c.image+'에 비유해요.</p><table class="chart"><tr>'+L.map(function(x){return '<th scope="col">'+x+'</th>'}).join('')+'</tr><tr>'+c.chart.cols.map(function(o){return cell(o,0)}).join('')+'</tr><tr>'+c.chart.cols.map(function(o){return cell(o,1)}).join('')+'</tr></table>'+
+  '<div><h3>오행 개수</h3><ul class="els" style="margin-top:8px">'+MANSE.EL.map(function(n,i){return '<li><b>'+c.chart.elements[i]+'</b>'+n+'</li>'}).join('')+'</ul></div><div><h3>십성 개수</h3><p>'+c.tens.map(function(t){return t[0]+' '+t[1]}).join(', ')+'</p></div>'+noteBox(p.res)+(p.picked?'<p class="memo"><b>고른 조건으로 본 결과예요</b>'+p.picked+'으로 계산했어요.</p>':'')+
+  det('rule-'+k,'계산 기준 보기','<ul class="dots-list"><li>해는 입춘, 달은 절기가 드는 때에 바뀝니다. 날은 밤 12시에 바뀝니다.</li><li>한국에서 태어난 경우만 계산해요. 태어난 지역에 따른 시각 차이는 반영하지 않습니다.</li><li>오행은 보이는 글자만 세고, 땅의 글자(지지)의 십성은 대표 기운으로 정합니다.</li><li>운세 지수는 일간과 그달의 간지로 계산해요. 일간이 같은 사람은 지수도 같을 수 있습니다.</li><li>직업·연애 상황과 관심 주제는 사례와 할 일을 고르는 데만 써요. 명식과 운세 지수는 바뀌지 않습니다.</li><li>지수에는 일간과 그달·그해의 글자만 씁니다. 태어난 때의 나머지 글자, 신강약, 격국·용신, 대운은 반영하지 않아요.</li><li>지수의 가중치와 풀이는 운명수신함의 자체 기준이에요.</li></ul><p class="lead">계산 버전 '+c.versions+'</p>')+'</section>'}
+function noteBox(r){return r&&r.notes.length?'<div class="memo"><b>확인해 주세요</b><ul class="dots-list" style="margin-top:6px">'+r.notes.map(function(n){return '<li>'+n.text+'</li>'}).join('')+'</ul></div>':''}
+function lunarText(l){return '음력 '+l.y+'년 '+(l.leap?'윤':'')+l.m+'월 '+l.d+'일'}
+function resRows(name,r){var q=r.q;return [['닉네임',name],['입력한 생일',(q.cal==='solar'?'양력 ':q.leap?'음력 윤달 ':'음력 평달 ')+kdate(q)],[q.cal==='solar'?'음력으로':'양력으로',q.cal==='solar'?lunarText(r.lunar).slice(3):kdate(r.solar)],['태어난 시간',q.time?ktime(q.time):'모름']]}
+function situRows(s){function g(l,v){return l.filter(function(x){return x[0]===v})[0][1]}return [['직업 상황',s.job==='skip'?'건너뜀':g(READING.JOBS,s.job)],['연애 상황',s.love==='skip'?'건너뜀':g(READING.LOVES,s.love)],['관심 주제',g(READING.TOPICS,s.topic)]]}
+function cond(k){return resRows(P[k].name,P[k].res).concat(situRows(P[k].situ))}
+function progress(k){var n=Object.keys(st.read[k]).length,d='';for(var i=0;i<4;i++)d+='<i'+(i<n?' class="on"':'')+'></i>';return '<p role="status">읽은 편지 '+n+'/4</p><div aria-hidden="true">'+d+'</div>'}
+function restart(){return '<button class="btn sub" data-act="restart" type="button">입력 지우고 처음부터 다시</button>'}
+var CMP='<table class="cmp"><tr><td><span style="position:absolute;clip-path:inset(50%)">구성</span></td><th scope="col">무료</th><th scope="col">전체</th></tr>'+
+  [['올해 키워드·네 분야 요약','○','○'],['계절 편지','봄 1통','4통'],['월별 편지·할 일·지수','1월만','12개월'],['네 분야 자세히','없음','○']].map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1].replace('○','포함')+'</td><td>'+r[2].replace('○','포함')+'</td></tr>'}).join('')+'</table>';
+var FAQ=[
+  ['지금 실제로 결제되나요?','아니요. 결제 화면은 흐름을 보기 위한 모의 화면이고, 카드번호 같은 결제정보를 입력하는 칸도 없습니다.'],
+  ['내 생년월일로 볼 수 있나요?','네, 1920년 이후 한국에서 태어났다면 이 테스트판에서 명식과 월별 지수를 계산해 볼 수 있어요. 입력한 정보는 이 화면 안에서만 쓰고, 새로고침하면 사라집니다.'],
+  ['계산이 정확한가요?','생년월일을 간지로 바꾸는 계산은 공개된 달력 자료와 비교하며 확인하고 있어요. 지수와 풀이는 그 간지에 운명수신함의 해석 기준을 적용한 결과예요.'],
+  ['태어난 시간을 몰라도 되나요?','네, ‘모름’을 고를 수 있어요. 태어난 시간의 두 글자는 비워 두고 나머지 여섯 글자로 보여드립니다. 절기가 바뀌는 날이라면 맞는 때를 한 번 더 여쭤봐요.'],
+  ['운세 지수의 %는 무슨 뜻인가요?','네 가지 운을 서로 견주어 보는 값이에요. 일간과 그달의 간지로 계산하고, 직업이나 연애 상황은 점수에 넣지 않아요. 운세 지수는 자체 기준으로 계산한 값이며 실제 발생 확률은 아닙니다. 네 숫자를 더해 100이 되지도 않습니다.'],
+  ['직업과 연애 상황은 왜 묻나요?','편지에 나오는 장면과 할 일을 생활에 맞게 고르기 위해서예요. 같은 3월이라도 직장인에게는 업무 이야기, 사업자에게는 견적 이야기를 보여드려요. 건너뛰어도 되고, 명식과 지수는 어떤 상황을 골라도 같습니다.'],
+  ['회원가입이나 구독이 필요한가요?','회원가입 없이 한 번만 결제하는 방식으로 준비하고 있어요. 광고, 코인, 자동 갱신은 넣지 않을 계획입니다.'],
+  ['산 편지를 나중에 다시 볼 수 있나요?','출시 때 주문번호와 본인 확인 수단으로 다시 볼 수 있게 할 예정이에요. 보관 기간과 확인 방법은 아직 정하지 않았습니다.']];
+function faqs(n){return '<div class="list">'+FAQ.slice(0,n).map(function(f,i){return det('faq'+i,f[0],'<p>'+f[1]+'</p>')}).join('')+'</div>'}
+
+var V={
+home:function(){return '<div class="mid"><p class="kicker">2027 신년운세</p><h1 tabindex="-1">당신에게 네 통의<br>편지가 도착했어요</h1><p class="lead">내 명식으로 풀어 쓴 2027년 이야기</p></div>'+
+  '<div class="env"><div class="slip"><span class="heart" aria-hidden="true">'+ic('heart')+'</span><dl><dt>보낸 사람</dt><dd>2027년의 나</dd><dt>받는 사람</dt><dd>지금의 나</dd></dl></div><div class="pocket" aria-hidden="true"><svg viewBox="0 0 320 150"><path d="M0 0 160 78 320 0V138a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12Z" fill="#CEB7D8"/><path d="M4 146 132 65M316 146 188 65" stroke="#A88BB6" stroke-width="1.500"/><circle cx="160" cy="80" r="19" fill="#A04468"/><path d="M160 90c-3-3-10-7-10-13a5.300 5.300 0 0 1 10-2.500A5.300 5.300 0 0 1 170 77c0 6-7 10-10 13Z" fill="#FFF"/></svg></div></div>'+
+  '<div class="stack"><a class="btn" href="#input">첫 편지 무료로 열기</a><a class="btn sub" href="#home/inside">무엇이 들어 있는지 보기</a></div>'+
+  '<section class="sec" id="inside"><h2>짧게 먼저, 궁금한 만큼 깊게</h2><p class="lead">요약부터 읽고 마음에 닿는 편지와 달만 펼쳐 보세요.</p><ul class="four">'+
+  [['올해 키워드','한 해를 부르는 한마디'],['네 통의 편지','봄, 여름, 가을, 겨울'],['열두 달 편지','달마다 할 일 두 가지'],['월별 운세 지수','네 가지 운세 지수']].map(function(x){return '<li><b>'+x[0]+'</b>'+x[1]+'</li>'}).join('')+'</ul></section>'+
+  '<section class="card"><h2>달마다 네 가지 운을 한눈에</h2><p class="lead">예시 인물 하루의 1월이에요.</p>'+rings(P.haru.months[0].v)+'<p class="lunar-line">운세 지수는 자체 기준으로 계산한 값이며 실제 발생 확률은 아닙니다.</p></section>'+
+  '<section class="sec"><h2>같은 1월, 다른 편지</h2><p class="lead">태어난 때와 지금의 상황에 따라 장면과 할 일이 달라져요. 두 사람은 가상 인물입니다.</p><div class="list">'+['haru','byeola'].map(function(k){var a=P[k].months[0];return '<div class="card"><p class="tag">'+P[k].name+' · '+situText(P[k])+'</p><h3 style="margin-top:4px">'+a.title+'</h3><p>'+a.todos[0][1]+'</p></div>'}).join('')+'</div></section>'+
+  '<section class="card"><h2>무료와 전체 편지</h2>'+CMP+'<p><b>전체 '+PRICE+'</b> <span class="lead">(검토 중인 가격)</span></p><p class="lead">한 번 결제로 끝나는 방식을 준비 중이에요. 광고, 코인, 구독은 넣지 않을 계획입니다.</p></section>'+
+  '<section class="sec"><h2>자주 묻는 질문</h2>'+faqs(3)+'<a class="btn sub" href="#help">도움말 모두 보기</a></section>'+
+  '<a class="btn" href="#input">첫 편지 무료로 열기</a>'},
+
+input:function(){var k=isMe(st.who)?'me':st.who,h=flow(0)+head('정보 입력','누구의 편지를 열어볼까요?','생년월일을 넣으면 명식을 계산해요. 입력한 정보는 이 화면 안에서만 씁니다.')+
+  '<fieldset><legend class="lab">누구의 편지인가요?</legend><label class="pick who tile"><input type="radio" name="who" value="me"'+(k==='me'?' checked':'')+'><span><b class="ck">직접 입력</b>내 정보로 계산해 보기</span></label><div class="duo">'+['haru','byeola'].map(function(x){return '<label class="pick who"><input type="radio" name="who" value="'+x+'"'+(x===k?' checked':'')+'><span><b class="ck">'+P[x].name+'</b>예시 인물</span></label>'}).join('')+'</div></fieldset>';
+    function fake(l,v){return '<div class="field"><span class="lab">'+l+'</span><div class="fake"><span>'+v+'</span><small>샘플</small></div></div>'}
+  function rad(n,v,t,on,dis){return '<label class="pick"><input type="radio" name="'+n+'" value="'+v+'"'+(on?' checked':'')+(dis?' disabled':'')+'><span><span class="ck">'+t+'</span></span></label>'}
+  if(k==='me'){var f=st.form,er=st.err;
+    function bad(c){return er&&c.indexOf(er.code)>=0?' aria-invalid="true" aria-describedby="ferr"':''}
+    function box(n,l,w){return '<label><input class="inp" name="'+n+'" inputmode="numeric" autocomplete="off" maxlength="'+w+'" value="'+esc(f[n])+'"'+bad(['format','date','range','future'])+'><span>'+l+'</span></label>'}
+    return h+'<div class="card"><div>'+
+    '<div class="field"><label class="lab" for="f-name">닉네임 (선택)</label><input class="inp" id="f-name" name="name" autocomplete="off" maxlength="10" value="'+esc(f.name)+'"><p class="hint">부르는 말로만 쓰고 계산에는 넣지 않아요.</p></div>'+
+    '<fieldset class="field"><legend class="lab">달력</legend><div class="duo">'+rad('fcal','solar','양력',f.cal==='solar')+rad('fcal','lunar','음력',f.cal==='lunar')+'</div></fieldset>'+
+    '<fieldset class="field"><legend class="lab">생년월일</legend><div class="ymd">'+box('y','년',4)+box('m','월',2)+box('d','일',2)+'</div>'+
+    (f.cal==='lunar'?'<label class="check"><input type="checkbox" name="fleap"'+(f.leap?' checked':'')+bad(['leap'])+'><span>윤달에 태어났어요</span></label><p class="hint" id="leaphint" style="margin-top:0">'+leapHint()+'</p>':'')+'</fieldset>'+
+    '<fieldset class="field"><legend class="lab">태어난 시간</legend><div class="duo">'+rad('ftime','known','알아요',f.known)+rad('ftime','unknown','모름',!f.known)+'</div>'+(f.known?'<label class="lab" for="f-time" style="margin-top:12px">시각</label><input class="inp" type="time" autocomplete="off" id="f-time" name="time" value="'+esc(f.time)+'"'+bad(['time','gap'])+'>':'<p class="hint">시간을 뺀 여섯 글자로 계산해요.</p>')+'</fieldset></div></div>'+
+    '<section class="card"><h2>요즘 상황 (선택)</h2><p class="lead">고르면 편지의 장면과 할 일이 상황에 맞게 바뀌어요. 명식과 운세 지수는 바뀌지 않습니다.</p><div>'+
+    [['job','직업 상황',READING.JOBS],['love','연애 상황',READING.LOVES],['topic','더 궁금한 주제',READING.TOPICS]].map(function(g){return '<fieldset class="field"><legend class="lab">'+g[1]+'</legend><div class="duo">'+g[2].map(function(x,i){return rad(g[0],x[0],x[1],f[g[0]]===x[0]).replace('class="pick"','class="pick'+(g[2].length%2&&i===g[2].length-1?' wide':'')+'"')}).join('')+'</div></fieldset>'}).join('')+'</div></section>'+
+    '<p class="memo"><b>가상 값이 먼저 채워져 있어요</b>한국에서 태어난 경우만 계산할 수 있어요. 다른 사람의 정보는 허락을 받고 넣어 주세요.</p><p class="err" id="ferr" role="alert">'+(er?er.message:'')+'</p>'+
+    '<div class="stack"><button class="btn" data-act="check" type="button">입력한 정보 확인하기</button><button class="btn sub" data-act="clear" type="button">모두 비우기</button></div>'}
+  return h+'<div class="card"><div>'+cond(k).map(function(r){return fake(r[0],r[1])}).join('')+'</div></div>'+
+  '<p class="lead">예시 인물은 정해진 값으로 계산해요. 내 생일과 상황은 ‘직접 입력’에서 넣을 수 있습니다.</p>'+
+  '<a class="btn" href="#confirm">입력한 정보 확인하기</a>'},
+
+confirm:function(){var k=st.who,r=st.res;
+  if(isMe(k)) return flow(1)+head('입력 확인','이 정보가 맞나요?','양력과 음력을 바꿔 넣지 않았는지 한 번 더 확인해 주세요.')+rows(resRows(esc(st.form.name.trim())||'나',r).concat(situRows(st.form)),'card')+noteBox(r)+
+    (r.certain?'':'<fieldset><legend class="lab">태어난 때를 골라 주세요</legend><div class="list">'+r.cases.map(function(c,i){return '<label class="pick"><input type="radio" name="case" value="'+i+'"'+(st.pick===i?' checked':'')+'><span><b class="ck">'+c.label+'</b>'+c.chart.cols.filter(Boolean).map(function(o,j){return o.name+['년','월','일','시'][j]}).join(' ')+'</span></label>'}).join('')+'</div><p class="hint">잘 모르겠다면 가족이나 출생 기록으로 확인한 뒤에 열어 보세요.</p></fieldset>')+
+    '<div class="stack">'+(st.pid?'<a class="btn" href="#free">무료 편지 열기</a>':'<button class="btn" type="button" disabled>태어난 때를 먼저 골라 주세요</button>')+'<a class="btn sub" href="#input">정보 고치기</a></div>';
+  return flow(1)+head('입력 확인','이 정보가 맞나요?','달력과 태어난 시간은 결과에 영향을 주기 때문에 한 번 더 확인해요.')+rows(cond(k),'card')+
+  det('consent','출시 때 받을 개인정보 동의 (예시)','<p>지금은 아무 정보도 수집하지 않아요. 아래 문구는 출시 전에 검토를 거쳐 확정합니다.</p>'+rows([['목적','신년운세 풀이 제공'],['필수 항목','생년월일, 달력'],['선택 항목','닉네임, 태어난 시간, 직업·연애 상황, 관심 주제'],['보유 기간','출시 전 확정'],['거부할 권리','필수 항목을 거부하면 풀이를 볼 수 없고, 선택 항목은 거부해도 됩니다']]))+
+  '<div class="stack"><a class="btn" href="#free">무료 편지 열기</a><a class="btn sub" href="#input">정보 고치기</a></div>'},
+
+free:function(){var k=st.who,p=P[k],o=order(k),other=k==='haru'?'byeola':'haru',q=P[other].months[0],l=p.letters.spring;
+  return flow(2)+head(isMe(k)?'무료 결과':'무료 결과 · 예시 인물',p.name+'의 2027년',situLead(p))+chartCard(k)+quote(k)+yearNote(k)+natalCard(k)+
+  '<section class="sec"><h2>네 분야 한 줄 요약</h2><ul class="four">'+p.themes.map(function(t){return '<li><b>'+t.name+'</b>'+t.title+'</li>'}).join('')+'</ul></section>'+
+  '<section class="sec spring"><div class="card"><div style="display:flex;gap:12px;align-items:center">'+stamp('spring')+'<div><p class="tag">봄 편지 · 무료</p><h2>'+l.title+'</h2></div></div>'+sumList(l.sum)+det('free-'+k,'<span>봄 편지 이어 읽기</span>',letterBody(l),'more')+'</div></section>'+
+  '<section class="sec"><h2>1월은 미리 볼 수 있어요</h2>'+monthCard(k,1)+'<div class="cal">'+p.months.map(function(a,i){return i?'<div class="no"><b>'+(i+1)+'월</b>'+(o?'':ic('lock')+'<span style="position:absolute;clip-path:inset(50%)">잠김</span>')+'</div>':''}).join('')+'</div></section>'+
+  '<section class="sec"><h2>아직 열지 않은 편지 세 통</h2><div class="list">'+S.slice(1).map(function(s){var x=p.letters[s];return '<div class="peek '+s+'">'+stamp(s)+'<div><p class="tag" style="margin:0">'+ic('lock')+SN[s]+' · 유료</p><h3>'+x.title+'</h3><p>'+x.sum.join('<br>')+'</p></div></div>'}).join('')+'</div></section>'+
+  '<section class="card"><h2>다른 사람의 1월은요</h2><p class="lead">예시 인물 '+P[other].name+'('+situText(P[other])+')의 1월 편지는 <b>‘'+q.title+'’</b>예요.</p><p>'+q.scene+'</p><button class="btn sub" data-act="swap" data-to="'+other+'" type="button">'+P[other].name+'의 결과로 바꿔 보기</button></section>'+
+  (o?'<a class="btn" href="#full">전체 편지 열기</a>':'<div class="stack"><a class="btn" href="#checkout">전체 편지 보기 · '+PRICE+'</a><p class="lead mid">모의 결제라 실제로 결제되지 않아요.</p></div>')},
+
+checkout:function(){var k=st.who,o=order(k);
+  if(o) return head('주문','이미 열어 둔 편지예요',P[k].name+'의 전체 편지는 '+o.code+' 주문으로 볼 수 있어요. 같은 편지를 두 번 결제하지 않도록 막아 두었습니다.')+'<div class="stack"><a class="btn" href="#full">전체 편지 열기</a><a class="btn sub" href="#inbox">내 수신함으로</a></div>';
+  return head('주문 · 모의 결제','주문 내용을 확인해 주세요')+
+  '<section class="card"><h2>2027 전체 편지</h2><p class="price">'+PRICE+'</p><p class="lead">검토 중인 가격이며 확정된 판매가가 아닙니다.</p><ul class="dots-list"><li>봄·여름·가을·겨울 편지 네 통</li><li>열두 달 편지와 달마다 할 일 두 가지</li><li>월별 연애운·금전운·직업운·건강운 지수</li><li>직업·금전·관계·건강 자세히 읽기</li><li>직업·연애 상황만 바꿔 다시 읽기</li><li>저장과 다시 보기 (출시 때 제공 예정)</li></ul></section>'+
+  '<section class="sec"><h2>받는 사람</h2>'+rows(cond(k),'card')+'<a class="btn sub" href="#input">정보 고치기</a></section>'+
+  '<fieldset><legend><h2>결제 방법</h2></legend><p class="lead" style="margin-bottom:12px">모양만 보여주는 예시예요. 결제정보는 묻지 않습니다.</p><div class="duo">'+Object.keys(METHODS).map(function(m){return '<label class="pick"><input type="radio" name="method" value="'+m+'"'+(st.method===m?' checked':'')+'><span><span class="ck">'+METHODS[m]+'</span></span></label>'}).join('')+'</div></fieldset>'+
+  '<section class="card"><h2>환불 안내 (예시)</h2><ul class="dots-list"><li>전체 편지를 열기 전에는 주문을 취소할 수 있어요.</li><li>편지를 연 뒤에는 디지털 콘텐츠 특성상 단순 변심 환불이 제한될 수 있어요.</li><li>내용이 안내와 다르거나 오류가 있으면 환불을 요청할 수 있어요.</li><li>무료 봄 편지로 먼저 확인해 보세요.</li></ul><p class="lead">출시 전에 법률 검토를 거쳐 확정합니다.</p><label class="check"><input type="checkbox" name="agree"'+(st.agree?' checked':'')+'><span>상품, 금액, 환불 안내를 확인했어요</span></label></section>'+
+  '<section class="sec">'+rows([['결제할 금액',PRICE],['실제 청구 금액','0원 (모의 결제)']],'card')+'<p class="err" id="err" role="alert"></p><button class="btn" data-act="pay" type="button">테스트 결제 성공</button><div class="duo"><a class="btn sub" href="#pay/cancel">취소해 보기</a><a class="btn sub" href="#pay/fail">실패해 보기</a></div></section>'},
+
+pay:function(sub){var k=st.who,o=order(k);
+  if(sub==='done') return '<div class="mid"><div class="mark" aria-hidden="true">'+ic('mail')+'</div>'+head('모의 결제 완료','전체 편지가 도착했어요','실제로 결제된 금액은 없습니다.')+'</div>'+rows([['주문번호','<span class="code">'+o.code+'</span>'],['상품','2027 전체 편지'],['받는 사람',P[k].name],['결제 방법',METHODS[o.method]+' (예시)'],['금액',PRICE+' (모의)']],'card')+
+    '<p class="memo">출시 후에는 이 주문번호로 편지를 다시 찾을 수 있게 할 예정이에요. 데모에서는 새로고침하면 주문이 사라집니다.</p><div class="stack"><a class="btn" href="#full">전체 편지 열기</a><a class="btn sub" href="#inbox">내 수신함으로</a></div>';
+  var c=sub==='cancel';
+  return '<div class="mid"><div class="mark" aria-hidden="true">'+ic(c?'back':'warn')+'</div>'+head(c?'모의 결제 취소':'모의 결제 실패',c?'결제를 취소했어요':'결제가 완료되지 않았어요','주문은 만들어지지 않았고, 청구된 금액도 없습니다.')+'</div>'+
+  '<div class="memo"><b>'+(c?'고른 내용은 그대로 있어요':'이렇게 해 보세요')+'</b>'+(c?'마음이 바뀌면 주문 화면으로 돌아가 이어서 진행할 수 있습니다.':'다른 결제 방법을 고르거나 잠시 뒤 다시 시도해 주세요. 다시 시도해도 두 번 결제되지 않게 만들 예정입니다.')+'</div>'+
+  '<div class="stack"><a class="btn" href="#checkout">'+(c?'주문 화면으로 돌아가기':'다시 시도하기')+'</a><a class="btn sub" href="#free">무료 편지로 돌아가기</a>'+(c?'':'<a class="btn sub" href="#help/contact">고객지원 안내</a>')+'</div>'},
+
+full:function(){var k=st.who,p=P[k];return head(isMe(k)?'전체 결과':'전체 결과 · 예시 인물',p.name+'의 2027년 편지',situLead(p))+
+  '<div class="jump" role="group" aria-label="바로 가기">'+[['s-sum','요약'],['s-theme','분야'],['s-let','편지'],['s-mon','월별']].map(function(j){return '<button type="button" data-act="jump" data-to="'+j[0]+'">'+j[1]+'</button>'}).join('')+'</div>'+
+  '<section class="sec" id="s-sum"><h2 tabindex="-1">1분 요약</h2>'+quote(k)+yearNote(k)+sumList(p.brief)+'</section>'+chartCard(k)+natalCard(k)+
+  '<section class="sec" id="s-theme"><h2 tabindex="-1">네 분야</h2><div class="list">'+p.themes.map(function(t,i){return det('th-'+k+i,'<span><span class="tag">'+t.name+'</span><br>'+t.title+'</span>',themeBody(t))}).join('')+'</div></section>'+
+  '<section class="sec" id="s-let"><h2 tabindex="-1">네 통의 편지</h2><div class="prog" id="prog">'+progress(k)+'</div><div class="list">'+S.map(function(s){var l=p.letters[s];return det('l-'+k+'-'+s,stamp(s)+'<span><span class="tag">'+SN[s]+'</span><br>'+l.title+'</span>',sumList(l.sum)+letterBody(l),s)}).join('')+'</div></section>'+
+  '<section class="sec" id="s-mon"><h2 tabindex="-1">열두 달 달력</h2><p class="lead">궁금한 달을 누르면 아래에 이야기와 운세 지수가 열려요.</p><div class="cal">'+p.months.map(function(a,i){return '<button type="button" class="'+monthSeason(i+1)+'" data-act="month" data-m="'+(i+1)+'" aria-pressed="'+(st.month[k]===i+1)+'"><b>'+(i+1)+'월</b><span>'+a.title+'</span></button>'}).join('')+'</div><div id="mon" data-top aria-live="polite">'+(st.month[k]?monthCard(k,st.month[k]):'')+'</div></section>'+
+  '<div class="stack"><a class="btn" href="#inbox">내 수신함에서 보기</a><a class="btn sub" href="#input">다른 정보로 열어보기</a></div>'},
+
+inbox:function(){var n=st.orders.length,o=st.orders[0],code=o?o.code:'DEMO-2027-001';
+  return head('내 수신함',n?'받은 편지 '+n+'건':'아직 받은 편지가 없어요',n?'':'무료 편지를 먼저 읽고, 모의 결제까지 해 보면 여기에 쌓입니다.')+
+  (n?'<div class="list">'+st.orders.map(function(x){var r=Object.keys(st.read[x.who]).length;return '<section class="card'+(st.look===x.code?' found':'')+'"><p class="tag">'+x.code+'</p><h2 style="margin-top:2px">'+P[x.who].name+'의 2027 전체 편지</h2><p class="lead">읽은 편지 '+r+'/4</p><button class="btn" data-act="openorder" data-to="'+x.who+'" type="button">'+(r?'이어서 읽기':'편지 열기')+'</button></section>'}).join('')+'</div>':'<a class="btn" href="'+(st.who?'#free':'#input')+'">첫 편지 무료로 열기</a>')+
+  '<section class="card"><h2>주문번호로 다시 찾기</h2><p class="lead">회원가입 없이 산 편지를 찾는 화면의 예시예요.</p><div class="fake"><span class="code">'+code+'</span><small>샘플</small></div><button class="btn sub" data-act="lookup" data-code="'+code+'" type="button">이 번호로 조회하기</button><p id="lookmsg" role="status">'+(st.look==='none'?'<b>이 번호의 주문이 아직 없어요.</b> 모의 결제를 마치면 찾을 수 있습니다.':st.look?'<b>찾았어요.</b> 위 목록에서 테두리로 표시한 주문입니다.':'')+'</p><p class="lead">출시 때는 주문번호와 함께 이메일이나 휴대폰 번호 등으로 본인 확인을 할 예정이에요. 방법은 아직 정하지 않았습니다.</p></section>'+
+  (n?'<section class="sec"><h2>저장·공유 카드 미리보기</h2><div class="share"><p>'+P[o.who].name+'의 2027년</p><p class="kw">'+P[o.who].keyword+'</p><p>'+P[o.who].sentence+'</p><p class="tag" style="margin-top:14px">운명수신함 · '+(isMe(o.who)?'2027 신년운세':'예시 인물')+'</p></div><p class="lead">생년월일, 태어난 시간, 고른 상황은 카드에 넣지 않아요.</p><button class="btn" type="button" disabled>저장·공유는 출시 때 제공할 예정이에요</button></section>':'')+
+  '<div class="stack">'+(n===1?'<a class="btn sub" href="#input">다른 정보로 열어보기</a>':'')+restart()+'</div>'},
+
+help:function(){function L(a){return '<dl class="rows card">'+a.map(function(x){return '<div><dt style="flex:1;color:inherit">'+x[0]+'</dt><dd class="todo-tag">'+x[1]+'</dd></div>'}).join('')+'</dl>'}
+  return head('도움말','무엇이 궁금하세요?')+'<section class="sec"><h2>자주 묻는 질문</h2>'+faqs(9)+'</section>'+
+  '<section class="sec" id="contact"><h2 tabindex="-1">고객지원</h2><p class="lead">문의 창구는 출시 전에 열 예정이라 지금은 접수되지 않아요. 아래 상황별로 안내를 준비합니다.</p>'+L([['결제했는데 편지가 보이지 않을 때','준비 중'],['주문번호를 잊었을 때','준비 중'],['환불을 요청할 때','준비 중'],['이메일·전화 문의처','미정']])+'</section>'+
+  '<section class="sec" id="legal"><h2 tabindex="-1">이용 안내·사업자 정보</h2><p class="lead">아래는 출시 전에 확정해야 하는 항목입니다. 지금은 판매하지 않아 실제 정보가 없어요.</p>'+L([['상호·대표자·주소·연락처','등록 전'],['사업자등록번호','등록 전'],['통신판매업 신고 여부','확인 전'],['이용약관','검토 전'],['개인정보 처리방침','검토 전'],['환불 기준','검토 전'],['만 14세 미만 이용 기준','검토 전'],['호스팅 제공자','미정']])+'</section>'+
+  '<section class="sec"><h2>오픈소스 고지</h2>'+det('notice','달력 계산에 쓴 오픈소스','<div class="notice">'+NOTICE+'</div>')+'</section>'+
+  '<section class="card"><h2>이 테스트판에 대해</h2><ul class="dots-list"><li>직접 입력하면 명식과 월운을 계산하고, 운명수신함의 해석 기준으로 지수와 글을 정합니다.</li><li>직업·연애 상황과 관심 주제는 글을 고르는 데만 씁니다. ‘상황 맞춤’은 고른 상황에 맞춘 제안이고, ‘명식 근거’는 태어난 때로 계산한 내용이에요.</li><li>하루와 별아는 지어낸 인물이고, 생일을 넣어 같은 방법으로 계산했습니다.</li><li>1920년 이후 한국 출생만 계산합니다. 절기 자료는 천문 계산 값이라 공식 발표와 1분까지 다를 수 있어, 그 안쪽에서 태어났다면 가능한 경우를 모두 보여드려요.</li><li>입력하고 고른 내용은 화면이 열려 있는 동안만 유지되고, 새로고침하면 사라집니다.</li><li>잠금 표시는 화면 예시이며 실제 보안 기능이 아닙니다.</li></ul></section>'+restart()}
+};
+
+function parse(){
+  var key=location.hash.slice(1)||'home',a=key.split('/'),n=V.hasOwnProperty(a[0])?a[0]:'home',sub=a[1]||'';
+  // 순서를 건너뛴 접근은 필요한 화면으로 보냄
+  if(isMe(st.who)&&(n==='confirm'&&!st.res||!P[st.who]&&/^(free|checkout|pay|full)$/.test(n))) return {go:'input'};
+  if(n==='full'&&!order(st.who)) return {go:'checkout'};
+  if(n==='pay'&&(['done','cancel','fail'].indexOf(sub)<0||(sub==='done')!==!!order(st.who))) return {go:'checkout'};
+  return {key:key,n:n,sub:sub};
+}
+function draw(r){app.innerHTML=V[r.n](r.sub);
+  document.querySelectorAll('nav a').forEach(function(a){if(a.getAttribute('href')==='#'+r.n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.body.setAttribute('data-screen',r.n)}
+function redraw(focus){var y=scrollY;draw(parse());scrollTo(0,y);if(focus){var e=$(focus);if(e)e.focus({preventScroll:true})}}
+function route(){
+  var r=parse();
+  if(r.go){location.replace('#'+r.go);return}
+  var back=current!==null&&!viaClick,first=current===null;
+  st.look=r.n==='inbox'&&back?st.look:null;
+  draw(r);
+  var part=r.sub&&document.getElementById(r.n==='home'?'inside':r.sub);
+  if(back&&scrolls[r.key]!=null) scrollTo(0,scrolls[r.key]);
+  else if(part) part.scrollIntoView();
+  else scrollTo(0,0);
+  if(!first) (part&&!back&&part.querySelector('h2[tabindex]')||$('h1')).focus({preventScroll:true});
+  current=r.key; viaClick=false;
+}
+function go(h){viaClick=true;if(location.hash==='#'+h)route();else location.hash=h}
+addEventListener('scroll',function(){if(current!==null&&(location.hash.slice(1)||'home')===current)scrolls[current]=scrollY},{passive:true});
+addEventListener('hashchange',route);
+
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]');
+  if(a){e.preventDefault();go(a.getAttribute('href').slice(1));return}
+  var b=e.target.closest('[data-act]'); if(!b) return;
+  var to=b.getAttribute('data-to');
+  switch(b.getAttribute('data-act')){
+    case 'restart': fresh();scrolls={};go('home');break;
+    case 'check': if(check())go('confirm');else{redraw();var bad=$('[aria-invalid=true]')||$('#ferr');bad.focus();bad.scrollIntoView({block:'center'})}break;
+    case 'clear': st.form={name:'',y:'',m:'',d:'',cal:'solar',leap:false,known:true,time:'',job:'skip',love:'skip',topic:'all'};st.err=null;st.res=st.pid=st.pick=null;st.who='me';redraw('[name=name]');break;
+    case 'swap': st.who=to;st.agree=false;viaClick=true;route();break;
+    case 'openorder': st.who=to;go('full');break;
+    case 'jump': var s=document.getElementById(to);s.scrollIntoView();s.querySelector('h2').focus({preventScroll:true});break;
+    case 'month': var m=+b.getAttribute('data-m'),k=st.who;st.month[k]=st.month[k]===m?0:m;
+      app.querySelectorAll('.cal button').forEach(function(x){x.setAttribute('aria-pressed',String(+x.getAttribute('data-m')===st.month[k]))});
+      $('#mon').innerHTML=st.month[k]?monthCard(k,st.month[k]):'';
+      if(st.month[k]) $('#mon').scrollIntoView({block:'nearest'});break;
+    case 'pay':
+      if(!st.agree){$('#err').textContent='환불 안내를 읽고 확인란에 표시해 주세요.';$('[name=agree]').focus();break}
+      if(!order(st.who)){st.orders.push({code:'DEMO-2027-00'+(st.orders.length+1),who:st.who,owner:P[st.who].owner,method:st.method});st.agree=false}
+      go('pay/done');break;
+    case 'lookup': var c=b.getAttribute('data-code');st.look=st.orders.some(function(o){return o.code===c})?c:'none';redraw('[data-act=lookup]');break;
+  }
+});
+document.addEventListener('change',function(e){
+  var t=e.target;
+  if(/^(job|love|topic)$/.test(t.name)){st.form[t.name]=t.value;touched();return}
+  if(t.name==='case'){st.pick=+t.value;settle();redraw('[name=case]:checked');return}
+  if(t.name==='fcal'){st.form.cal=t.value;touched();redraw('[name=fcal]:checked');return}
+  if(t.name==='fleap'){st.form.leap=t.checked;touched();return}
+  if(t.name==='ftime'){st.form.known=t.value==='known';touched();redraw('[name=ftime]:checked');return}
+  if(t.name==='who'){st.who=t.value==='me'?(st.pid||'me'):t.value;st.agree=false;redraw('[name=who]:checked')}
+  else if(t.name==='method') st.method=t.value;
+  else if(t.name==='agree'){st.agree=t.checked;if(t.checked)$('#err').textContent=''}
+});
+function touched(){st.err=null;var e=$('#ferr');if(e)e.textContent='';app.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid')});
+  if(st.res){st.res=st.pid=st.pick=null;st.who='me'}}
+function leapHint(){var y=num(st.form.y),l=y>=1919&&y<=2027?MANSE.leapMonth(y):-1;return l<0?'태어난 해를 넣으면 윤달이 있는지 알려드려요.':l?y+'년에는 윤'+l+'월이 있어요.':y+'년에는 윤달이 없어요.'}
+document.addEventListener('input',function(e){var n=e.target.name;if(!/^(name|y|m|d|time)$/.test(n)||e.target.type==='radio')return;
+  st.form[n]=e.target.value;if(n!=='name')touched();if(n==='y'&&$('#leaphint'))$('#leaphint').textContent=leapHint()});
+app.addEventListener('toggle',function(e){
+  var id=e.target.getAttribute('data-id'); if(!id) return;
+  st.open[id]=e.target.open;
+  var span=/^free-/.test(id)&&e.target.querySelector('summary span'); if(span) span.textContent=e.target.open?'편지 접기':'봄 편지 이어 읽기';
+  var m=id.match(/^l-(\w+)-(\w+)$/)||id.match(/^free-(\w+)$/);
+  if(m&&e.target.open){st.read[m[1]][m[2]||'spring']=1;var p=$('#prog');if(p)p.innerHTML=progress(m[1])}
+},true);
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+route();
+})();
+</script>
+</body>
+</html>
