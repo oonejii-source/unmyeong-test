@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:,">
-<title>운명수신함 · 2027 신년운세 (로컬 테스트 v0.7.5)</title>
+<title>운명수신함 · 2027 신년운세 (로컬 테스트 v0.7.6)</title>
 <style>
 :root{
   --bg:#FCF6F8; --paper:#FFF; --ink:#302637; --soft:#67586A; --plum:#40334F; --rose:#A04468; --rose2:#914263;
@@ -202,15 +202,18 @@ details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
 .luckbox .tiny{font-size:.875rem;color:var(--soft);margin-top:2px}
 .points>div{padding:10px 0}.points>div+div{border-top:1px solid #F0E7ED}
 .points dt{font-weight:750}
-.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.jump{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .jump button{min-height:44px;border:1px solid #D9AFC2;border-radius:999px;background:#FFF;color:var(--rose2);font-weight:700;padding:0 4px;cursor:pointer;letter-spacing:-.03em}
 .sec,.card,[data-top]{scroll-margin-top:98px}
 .price{font-size:2rem;font-weight:800;letter-spacing:-.04em;line-height:1.3;color:var(--rose)}
 .code{font-weight:800;font-size:1.2rem;letter-spacing:.01em;white-space:nowrap}
 .mark{width:64px;height:64px;margin:0 auto 14px;border-radius:24px;background:var(--tint);color:var(--rose);display:grid;place-items:center}
 .mark svg{width:32px;height:32px}
-.share{background:linear-gradient(150deg,#F6E1EB,#E6DEF5);border-radius:24px;padding:28px 20px;text-align:center;color:var(--plum)}
-.share .kw{font-size:1.6rem;font-weight:800;letter-spacing:-.045em;color:var(--rose2);line-height:1.4;margin:8px 0}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.months button{min-height:44px;border:1.5px solid var(--line);border-radius:13px;background:#FFF;font-weight:650;padding:0;cursor:pointer}
+.months button[aria-pressed=true]{border-color:var(--rose);background:#FBEFF4;color:var(--rose2);box-shadow:inset 0 0 0 1px var(--rose)}
+.months button:disabled{background:#F4EEF3;border-style:dashed;color:#6A5C6B;cursor:not-allowed;font-weight:400}
+.shot{display:block;width:100%;max-width:250px;height:auto;aspect-ratio:9/16;margin:16px auto 0;border:1px solid var(--line);border-radius:18px}
 .found{box-shadow:0 0 0 2px var(--rose)}
 .todo-tag{flex:none;font-size:.875rem;font-weight:700;color:#7A4B12;background:#FBF0DC;border-radius:999px;padding:2px 10px;align-self:flex-start}
 footer{max-width:580px;margin:auto;padding:0 20px calc(28px + env(safe-area-inset-bottom));color:var(--soft)}
@@ -446,18 +449,15 @@ function build(chart,name,s){s=situation(s);
 return{VERSION:VERSION,NAMES:NAMES,JOBS:JOBS,LOVES:LOVES,TOPICS:TOPICS,score:score,band:band,build:build,_:{W:W,round:round,KEY:KEY}}
 })(MANSE);
 var NOTICE="이 파일의 달력 자료는 아래 두 오픈소스로 만들었습니다.\n\nkorean-lunar-calendar 0.4.0: 1919~2027년 음력 달의 길이와 윤달\nhttps://github.com/usingsky/korean_lunar_calendar_js\n\nMIT License\n\nCopyright (c) 2022 Jinil Lee\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nastronomy-engine 2.1.19: 1919~2028년 절기가 드는 시각 계산\nhttps://github.com/cosinekitty/astronomy\n\nMIT License\n\nCopyright (c) 2019-2023 Don Cross &#60;cosinekitty@gmail.com&#62;\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.";
-// 예시 인물 두 사람: 이름과 생일은 지어낸 값이고, 명식·지수·글은 직접 입력과 같은 방법으로 만듭니다
-var P={},SAMPLES={
-haru:{name:'하루',q:{y:1994,m:10,d:3,cal:'solar',leap:false,time:{h:14,mi:20}},job:'work',love:'pair',topic:'all'},
-byeola:{name:'별아',q:{y:1990,m:5,d:10,cal:'lunar',leap:true,time:null},job:'free',love:'single',topic:'money'}};
+var P={};
+// 공유 이미지 아래에 넣을 공식 홈 주소(https://도메인 만). 정해지기 전에는 비워 둡니다. 개인 결과 주소는 넣을 수 없습니다
+var SHARE_HOME='';
 var S=['spring','summer','autumn','winter'], SN={spring:'봄',summer:'여름',autumn:'가을',winter:'겨울'};
 var METHODS={card:'신용·체크카드',easy:'간편결제',phone:'휴대폰 결제',bank:'계좌이체'};
 var PRICE='9,900원';
 // 모든 상태는 이 화면이 열려 있는 동안 메모리에만 있습니다(저장·전송 없음)
 var st;
-// 처음에는 가상 값이 채워져 있습니다(실제 인물 아님)
-function sample(){return{name:'보리',y:'1996',m:'4',d:'12',cal:'solar',leap:false,known:true,time:'08:30',job:'skip',love:'skip',topic:'all'}}
-function isMe(k){return /^m/.test(k)}
+function blank(){return{name:'',y:'',m:'',d:'',cal:'solar',leap:false,known:true,time:'',job:'skip',love:'skip',topic:'all'}}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
 function today(){var t=new Date(Date.now()+9*36e5);return[t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()]} // 한국시간
 function num(s){return /^\d{1,4}$/.test(String(s).trim())?+s:NaN}
@@ -478,8 +478,7 @@ function settle(){if(st.pick===null){st.pid=null;st.who='me';return}
   st.pid=st.who=id}
 function make(res,pick,name,s,owner){var p=READING.build(res.cases[pick].chart,name,s);p.res=res;p.picked=res.certain?'':res.cases[pick].label;p.owner=owner;return p}
 function fresh(){P={};
-  st={who:'me',orders:[],open:{},read:{haru:{},byeola:{}},month:{haru:1,byeola:1},method:'card',agree:false,look:null,form:sample(),ids:{},res:null,pid:null,pick:null,err:null};
-  Object.keys(SAMPLES).forEach(function(k){var s=SAMPLES[k],r=MANSE.compute(s.q,today());r.q=s.q;P[k]=make(r,0,s.name,s,k)});
+  st={who:'me',orders:[],open:{},read:{},month:{},share:{},method:'card',agree:false,look:null,form:blank(),ids:{},res:null,pid:null,pick:null,err:null};
 }
 fresh();
 var app=document.getElementById('app'), current=null, scrolls={}, viaClick=false;
@@ -519,6 +518,48 @@ function chartCard(k){var p=P[k],c=p.calc,L=['태어난 해','달','날','시간
   return noteBox(p.res)+(p.picked?'<p class="memo"><b>고른 조건으로 본 결과예요</b>'+p.picked+'으로 계산했어요.</p>':'')+'<div id="mychart">'+why('chart-'+k,'<h3>'+p.name+'의 명식</h3><p>명식은 태어난 해, 달, 날, 시간을 옛 달력의 글자로 적은 표예요. 나를 뜻하는 글자(일간)는 <b>'+c.dayName+'</b>, 전통적으로 '+c.image+'에 비유해요.</p><table class="chart"><tr>'+L.map(function(x){return '<th scope="col">'+x+'</th>'}).join('')+'</tr><tr>'+c.chart.cols.map(function(o){return cell(o,0)}).join('')+'</tr><tr>'+c.chart.cols.map(function(o){return cell(o,1)}).join('')+'</tr></table>'+
   '<div><h3>오행 개수</h3><ul class="els" style="margin-top:8px">'+MANSE.EL.map(function(n,i){return '<li><b>'+c.chart.elements[i]+'</b>'+n+'</li>'}).join('')+'</ul></div><div><h3>십성 개수</h3><p>'+c.tens.map(function(t){return t[0]+' '+t[1]}).join(', ')+'</p></div>'+p.natal.map(function(x){return '<p>'+x+'</p>'}).join('')+yearNote(k)+
   '<h3>계산 기준</h3><ul class="dots-list"><li>해는 입춘, 달은 절기가 드는 때에 바뀝니다. 날은 밤 12시에 바뀝니다.</li><li>한국에서 태어난 경우만 계산해요. 태어난 지역에 따른 시각 차이는 반영하지 않습니다.</li><li>오행은 보이는 글자만 세고, 땅의 글자(지지)의 십성은 대표 기운으로 정합니다.</li><li>운세 지수는 일간과 그달의 간지로 계산해요. 일간이 같은 사람은 지수도 같을 수 있습니다.</li><li>직업·연애 상황과 관심 주제는 설명과 할 일을 고르는 데만 써요. 명식과 운세 지수는 바뀌지 않습니다.</li><li>지수에는 일간과 그달·그해의 글자만 씁니다. 태어난 때의 나머지 글자, 신강약, 격국·용신, 대운은 반영하지 않아요.</li><li>지수의 가중치와 풀이는 운명수신함의 자체 기준이에요.</li></ul><p class="lead">계산 버전 '+c.versions+'</p>','내 사주 표와 계산 기준 보기')+'</div>'}
+// 공유 이미지(1080×1920 PNG). 결과 화면에서 이 화면 안의 그림판으로 그리고, 파일은 단추를 누를 때만 내보냅니다.
+// 넣는 것: 올해 키워드, 고른 달, 네 지수, 좋은 점 한 문장, 고지, 서비스 이름. 이름·태어난 때·상황·주문은 이 함수에 넘기지 않습니다
+var NOTE='운세 지수는 자체 기준으로 계산한 값이며 실제 발생 확률은 아닙니다.',shot=null;
+function shareMonth(k){var m=st.share[k]||(order(k)&&st.month[k])||1;return order(k)?m:1}
+function shareBox(k){var o=order(k),m=shareMonth(k),b='';for(var i=1;i<=12;i++)b+='<button type="button" data-act="smonth" data-m="'+i+'" aria-pressed="'+(i===m)+'"'+(o||i===1?'':' disabled')+'>'+i+'월</button>';
+  return '<section class="card" id="s-share"><h2 tabindex="-1">내 운세 공유하기</h2><p class="lead">'+(o?'공유할 달을 골라 주세요.':'지금은 1월을 공유할 수 있어요. 전체 편지를 열면 열두 달 가운데 고를 수 있습니다.')+'</p><div class="months" role="group" aria-label="공유할 달">'+b+'</div><img class="shot" id="shot" alt=""><p class="hint mid">이름, 태어난 때, 고른 상황은 이미지에 들어가지 않아요.</p><div class="stack"><button class="btn" data-act="share" type="button">내 운세 공유하기</button><button class="btn sub" data-act="save" type="button">이미지 저장</button></div><p id="smsg" role="status"></p></section>'}
+function wrap(c,t,w){var a=[],l='';t.split(' ').forEach(function(x){var n=l?l+' '+x:x;if(l&&c.measureText(n).width>w){a.push(l);l=x}else l=n});a.push(l);return a}
+function paint(d){var e=document.createElement('canvas'),c=e.getContext('2d'),F=getComputedStyle(document.body).fontFamily,g;e.width=1080;e.height=1920;
+  function font(w,z){c.font=w+' '+z+'px '+F}
+  function text(t,y,w,z,col,x){font(w,z);c.fillStyle=col;c.fillText(t,x||540,y)}
+  function box(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+  g=c.createLinearGradient(0,0,1080,1920);g.addColorStop(0,'#F4E4EC');g.addColorStop(1,'#E6DEF5');c.fillStyle=g;c.fillRect(0,0,1080,1920);
+  c.textAlign='center';c.textBaseline='alphabetic';
+  // 로고: 봉투 표시와 이름
+  font(800,50);var lw=c.measureText('운명수신함').width,lx=540-(lw+92)/2;c.fillStyle='#FFF';box(lx,168,72,72,24);c.fill();
+  c.save();c.translate(lx+12,180);c.scale(2,2);c.strokeStyle='#A04468';c.lineWidth=1.8;c.lineJoin='round';c.stroke(new Path2D('M5.7 5h12.600a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5.700a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z'));c.stroke(new Path2D('m3.5 6.200 8.500 6.400 8.500-6.400'));c.restore();
+  c.textAlign='left';text('운명수신함',222,800,50,'#40334F',lx+92);c.textAlign='center';
+  // 편지지
+  c.save();c.shadowColor='rgba(64,51,79,.14)';c.shadowBlur=40;c.shadowOffsetY=10;c.fillStyle='#FFF';box(80,290,920,1500,56);c.fill();c.restore();
+  text('나의 2027년 키워드',392,650,38,'#67586A');
+  var z=92;font(800,z);while(c.measureText(d.keyword).width>800)font(800,z-=4);text(d.keyword,506,800,z,'#914263');
+  c.strokeStyle='#D9AFC2';c.lineWidth=3;c.setLineDash([10,12]);c.beginPath();c.moveTo(150,566);c.lineTo(930,566);c.stroke();c.setLineDash([]);
+  text('2027년 '+d.m+'월',652,800,52,'#302637');
+  [['#B8336A','#F5DEE8'],['#C99200','#F7EBCB'],['#7C6BE0','#E6E2FA'],['#25A57F','#D5F0E7']].forEach(function(k,i){var x=i%2?735:345,y=i<2?806:1086,r=92;
+    c.lineWidth=25;c.strokeStyle=k[1];c.beginPath();c.arc(x,y,r,0,7);c.stroke();c.strokeStyle=k[0];c.beginPath();c.arc(x,y,r,-Math.PI/2,-Math.PI/2+Math.PI*2*d.v[i]/100);c.stroke();
+    text(d.v[i]+'%',y+18,800,50,'#302637',x);text(LUCK[i],y+152,650,36,'#302637',x)});
+  font(700,46);var L=wrap(c,d.line,780),y0=1398-(L.length-1)*31;c.fillStyle='#F8F2F7';box(120,1276,840,210,36);c.fill();L.forEach(function(l,i){text(l,y0+i*62,700,46,'#40334F')});
+  font(400,30);wrap(c,NOTE,520).forEach(function(l,i){text(l,1542+i*42,400,30,'#67586A')});
+  // 봉투 앞면: 편지지 아래를 덮는 장식
+  c.save();c.translate(0,1640);c.scale(3.375,3.375);c.fillStyle='#CEB7D8';c.fill(new Path2D('M0 0 160 26 320 0V90H0Z'));c.strokeStyle='#A88BB6';c.lineWidth=1.2;c.stroke(new Path2D('M0 0 160 26 320 0'));
+  c.fillStyle='#A04468';c.beginPath();c.arc(160,26,15,0,7);c.fill();c.fillStyle='#FFF';c.translate(152,18);c.fill(new Path2D('M8 14C6 12 1 9 1 5a3.700 3.700 0 0 1 7-1.700A3.700 3.700 0 0 1 15 5c0 4-5 7-7 9Z'));c.restore();
+  text(/^https:\/\/[a-z0-9.-]+$/.test(d.home)?d.home.slice(8):'2027 신년운세',1868,700,36,'#40334F');
+  return e}
+function drawShare(){var k=st.who,i=$('#shot');shot=null;if(!i||!P[k])return;var m=shareMonth(k),p=P[k],a=p.months[m-1];
+  var url=paint({keyword:p.keyword,m:m,v:a.v,line:a.good,home:SHARE_HOME}).toDataURL('image/png'),b=atob(url.slice(22)),u=new Uint8Array(b.length);for(var j=0;j<b.length;j++)u[j]=b.charCodeAt(j);
+  shot=new File([u],'unmyeong-2027-'+(m<10?'0':'')+m+'.png',{type:'image/png'});i.src=url;i.alt='공유 이미지 미리보기. 2027년 '+m+'월, '+LUCK.map(function(n,x){return n+' '+a.v[x]+'%'}).join(', ')+'. '+a.good}
+function say(t){var e=$('#smsg');if(e)e.textContent=t}
+var SAVEHINT='‘이미지 저장’을 누르거나, 미리보기 이미지를 길게 눌러 저장한 뒤 보내 주세요.';
+function share(){if(!shot)return;var ok=false;try{ok=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[shot]}))}catch(e){}
+  if(!ok){say('이 브라우저에서는 이미지를 바로 공유할 수 없어요. '+SAVEHINT);return}
+  say('공유할 앱을 골라 주세요.');navigator.share({files:[shot]}).then(function(){say('이미지를 공유 창으로 넘겼어요.')},function(e){say(e&&e.name==='AbortError'?'공유를 취소했어요. 이미지는 보내지 않았습니다.':'공유하지 못했어요. '+SAVEHINT)})}
+function save(){if(!shot)return;var a=document.createElement('a'),u=URL.createObjectURL(shot);a.href=u;a.download=shot.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);say('이미지 저장을 시작했어요. 저장되지 않으면 미리보기 이미지를 길게 눌러 저장해 주세요.')}
 function noteBox(r){return r&&r.notes.length?'<div class="memo"><b>확인해 주세요</b><ul class="dots-list" style="margin-top:6px">'+r.notes.map(function(n){return '<li>'+n.text+'</li>'}).join('')+'</ul></div>':''}
 function lunarText(l){return '음력 '+l.y+'년 '+(l.leap?'윤':'')+l.m+'월 '+l.d+'일'}
 function resRows(name,r){var q=r.q;return [['닉네임',name],['입력한 생일',(q.cal==='solar'?'양력 ':q.leap?'음력 윤달 ':'음력 평달 ')+kdate(q)],[q.cal==='solar'?'음력으로':'양력으로',q.cal==='solar'?lunarText(r.lunar).slice(3):kdate(r.solar)],['태어난 시간',q.time?ktime(q.time):'모름']]}
@@ -546,17 +587,13 @@ home:function(){return '<div class="mid"><p class="kicker">2027 신년운세</p>
   '<div class="stack"><a class="btn" href="#input">첫 편지 무료로 열기</a><a class="btn sub" href="#home/inside">무엇이 들어 있는지 보기</a></div>'+
   '<section class="sec" id="inside"><h2>짧게 먼저, 궁금한 만큼 깊게</h2><p class="lead">요약부터 읽고 마음에 닿는 편지와 달만 펼쳐 보세요.</p><ul class="four">'+
   [['올해 키워드','한 해를 부르는 한마디'],['네 통의 편지','봄, 여름, 가을, 겨울'],['열두 달 편지','좋은 점, 조심할 점, 할 일'],['월별 운세 지수','네 가지 운세 지수']].map(function(x){return '<li><b>'+x[0]+'</b>'+x[1]+'</li>'}).join('')+'</ul></section>'+
-  '<section class="card"><h2>달마다 네 가지 운을 한눈에</h2><p class="lead">예시 인물 하루의 1월이에요.</p>'+rings(P.haru.months[0].v)+'<p class="lunar-line">운세 지수는 자체 기준으로 계산한 값이며 실제 발생 확률은 아닙니다.</p></section>'+
-  '<section class="sec"><h2>같은 1월, 다른 편지</h2><p class="lead">태어난 때와 지금의 상황에 따라 편지가 달라져요. 두 사람은 가상 인물입니다.</p><div class="list">'+['haru','byeola'].map(function(k){var a=P[k].months[0];return '<div class="card"><p class="tag">'+P[k].name+' · '+situText(P[k])+'</p><h3 style="margin-top:4px">'+a.title+'</h3>'+tri(a)+'</div>'}).join('')+'</div></section>'+
+  '<section class="card"><h2>달마다 네 가지 운을 한눈에</h2><p class="lead">화면 예시예요. 내 지수는 태어난 때를 넣으면 나와요.</p>'+rings([72,64,80,70])+'<p class="lunar-line">운세 지수는 자체 기준으로 계산한 값이며 실제 발생 확률은 아닙니다.</p></section>'+
   '<section class="card"><h2>무료와 전체 편지</h2>'+CMP+'<p><b>전체 '+PRICE+'</b> <span class="lead">(검토 중인 가격)</span></p><p class="lead">한 번 결제로 끝나는 방식을 준비 중이에요. 광고, 코인, 구독은 넣지 않을 계획입니다.</p></section>'+
   '<section class="sec"><h2>자주 묻는 질문</h2>'+faqs(3)+'<a class="btn sub" href="#help">도움말 모두 보기</a></section>'+
   '<a class="btn" href="#input">첫 편지 무료로 열기</a>'},
 
-input:function(){var k=isMe(st.who)?'me':st.who,h=flow(0)+head('정보 입력','누구의 편지를 열어볼까요?','생년월일을 넣으면 내 운세를 볼 수 있어요. 입력한 정보는 이 화면 안에서만 씁니다.')+
-  '<fieldset><legend class="lab">누구의 편지인가요?</legend><label class="pick who tile"><input type="radio" name="who" value="me"'+(k==='me'?' checked':'')+'><span><b class="ck">직접 입력</b>내 정보로 계산해 보기</span></label><div class="duo">'+['haru','byeola'].map(function(x){return '<label class="pick who"><input type="radio" name="who" value="'+x+'"'+(x===k?' checked':'')+'><span><b class="ck">'+P[x].name+'</b>예시 인물</span></label>'}).join('')+'</div></fieldset>';
-    function fake(l,v){return '<div class="field"><span class="lab">'+l+'</span><div class="fake"><span>'+v+'</span><small>샘플</small></div></div>'}
+input:function(){var h=flow(0)+head('정보 입력','내 편지를 열어볼까요?','생년월일을 넣으면 내 운세를 볼 수 있어요. 입력한 정보는 이 화면 안에서만 씁니다.'),f=st.form,er=st.err;
   function rad(n,v,t,on,dis){return '<label class="pick"><input type="radio" name="'+n+'" value="'+v+'"'+(on?' checked':'')+(dis?' disabled':'')+'><span><span class="ck">'+t+'</span></span></label>'}
-  if(k==='me'){var f=st.form,er=st.err;
     function bad(c){return er&&c.indexOf(er.code)>=0?' aria-invalid="true" aria-describedby="ferr"':''}
     function box(n,l,w){return '<label><input class="inp" name="'+n+'" inputmode="numeric" autocomplete="off" maxlength="'+w+'" value="'+esc(f[n])+'"'+bad(['format','date','range','future'])+'><span>'+l+'</span></label>'}
     return h+'<div class="card"><div>'+
@@ -567,28 +604,22 @@ input:function(){var k=isMe(st.who)?'me':st.who,h=flow(0)+head('정보 입력','
     '<fieldset class="field"><legend class="lab">태어난 시간</legend><div class="duo">'+rad('ftime','known','알아요',f.known)+rad('ftime','unknown','모름',!f.known)+'</div>'+(f.known?'<label class="lab" for="f-time" style="margin-top:12px">시각</label><input class="inp" type="time" autocomplete="off" id="f-time" name="time" value="'+esc(f.time)+'"'+bad(['time','gap'])+'>':'<p class="hint">시간을 뺀 여섯 글자로 계산해요.</p>')+'</fieldset></div></div>'+
     '<section class="card"><h2>요즘 상황 (선택)</h2><p class="lead">고르면 설명과 할 일을 요즘 고민에 맞춰 드려요. 운세 지수는 바뀌지 않습니다.</p><div>'+
     [['job','직업 상황',READING.JOBS],['love','연애 상황',READING.LOVES],['topic','더 궁금한 주제',READING.TOPICS]].map(function(g){return '<fieldset class="field"><legend class="lab">'+g[1]+'</legend><div class="duo">'+g[2].map(function(x,i){return rad(g[0],x[0],x[1],f[g[0]]===x[0]).replace('class="pick"','class="pick'+(g[2].length%2&&i===g[2].length-1?' wide':'')+'"')}).join('')+'</div></fieldset>'}).join('')+'</div></section>'+
-    '<p class="memo"><b>가상 값이 먼저 채워져 있어요</b>한국에서 태어난 경우만 계산할 수 있어요. 다른 사람의 정보는 허락을 받고 넣어 주세요.</p><p class="err" id="ferr" role="alert">'+(er?er.message:'')+'</p>'+
-    '<div class="stack"><button class="btn" data-act="check" type="button">입력한 정보 확인하기</button><button class="btn sub" data-act="clear" type="button">모두 비우기</button></div>'}
-  return h+'<div class="card"><div>'+cond(k).map(function(r){return fake(r[0],r[1])}).join('')+'</div></div>'+
-  '<p class="lead">예시 인물은 정해진 값으로 계산해요. 내 생일과 상황은 ‘직접 입력’에서 넣을 수 있습니다.</p>'+
-  '<a class="btn" href="#confirm">입력한 정보 확인하기</a>'},
+    '<p class="memo"><b>입력하기 전에</b>한국에서 태어난 경우만 계산할 수 있어요. 다른 사람의 정보는 허락을 받고 넣어 주세요.</p><p class="err" id="ferr" role="alert">'+(er?er.message:'')+'</p>'+
+    '<div class="stack"><button class="btn" data-act="check" type="button">입력한 정보 확인하기</button><button class="btn sub" data-act="clear" type="button">모두 비우기</button></div>'},
 
 confirm:function(){var k=st.who,r=st.res;
-  if(isMe(k)) return flow(1)+head('입력 확인','이 정보가 맞나요?','양력과 음력을 바꿔 넣지 않았는지 한 번 더 확인해 주세요.')+rows(resRows(esc(st.form.name.trim())||'나',r).concat(situRows(st.form)),'card')+noteBox(r)+
+  return flow(1)+head('입력 확인','이 정보가 맞나요?','양력과 음력을 바꿔 넣지 않았는지 한 번 더 확인해 주세요.')+rows(resRows(esc(st.form.name.trim())||'나',r).concat(situRows(st.form)),'card')+noteBox(r)+
     (r.certain?'':'<fieldset><legend class="lab">태어난 때를 골라 주세요</legend><div class="list">'+r.cases.map(function(c,i){return '<label class="pick"><input type="radio" name="case" value="'+i+'"'+(st.pick===i?' checked':'')+'><span><b class="ck">'+c.label+'</b>'+c.chart.cols.filter(Boolean).map(function(o,j){return o.name+['년','월','일','시'][j]}).join(' ')+'</span></label>'}).join('')+'</div><p class="hint">잘 모르겠다면 가족이나 출생 기록으로 확인한 뒤에 열어 보세요.</p></fieldset>')+
-    '<div class="stack">'+(st.pid?'<a class="btn" href="#free">무료 편지 열기</a>':'<button class="btn" type="button" disabled>태어난 때를 먼저 골라 주세요</button>')+'<a class="btn sub" href="#input">정보 고치기</a></div>';
-  return flow(1)+head('입력 확인','이 정보가 맞나요?','달력과 태어난 시간은 결과에 영향을 주기 때문에 한 번 더 확인해요.')+rows(cond(k),'card')+
-  det('consent','출시 때 받을 개인정보 동의 (예시)','<p>지금은 아무 정보도 수집하지 않아요. 아래 문구는 출시 전에 검토를 거쳐 확정합니다.</p>'+rows([['목적','신년운세 풀이 제공'],['필수 항목','생년월일, 달력'],['선택 항목','닉네임, 태어난 시간, 직업·연애 상황, 관심 주제'],['보유 기간','출시 전 확정'],['거부할 권리','필수 항목을 거부하면 풀이를 볼 수 없고, 선택 항목은 거부해도 됩니다']]))+
-  '<div class="stack"><a class="btn" href="#free">무료 편지 열기</a><a class="btn sub" href="#input">정보 고치기</a></div>'},
+    det('consent','출시 때 받을 개인정보 동의 (예시)','<p>지금은 아무 정보도 수집하지 않아요. 아래 문구는 출시 전에 검토를 거쳐 확정합니다.</p>'+rows([['목적','신년운세 풀이 제공'],['필수 항목','생년월일, 달력'],['선택 항목','닉네임, 태어난 시간, 직업·연애 상황, 관심 주제'],['보유 기간','출시 전 확정'],['거부할 권리','필수 항목을 거부하면 풀이를 볼 수 없고, 선택 항목은 거부해도 됩니다']]))+
+    '<div class="stack">'+(st.pid?'<a class="btn" href="#free">무료 편지 열기</a>':'<button class="btn" type="button" disabled>태어난 때를 먼저 골라 주세요</button>')+'<a class="btn sub" href="#input">정보 고치기</a></div>'},
 
-free:function(){var k=st.who,p=P[k],o=order(k),other=k==='haru'?'byeola':'haru',q=P[other].months[0],l=p.letters.spring;
-  return flow(2)+head(isMe(k)?'무료 결과':'무료 결과 · 예시 인물',p.name+'의 2027년',situLead(p))+quote(k)+chartCard(k)+
+free:function(){var k=st.who,p=P[k],o=order(k),l=p.letters.spring;
+  return flow(2)+head('무료 결과',p.name+'의 2027년',situLead(p))+quote(k)+chartCard(k)+
   '<section class="sec"><h2>네 분야 한 줄 요약</h2><ul class="four">'+p.themes.map(function(t){return '<li><b>'+t.name+'</b>'+t.title+'</li>'}).join('')+'</ul></section>'+
   '<section class="sec spring"><div class="card"><div style="display:flex;gap:12px;align-items:center">'+stamp('spring')+'<div><p class="tag">봄 편지 · 무료</p><h2>'+l.title+'</h2></div></div>'+tri(l)+sumList(l.sum)+det('free-'+k,'<span>봄 편지 이어 읽기</span>',letterBody(k,'spring'),'more')+'</div></section>'+
   '<section class="sec"><h2>1월은 미리 볼 수 있어요</h2>'+monthCard(k,1)+'<div class="cal">'+p.months.map(function(a,i){return i?'<div class="no"><b>'+(i+1)+'월</b>'+(o?'':ic('lock')+'<span style="position:absolute;clip-path:inset(50%)">잠김</span>')+'</div>':''}).join('')+'</div></section>'+
   '<section class="sec"><h2>아직 열지 않은 편지 세 통</h2><div class="list">'+S.slice(1).map(function(s){var x=p.letters[s];return '<div class="peek '+s+'">'+stamp(s)+'<div><p class="tag" style="margin:0">'+ic('lock')+SN[s]+' · 유료</p><h3>'+x.title+'</h3><p>'+x.sum.join('<br>')+'</p></div></div>'}).join('')+'</div></section>'+
-  '<section class="card"><h2>다른 사람의 1월은요</h2><p class="lead">예시 인물 '+P[other].name+'('+situText(P[other])+')의 1월 편지는 <b>‘'+q.title+'’</b>예요.</p><p>'+q.good+'</p><button class="btn sub" data-act="swap" data-to="'+other+'" type="button">'+P[other].name+'의 결과로 바꿔 보기</button></section>'+
-  (o?'<a class="btn" href="#full">전체 편지 열기</a>':'<div class="stack"><a class="btn" href="#checkout">전체 편지 보기 · '+PRICE+'</a><p class="lead mid">모의 결제라 실제로 결제되지 않아요.</p></div>')},
+  (o?'<a class="btn" href="#full">전체 편지 열기</a>':'<div class="stack"><a class="btn" href="#checkout">전체 편지 보기 · '+PRICE+'</a><p class="lead mid">모의 결제라 실제로 결제되지 않아요.</p></div>')+shareBox(k)},
 
 checkout:function(){var k=st.who,o=order(k);
   if(o) return head('주문','이미 열어 둔 편지예요',P[k].name+'의 전체 편지는 '+o.code+' 주문으로 볼 수 있어요. 같은 편지를 두 번 결제하지 않도록 막아 두었습니다.')+'<div class="stack"><a class="btn" href="#full">전체 편지 열기</a><a class="btn sub" href="#inbox">내 수신함으로</a></div>';
@@ -607,40 +638,39 @@ pay:function(sub){var k=st.who,o=order(k);
   '<div class="memo"><b>'+(c?'고른 내용은 그대로 있어요':'이렇게 해 보세요')+'</b>'+(c?'마음이 바뀌면 주문 화면으로 돌아가 이어서 진행할 수 있습니다.':'다른 결제 방법을 고르거나 잠시 뒤 다시 시도해 주세요. 다시 시도해도 두 번 결제되지 않게 만들 예정입니다.')+'</div>'+
   '<div class="stack"><a class="btn" href="#checkout">'+(c?'주문 화면으로 돌아가기':'다시 시도하기')+'</a><a class="btn sub" href="#free">무료 편지로 돌아가기</a>'+(c?'':'<a class="btn sub" href="#help/contact">고객지원 안내</a>')+'</div>'},
 
-full:function(){var k=st.who,p=P[k];return head(isMe(k)?'전체 결과':'전체 결과 · 예시 인물',p.name+'의 2027년 편지',situLead(p))+
-  '<div class="jump" role="group" aria-label="바로 가기">'+[['s-sum','요약'],['s-theme','분야'],['s-let','편지'],['s-mon','월별']].map(function(j){return '<button type="button" data-act="jump" data-to="'+j[0]+'">'+j[1]+'</button>'}).join('')+'</div>'+
+full:function(){var k=st.who,p=P[k];return head('전체 결과',p.name+'의 2027년 편지',situLead(p))+
+  '<div class="jump" role="group" aria-label="바로 가기">'+[['s-sum','요약'],['s-theme','분야'],['s-let','편지'],['s-mon','월별'],['s-share','공유']].map(function(j){return '<button type="button" data-act="jump" data-to="'+j[0]+'">'+j[1]+'</button>'}).join('')+'</div>'+
   '<section class="sec" id="s-sum"><h2 tabindex="-1">1분 요약</h2>'+quote(k)+sumList(p.brief)+chartCard(k)+'</section>'+
   '<section class="sec" id="s-theme"><h2 tabindex="-1">네 분야</h2><div class="list">'+p.themes.map(function(t,i){return det('th-'+k+i,'<span><span class="tag">'+t.name+'</span><br>'+t.title+'</span>',themeBody(t))}).join('')+'</div></section>'+
   '<section class="sec" id="s-let"><h2 tabindex="-1">네 통의 편지</h2><div class="prog" id="prog">'+progress(k)+'</div><div class="list">'+S.map(function(s){var l=p.letters[s];return det('l-'+k+'-'+s,stamp(s)+'<span><span class="tag">'+SN[s]+'</span><br>'+l.title+'</span>',tri(l)+sumList(l.sum)+letterBody(k,s),s)}).join('')+'</div></section>'+
   '<section class="sec" id="s-mon"><h2 tabindex="-1">열두 달 달력</h2><p class="lead">궁금한 달을 누르면 아래에 편지와 운세 지수가 열려요. 그달이 왔을 때 다시 읽어도 좋게 썼어요.</p><div class="cal">'+p.months.map(function(a,i){return '<button type="button" class="'+monthSeason(i+1)+'" data-act="month" data-m="'+(i+1)+'" aria-pressed="'+(st.month[k]===i+1)+'"><b>'+(i+1)+'월</b><span>'+a.title+'</span></button>'}).join('')+'</div><div id="mon" data-top aria-live="polite">'+(st.month[k]?monthCard(k,st.month[k]):'')+'</div></section>'+
-  '<div class="stack"><a class="btn" href="#inbox">내 수신함에서 보기</a><a class="btn sub" href="#input">다른 정보로 열어보기</a></div>'},
+  shareBox(k)+'<div class="stack"><a class="btn sub" href="#inbox">내 수신함에서 보기</a><button class="btn sub" data-act="new" type="button">새로운 운세 처음부터 입력하기</button></div>'},
 
 inbox:function(){var n=st.orders.length,o=st.orders[0],code=o?o.code:'DEMO-2027-001';
   return head('내 수신함',n?'받은 편지 '+n+'건':'아직 받은 편지가 없어요',n?'':'무료 편지를 먼저 읽고, 모의 결제까지 해 보면 여기에 쌓입니다.')+
   (n?'<div class="list">'+st.orders.map(function(x){var r=Object.keys(st.read[x.who]).length;return '<section class="card'+(st.look===x.code?' found':'')+'"><p class="tag">'+x.code+'</p><h2 style="margin-top:2px">'+P[x.who].name+'의 2027 전체 편지</h2><p class="lead">읽은 편지 '+r+'/4</p><button class="btn" data-act="openorder" data-to="'+x.who+'" type="button">'+(r?'이어서 읽기':'편지 열기')+'</button></section>'}).join('')+'</div>':'<a class="btn" href="'+(st.who?'#free':'#input')+'">첫 편지 무료로 열기</a>')+
   '<section class="card"><h2>주문번호로 다시 찾기</h2><p class="lead">회원가입 없이 산 편지를 찾는 화면의 예시예요.</p><div class="fake"><span class="code">'+code+'</span><small>샘플</small></div><button class="btn sub" data-act="lookup" data-code="'+code+'" type="button">이 번호로 조회하기</button><p id="lookmsg" role="status">'+(st.look==='none'?'<b>이 번호의 주문이 아직 없어요.</b> 모의 결제를 마치면 찾을 수 있습니다.':st.look?'<b>찾았어요.</b> 위 목록에서 테두리로 표시한 주문입니다.':'')+'</p><p class="lead">출시 때는 주문번호와 함께 이메일이나 휴대폰 번호 등으로 본인 확인을 할 예정이에요. 방법은 아직 정하지 않았습니다.</p></section>'+
-  (n?'<section class="sec"><h2>저장·공유 카드 미리보기</h2><div class="share"><p>'+P[o.who].name+'의 2027년</p><p class="kw">'+P[o.who].keyword+'</p><p>'+P[o.who].sentence+'</p><p class="tag" style="margin-top:14px">운명수신함 · '+(isMe(o.who)?'2027 신년운세':'예시 인물')+'</p></div><p class="lead">생년월일, 태어난 시간, 고른 상황은 카드에 넣지 않아요.</p><button class="btn" type="button" disabled>저장·공유는 출시 때 제공할 예정이에요</button></section>':'')+
-  '<div class="stack">'+(n===1?'<a class="btn sub" href="#input">다른 정보로 열어보기</a>':'')+restart()+'</div>'},
+  '<div class="stack">'+(n?'<button class="btn sub" data-act="new" type="button">새로운 운세 처음부터 입력하기</button>':'')+restart()+'</div>'},
 
 help:function(){function L(a){return '<dl class="rows card">'+a.map(function(x){return '<div><dt style="flex:1;color:inherit">'+x[0]+'</dt><dd class="todo-tag">'+x[1]+'</dd></div>'}).join('')+'</dl>'}
   return head('도움말','무엇이 궁금하세요?')+'<section class="sec"><h2>자주 묻는 질문</h2>'+faqs(9)+'</section>'+
   '<section class="sec" id="contact"><h2 tabindex="-1">고객지원</h2><p class="lead">문의 창구는 출시 전에 열 예정이라 지금은 접수되지 않아요. 아래 상황별로 안내를 준비합니다.</p>'+L([['결제했는데 편지가 보이지 않을 때','준비 중'],['주문번호를 잊었을 때','준비 중'],['환불을 요청할 때','준비 중'],['이메일·전화 문의처','미정']])+'</section>'+
   '<section class="sec" id="legal"><h2 tabindex="-1">이용 안내·사업자 정보</h2><p class="lead">아래는 출시 전에 확정해야 하는 항목입니다. 지금은 판매하지 않아 실제 정보가 없어요.</p>'+L([['상호·대표자·주소·연락처','등록 전'],['사업자등록번호','등록 전'],['통신판매업 신고 여부','확인 전'],['이용약관','검토 전'],['개인정보 처리방침','검토 전'],['환불 기준','검토 전'],['만 14세 미만 이용 기준','검토 전'],['호스팅 제공자','미정']])+'</section>'+
   '<section class="sec"><h2>오픈소스 고지</h2>'+det('notice','달력 계산에 쓴 오픈소스','<div class="notice">'+NOTICE+'</div>')+'</section>'+
-  '<section class="card"><h2>이 테스트판에 대해</h2><ul class="dots-list"><li>직접 입력하면 태어난 때와 그달의 글자를 계산하고, 운명수신함의 해석 기준으로 지수와 글을 정합니다.</li><li>직업·연애 상황과 관심 주제는 글을 고르는 데만 씁니다. 좋은 점과 조심할 점은 태어난 때로 정하고, 할 일은 고른 상황에 맞춥니다.</li><li>하루와 별아는 지어낸 인물이고, 생일을 넣어 같은 방법으로 계산했습니다.</li><li>1920년 이후 한국 출생만 계산합니다. 절기 자료는 천문 계산 값이라 공식 발표와 1분까지 다를 수 있어, 그 안쪽에서 태어났다면 가능한 경우를 모두 보여드려요.</li><li>입력하고 고른 내용은 화면이 열려 있는 동안만 유지되고, 새로고침하면 사라집니다.</li><li>잠금 표시는 화면 예시이며 실제 보안 기능이 아닙니다.</li></ul></section>'+restart()}
+  '<section class="card"><h2>이 테스트판에 대해</h2><ul class="dots-list"><li>직접 입력하면 태어난 때와 그달의 글자를 계산하고, 운명수신함의 해석 기준으로 지수와 글을 정합니다.</li><li>직업·연애 상황과 관심 주제는 글을 고르는 데만 씁니다. 좋은 점과 조심할 점은 태어난 때로 정하고, 할 일은 고른 상황에 맞춥니다.</li><li>공유 이미지는 이 화면 안에서 만들고, ‘내 운세 공유하기’나 ‘이미지 저장’을 누를 때만 내보냅니다. 이름과 태어난 때, 고른 상황은 이미지에 넣지 않아요.</li><li>1920년 이후 한국 출생만 계산합니다. 절기 자료는 천문 계산 값이라 공식 발표와 1분까지 다를 수 있어, 그 안쪽에서 태어났다면 가능한 경우를 모두 보여드려요.</li><li>입력하고 고른 내용은 화면이 열려 있는 동안만 유지되고, 새로고침하면 사라집니다.</li><li>잠금 표시는 화면 예시이며 실제 보안 기능이 아닙니다.</li></ul></section>'+restart()}
 };
 
 function parse(){
   var key=location.hash.slice(1)||'home',a=key.split('/'),n=V.hasOwnProperty(a[0])?a[0]:'home',sub=a[1]||'';
   // 순서를 건너뛴 접근은 필요한 화면으로 보냄
-  if(isMe(st.who)&&(n==='confirm'&&!st.res||!P[st.who]&&/^(free|checkout|pay|full)$/.test(n))) return {go:'input'};
+  if(n==='confirm'&&!st.res||!P[st.who]&&/^(free|checkout|pay|full)$/.test(n)) return {go:'input'};
   if(n==='full'&&!order(st.who)) return {go:'checkout'};
   if(n==='pay'&&(['done','cancel','fail'].indexOf(sub)<0||(sub==='done')!==!!order(st.who))) return {go:'checkout'};
   return {key:key,n:n,sub:sub};
 }
 function draw(r){app.innerHTML=V[r.n](r.sub);
   document.querySelectorAll('nav a').forEach(function(a){if(a.getAttribute('href')==='#'+r.n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  document.body.setAttribute('data-screen',r.n)}
+  document.body.setAttribute('data-screen',r.n);drawShare()}
 function redraw(focus){var y=scrollY;draw(parse());scrollTo(0,y);if(focus){var e=$(focus);if(e)e.focus({preventScroll:true})}}
 function route(){
   var r=parse();
@@ -667,10 +697,14 @@ document.addEventListener('click',function(e){
   switch(b.getAttribute('data-act')){
     case 'restart': fresh();scrolls={};go('home');break;
     case 'check': if(check())go('confirm');else{redraw();var bad=$('[aria-invalid=true]')||$('#ferr');bad.focus();bad.scrollIntoView({block:'center'})}break;
-    case 'clear': st.form={name:'',y:'',m:'',d:'',cal:'solar',leap:false,known:true,time:'',job:'skip',love:'skip',topic:'all'};st.err=null;st.res=st.pid=st.pick=null;st.who='me';redraw('[name=name]');break;
-    case 'swap': st.who=to;st.agree=false;viaClick=true;route();break;
+    case 'clear': reset();redraw('[name=name]');break;
+    case 'new': reset();go('input');break;
     case 'openorder': st.who=to;go('full');break;
     case 'jump': var s=document.getElementById(to);s.scrollIntoView();s.querySelector('h2').focus({preventScroll:true});break;
+    case 'smonth': var sm=+b.getAttribute('data-m');if(!order(st.who)&&sm!==1)break;st.share[st.who]=sm;
+      app.querySelectorAll('.months button').forEach(function(x){x.setAttribute('aria-pressed',String(+x.getAttribute('data-m')===sm))});say('');drawShare();break;
+    case 'share': share();break;
+    case 'save': save();break;
     case 'month': var m=+b.getAttribute('data-m'),k=st.who;st.month[k]=st.month[k]===m?0:m;
       app.querySelectorAll('.cal button').forEach(function(x){x.setAttribute('aria-pressed',String(+x.getAttribute('data-m')===st.month[k]))});
       $('#mon').innerHTML=st.month[k]?monthCard(k,st.month[k]):'';
@@ -689,10 +723,10 @@ document.addEventListener('change',function(e){
   if(t.name==='fcal'){st.form.cal=t.value;touched();redraw('[name=fcal]:checked');return}
   if(t.name==='fleap'){st.form.leap=t.checked;touched();return}
   if(t.name==='ftime'){st.form.known=t.value==='known';touched();redraw('[name=ftime]:checked');return}
-  if(t.name==='who'){st.who=t.value==='me'?(st.pid||'me'):t.value;st.agree=false;redraw('[name=who]:checked')}
-  else if(t.name==='method') st.method=t.value;
+  if(t.name==='method') st.method=t.value;
   else if(t.name==='agree'){st.agree=t.checked;if(t.checked)$('#err').textContent=''}
 });
+function reset(){st.form=blank();st.err=null;st.res=st.pid=st.pick=null;st.who='me';st.agree=false}
 function touched(){st.err=null;var e=$('#ferr');if(e)e.textContent='';app.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid')});
   if(st.res){st.res=st.pid=st.pick=null;st.who='me'}}
 function leapHint(){var y=num(st.form.y),l=y>=1919&&y<=2027?MANSE.leapMonth(y):-1;return l<0?'태어난 해를 넣으면 윤달이 있는지 알려드려요.':l?y+'년에는 윤'+l+'월이 있어요.':y+'년에는 윤달이 없어요.'}
